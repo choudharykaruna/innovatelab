@@ -1118,7 +1118,7 @@ async function downloadCertificate(courseId) {
     const token = getToken();
     toast('Generating certificate...', 'default');
 
-    const res = await fetch(`http://localhost:4000/api/certificate/${courseId}`, {
+    const res = await fetch(`https://innovatelab-backend.onrender.com/api/certificate/${courseId}`, {
       headers: { 'Authorization': 'Bearer ' + token }
     });
 

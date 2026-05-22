@@ -462,7 +462,7 @@ async function handleLogin() {
   const errorEl  = document.getElementById('login-error');
   errorEl.classList.remove('visible');
   try {
-    const res  = await fetch('http://localhost:4000/api/auth/login', {
+    const res  = await fetch('https://innovatelab-backend.onrender.com/api/auth/login', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
     });
@@ -515,7 +515,7 @@ async function apiFetch(method, path, body) {
   const headers = { 'Content-Type': 'application/json' };
   const token   = localStorage.getItem('token');
   if (token) headers['Authorization'] = 'Bearer ' + token;
-  const res  = await fetch('http://localhost:4000/api' + path, {
+  const res  = await fetch('https://innovatelab-backend.onrender.com/api' + path, {
     method, headers, body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json();
@@ -544,3 +544,5 @@ function handleLessonClick(idx) {
   console.log('Sidebar lesson clicked:', idx);
   playLessonByIndex(idx);
 }
+
+
