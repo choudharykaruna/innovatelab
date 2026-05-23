@@ -14,6 +14,7 @@ app.use(cors({
     'http://localhost:4000',
     'https://learn.kulfiwala.in',
     'https://innovatelab.vercel.app',
+    'https://www.learn.kulfiwala.in',
   ],
   credentials: true,
 }));
