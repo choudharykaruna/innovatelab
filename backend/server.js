@@ -9,15 +9,11 @@ const PORT = process.env.PORT || 4000;
 
 // ── Middleware ──────────────────────────────────────
 app.use(cors({
-  origin: [
-    'http://localhost:3000',
-    'http://localhost:4000',
-    'https://learn.kulfiwala.in',
-    'https://innovatelab.vercel.app',
-    'https://www.learn.kulfiwala.in',
-  ],
-  credentials: true,
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
+app.options('*', cors());
 app.use(express.json());
 
 // Serve frontend files
