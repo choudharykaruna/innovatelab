@@ -63,6 +63,7 @@ app.use('/api/certificate', require('./routes/certificate'));
 app.use('/api/liveclasses', require('./routes/liveclasses'));
 app.use('/api/discussions', require('./routes/discussion'));
 app.use('/api/reviews',     require('./routes/review'));
+app.use('/api/reset', require('./routes/resetpassword'));
 
 // ── Health Check ────────────────────────────────────
 app.get('/api/health', (req, res) => {
