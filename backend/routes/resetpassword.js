@@ -18,11 +18,16 @@ const transporter = nodemailer.createTransport({
     user: process.env.GMAIL_USER,
     pass: process.env.GMAIL_PASS,
   },
-  tls: {
-    rejectUnauthorized: false,
-  },
 });
 
+// Verify connection on startup
+transporter.verify((error, success) => {
+  if (error) {
+    console.error('Gmail SMTP error:', error);
+  } else {
+    console.log('✅ Gmail SMTP ready');
+  }
+});
 // ── POST /api/reset/forgot ───────────────────────────
 // Send reset email
 router.post('/forgot', async (req, res) => {
