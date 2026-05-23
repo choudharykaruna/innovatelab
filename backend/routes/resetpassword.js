@@ -1,29 +1,38 @@
 const express = require('express');
 const crypto  = require('crypto');
 const User    = require('../models/User');
+const { Resend } = require('resend');
 
 const router = express.Router();
 const resetTokens = {};
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-// ── Send email via Brevo API ─────────────────────────
-async function sendEmail(to, name, resetLink) {
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'api-key': process.env.BREVO_API_KEY,
-    },
-    body: JSON.stringify({
-      sender:    { name: 'InnovateLab', email: process.env.BREVO_SENDER_EMAIL },
-      to:        [{ email: to, name: name }],
-      subject:   'Reset your InnovateLab password',
-      htmlContent: `
+// ── POST /api/reset/forgot ───────────────────────────
+router.post('/forgot', async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ error: 'Email is required' });
+
+    const user = await User.findOne({ email });
+    if (!user) return res.status(404).json({ error: 'No account found with this email' });
+
+    const token     = crypto.randomBytes(32).toString('hex');
+    const expiresAt = Date.now() + 60 * 60 * 1000;
+    resetTokens[token] = { userId: user._id, expiresAt };
+
+    const resetLink = `https://learn.kulfiwala.in/reset-password.html?token=${token}`;
+
+    await resend.emails.send({
+      from:    'InnovateLab <onboarding@resend.dev>',
+      to:      email,
+      subject: 'Reset your InnovateLab password',
+      html: `
         <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:32px;background:#f8f9ff;border-radius:16px;">
           <div style="text-align:center;margin-bottom:24px;">
             <h1 style="font-size:24px;color:#0a0a0f;margin:0;">🔒 Reset Password</h1>
           </div>
           <div style="background:white;border-radius:12px;padding:28px;">
-            <p style="color:#374151;font-size:15px;margin-bottom:16px;">Hi <strong>${name}</strong>,</p>
+            <p style="color:#374151;font-size:15px;margin-bottom:16px;">Hi <strong>${user.name}</strong>,</p>
             <p style="color:#374151;font-size:15px;margin-bottom:24px;">
               We received a request to reset your InnovateLab password. Click the button below to set a new password.
             </p>
@@ -45,30 +54,7 @@ async function sendEmail(to, name, resetLink) {
           </p>
         </div>
       `,
-    }),
-  });
-
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.message || 'Email send failed');
-  return data;
-}
-
-// ── POST /api/reset/forgot ───────────────────────────
-router.post('/forgot', async (req, res) => {
-  try {
-    const { email } = req.body;
-    if (!email) return res.status(400).json({ error: 'Email is required' });
-
-    const user = await User.findOne({ email });
-    if (!user) return res.status(404).json({ error: 'No account found with this email' });
-
-    const token     = crypto.randomBytes(32).toString('hex');
-    const expiresAt = Date.now() + 60 * 60 * 1000;
-    resetTokens[token] = { userId: user._id, expiresAt };
-
-    const resetLink = `https://learn.kulfiwala.in/reset-password.html?token=${token}`;
-
-    await sendEmail(email, user.name, resetLink);
+    });
 
     res.json({ message: 'Reset link sent to your email!' });
 

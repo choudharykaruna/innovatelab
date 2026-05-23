@@ -17,6 +17,7 @@
     "nodemailer": "^8.0.7",
     "pdfkit": "^0.18.0",
     "razorpay": "^2.9.6",
+    "resend": "^6.12.3",
     "uuid": "^9.0.0"
   },
   "devDependencies": {
