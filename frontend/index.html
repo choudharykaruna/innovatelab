@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
 /* ── HERO ── */
 .hero {
@@ -368,6 +370,432 @@
   .hero-stat { padding:0 16px; }
   nav { padding:0 20px; }
 }
+/* ── REVIEW CARDS ── */
+#reviews-carousel::-webkit-scrollbar { display: none; }
+.review-card-new {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  min-width: 320px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform .25s, box-shadow .25s;
+  flex-shrink: 0;
+}
+.review-card-new:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+.review-card-top { display: flex; align-items: center; gap: 12px; }
+.review-avatar-new { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: white; flex-shrink: 0; }
+.review-name-new { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+.review-role-new { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.review-stars-new { color: #f59e0b; font-size: 14px; margin-left: auto; letter-spacing: 2px; }
+.review-text-new { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; font-style: italic; }
+.review-course-tag { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(91,76,245,.15); }
+.review-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-2); transition: all .3s; cursor: pointer; }
+.review-dot.active { background: var(--accent); width: 24px; border-radius: 4px; }
+
+/* ── HOW IT WORKS ── */
+.how-steps-wrap { display: flex; flex-direction: column; gap: 0; max-width: 800px; margin: 0 auto; }
+.how-step-new { display: grid; grid-template-columns: 80px 40px 1fr; gap: 0 24px; align-items: start; }
+.how-step-icon-wrap { display: flex; flex-direction: column; align-items: center; position: relative; }
+.how-step-icon { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 24px rgba(0,0,0,.12); flex-shrink: 0; }
+.how-step-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 8px; letter-spacing: .08em; }
+.how-step-connector { width: 2px; background: linear-gradient(to bottom, var(--border-2), transparent); margin: 0 auto; height: 80px; }
+.how-step-content { padding-bottom: 48px; padding-top: 8px; }
+.how-step-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 8px; }
+.how-step-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.how-step-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+.how-step-features { display: flex; gap: 16px; flex-wrap: wrap; }
+.how-step-feat { font-size: 13px; color: var(--ink); font-weight: 500; display: flex; align-items: center; gap: 4px; }
+
+@media(max-width:768px) {
+  .how-step-new { grid-template-columns: 60px 20px 1fr; gap: 0 16px; }
+  .how-step-icon { width: 56px; height: 56px; font-size: 22px; border-radius: 14px; }
+  .review-card-new { min-width: 280px; max-width: 280px; }
+}
+/* ── HOW IT WORKS ── */
+.hiw-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  align-items: start;
+  margin-bottom: 32px;
+}
+.hiw-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  opacity: 0;
+  transform: translateX(-60px);
+}
+.hiw-step.visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hiw-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow .25s, transform .25s;
+}
+.hiw-card:hover {
+  box-shadow: 0 20px 50px rgba(0,0,0,.08);
+  transform: translateY(-4px);
+}
+.hiw-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.hiw-icon { font-size: 26px; }
+.hiw-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+.hiw-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.hiw-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  flex: 1;
+}
+.hiw-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.hiw-chip {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.hiw-arrow {
+  font-size: 20px;
+  color: var(--muted);
+  padding: 0 8px;
+  margin-top: 28px;
+  flex-shrink: 0;
+}
+
+/* Progress line */
+.hiw-progress-wrap { padding: 0 0 8px; }
+.hiw-progress-track {
+  height: 4px;
+  background: var(--surface-2);
+  border-radius: 2px;
+  position: relative;
+}
+.hiw-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 2s ease;
+}
+.hiw-progress-dots {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0;
+}
+.hiw-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px solid white;
+  transition: background .3s;
+}
+.hiw-dot.active { background: var(--accent); }
+
+@media(max-width: 768px) {
+  .hiw-steps-row { grid-template-columns: 1fr; gap: 16px; }
+  .hiw-arrow { display: none !important; }
+  .hiw-step { opacity: 1; transform: none; }
+}
+/* ── MENTORS MARQUEE ── */
+.mentors-marquee-outer {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 16px 0;
+}
+
+.mentors-marquee-outer::before,
+.mentors-marquee-outer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.mentors-marquee-outer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--surface), transparent);
+}
+.mentors-marquee-outer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--surface), transparent);
+}
+
+.mentors-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: mentorScroll 30s linear infinite;
+}
+
+.mentors-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes mentorScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.mentor-marquee-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  width: 220px;
+  flex-shrink: 0;
+  text-align: center;
+  transition: box-shadow .25s, transform .25s;
+  cursor: default;
+}
+
+.mentor-marquee-card:hover {
+  box-shadow: 0 20px 50px rgba(0,0,0,.1);
+  transform: translateY(-6px);
+}
+
+.mentor-marquee-av {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+}
+
+.mentor-marquee-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.mentor-marquee-spec {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.mentor-marquee-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--amber-dim);
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b45309;
+}
+/* ── MENTOR 3D SCROLL ── */
+.mentor-3d-wrap {
+  perspective: 800px;
+  overflow: hidden;
+  padding: 20px 0;
+  width: 100%;
+}
+
+.mentor-3d-scene {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 20px 48px 40px;
+  scrollbar-width: none;
+  transform-style: preserve-3d;
+}
+.mentor-3d-scene::-webkit-scrollbar { display: none; }
+
+.mentor-3d-card {
+  width: 180px;
+  min-width: 180px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  will-change: transform;
+  transition: box-shadow 0.15s;
+}
+.mentor-3d-card:hover {
+  box-shadow: 0 30px 60px rgba(0,0,0,.15);
+  transform: translateY(-8px) rotateY(5deg) !important;
+}
+
+.mentor-3d-av {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+}
+
+.mentor-3d-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.mentor-3d-spec {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.mentor-3d-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--amber-dim);
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b45309;
+}
+/* ── MENTOR 3D SCROLL ── */
+.mentor-3d-wrap {
+  perspective: 1000px;
+  overflow: hidden;
+  padding: 20px 0 60px;
+}
+
+.mentor-3d-scene {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 20px 40px;
+  scrollbar-width: none;
+}
+
+.mentor-3d-scene::-webkit-scrollbar { display: none; }
+
+.mentor-3d-card {
+  width: 180px;
+  min-width: 180px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: box-shadow 0.15s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.mentor-3d-av {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+}
+
+.mentor-3d-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.mentor-3d-spec {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.mentor-3d-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--amber-dim);
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b45309;
+}
 </style>
 </head>
 <body>
@@ -576,31 +1004,102 @@
 </section>
 
 <!-- ══════════════════ HOW IT WORKS ══════════════════ -->
-<section class="landing-section" style="background:var(--surface);">
+<section class="landing-section" id="how-it-works" style="background:#f8f9ff;overflow:hidden;">
   <div class="landing-inner">
-    <div class="section-eyebrow">Process</div>
-    <h2 class="section-h2">How InnovateLab works</h2>
-    <p class="section-sub">Get started in minutes. No prior experience needed.</p>
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-num">1</div>
-        <div class="how-title">Register & Enroll</div>
-        <div class="how-desc">Create your free account, browse courses, and pay securely to enroll in any course that interests you.</div>
+    <div style="text-align:center;margin-bottom:72px;">
+      <div class="section-eyebrow" style="justify-content:center;">Process</div>
+      <h2 class="section-h2" style="text-align:center;">How InnovateLab works</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center;">Get started in minutes. No prior experience needed.</p>
+    </div>
+
+    <!-- Steps Row -->
+    <div class="hiw-steps-row">
+
+      <!-- Step 1 -->
+      <div class="hiw-step" id="hiw-1">
+        <div class="hiw-card">
+          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+            <span class="hiw-icon">👤</span>
+          </div>
+          <div class="hiw-num">01</div>
+          <div class="hiw-title">Create Account</div>
+          <div class="hiw-desc">Sign up for free in 30 seconds. Just your name, email and school — no credit card needed.</div>
+          <div class="hiw-chips">
+            <span class="hiw-chip">Free signup</span>
+            <span class="hiw-chip">Instant access</span>
+          </div>
+        </div>
+        <div class="hiw-arrow">→</div>
       </div>
-      <div class="how-card">
-        <div class="how-num">2</div>
-        <div class="how-title">Learn & Build</div>
-        <div class="how-desc">Watch video lessons, attend live classes, borrow real hardware devices, and build hands-on projects.</div>
+
+      <!-- Step 2 -->
+      <div class="hiw-step" id="hiw-2">
+        <div class="hiw-card" style="background:var(--accent);color:white;">
+          <div class="hiw-icon-wrap" style="background:rgba(255,255,255,.15);">
+            <span class="hiw-icon">📚</span>
+          </div>
+          <div class="hiw-num" style="color:rgba(255,255,255,.5);">02</div>
+          <div class="hiw-title" style="color:white;">Choose Course</div>
+          <div class="hiw-desc" style="color:rgba(255,255,255,.75);">Browse AI, IoT, Robotics courses. Pay once and get lifetime access to all materials.</div>
+          <div class="hiw-chips">
+            <span class="hiw-chip" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.2);">18+ courses</span>
+            <span class="hiw-chip" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.2);">Lifetime access</span>
+          </div>
+        </div>
+        <div class="hiw-arrow">→</div>
       </div>
-      <div class="how-card">
-        <div class="how-num">3</div>
-        <div class="how-title">Get Certified</div>
-        <div class="how-desc">Complete the course, earn your certificate, and showcase your skills to colleges and employers.</div>
+
+      <!-- Step 3 -->
+      <div class="hiw-step" id="hiw-3">
+        <div class="hiw-card">
+          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+            <span class="hiw-icon">🔬</span>
+          </div>
+          <div class="hiw-num">03</div>
+          <div class="hiw-title">Learn & Build</div>
+          <div class="hiw-desc">Watch videos, join live classes, borrow real hardware devices and build actual projects.</div>
+          <div class="hiw-chips">
+            <span class="hiw-chip">Live classes</span>
+            <span class="hiw-chip">Real hardware</span>
+          </div>
+        </div>
+        <div class="hiw-arrow">→</div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="hiw-step" id="hiw-4">
+        <div class="hiw-card">
+          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">
+            <span class="hiw-icon">🏆</span>
+          </div>
+          <div class="hiw-num">04</div>
+          <div class="hiw-title">Get Certified</div>
+          <div class="hiw-desc">Complete the course and download your verified certificate to showcase your skills.</div>
+          <div class="hiw-chips">
+            <span class="hiw-chip">PDF certificate</span>
+            <span class="hiw-chip">Verifiable</span>
+          </div>
+        </div>
+        <div class="hiw-arrow" style="display:none;"></div>
+      </div>
+
+    </div>
+
+    <!-- Progress line -->
+    <div class="hiw-progress-wrap">
+      <div class="hiw-progress-track">
+        <div class="hiw-progress-fill" id="hiw-progress"></div>
+        <div class="hiw-progress-dots">
+          <div class="hiw-dot active" id="hiw-dot-1"></div>
+          <div class="hiw-dot" id="hiw-dot-2"></div>
+          <div class="hiw-dot" id="hiw-dot-3"></div>
+          <div class="hiw-dot" id="hiw-dot-4"></div>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
-
 <!-- ══════════════════ COURSES ══════════════════ -->
 <section class="landing-section" id="courses">
   <div class="landing-inner">
@@ -622,90 +1121,138 @@
   </div>
 </section>
 
+
 <!-- ══════════════════ MENTORS ══════════════════ -->
-<section class="landing-section" id="mentors" style="background:var(--surface);">
+<section class="landing-section" id="mentors" style="background:var(--surface);overflow:hidden;">
   <div class="landing-inner">
-    <div class="section-eyebrow">Trainers</div>
-    <h2 class="section-h2">Meet your mentors</h2>
-    <p class="section-sub">Industry experts turned educators. Real-world experience in every lesson.</p>
-    <div class="mentors-grid" id="mentors-grid">
-      <div class="loading-state"><div class="spinner"></div></div>
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="section-eyebrow" style="justify-content:center;">Trainers</div>
+      <h2 class="section-h2" style="text-align:center;">Meet your mentors</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center;">Industry experts turned educators. Real-world experience in every lesson.</p>
     </div>
+
+    <!-- 3D Rotating Cards -->
+    <div class="mentor-3d-wrap">
+      <div class="mentor-3d-scene" id="mentor-3d-scene">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+
   </div>
 </section>
-
 <!-- ══════════════════ TESTIMONIALS ══════════════════ -->
-<section class="testimonials-section">
+<!-- ══════════════════ REVIEWS ══════════════════ -->
+<section class="landing-section" style="background:#f8f9ff;overflow:hidden;">
   <div class="landing-inner">
-    <div class="section-eyebrow" style="color:#a5b4fc;">Stories</div>
-    <h2 class="section-h2" style="color:white;">What our students say</h2>
-    <div class="testimonials-grid">
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"The IoT course completely changed how I think about technology. I built a home automation system in just 3 weeks!"</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#5b4cf5;">RS</div>
-          <div>
-            <div class="testimonial-name">Rohan Sharma</div>
-            <div class="testimonial-role">Student, Grade 11 · DPS Jaipur</div>
-          </div>
-        </div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="section-eyebrow">Reviews</div>
+        <h2 class="section-h2" style="margin-bottom:8px;">What students say</h2>
+        <p class="section-sub" style="margin:0;">Real reviews from real learners</p>
       </div>
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"InnovateLab transformed our STEM program. Our students now compete at national-level robotics competitions."</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#00c9a7;">MK</div>
-          <div>
-            <div class="testimonial-name">Mrs. Kavitha</div>
-            <div class="testimonial-role">Principal · Greenwood Academy</div>
-          </div>
-        </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="scrollReviews(-1)" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-2);background:white;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.background='var(--accent)';this.style.color='white';this.style.borderColor='var(--accent)'" onmouseout="this.style.background='white';this.style.color='black';this.style.borderColor='var(--border-2)'">←</button>
+        <button onclick="scrollReviews(1)"  style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-2);background:white;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.background='var(--accent)';this.style.color='white';this.style.borderColor='var(--accent)'" onmouseout="this.style.background='white';this.style.color='black';this.style.borderColor='var(--border-2)'">→</button>
       </div>
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"I had zero coding experience. After AI Basics, I built my first image classifier. Absolutely mind-blowing!"</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#f43f5e;">NK</div>
+    </div>
+
+    <!-- Review Cards Carousel -->
+    <div id="reviews-carousel" style="display:flex;gap:24px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:16px;scrollbar-width:none;-ms-overflow-style:none;">
+
+      <!-- Card 1 -->
+      <div class="review-card-new">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:#5b4cf5;">RS</div>
           <div>
-            <div class="testimonial-name">Neha Kapoor</div>
-            <div class="testimonial-role">Student, Grade 10 · DPS Jaipur</div>
+            <div class="review-name-new">Rohan Sharma</div>
+            <div class="review-role-new">Student · Grade 11</div>
           </div>
+          <div class="review-stars-new">★★★★★</div>
         </div>
+        <div class="review-text-new">"The IoT course completely changed how I think about technology. I built a home automation system in just 3 weeks! Never thought I could do this."</div>
+        <div class="review-course-tag">IoT Fundamentals</div>
       </div>
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"The hands-on device lending made a huge difference. My IoT project won first place at the district competition!"</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#f59e0b;">AI</div>
+
+      <!-- Card 2 -->
+      <div class="review-card-new" style="background:var(--accent);">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:rgba(255,255,255,.2);">MK</div>
           <div>
-            <div class="testimonial-name">Ananya Iyer</div>
-            <div class="testimonial-role">Student, Grade 12 · Kendriya Vidyalaya</div>
+            <div class="review-name-new" style="color:white;">Mrs. Kavitha</div>
+            <div class="review-role-new" style="color:rgba(255,255,255,.6);">Principal</div>
           </div>
+          <div class="review-stars-new" style="color:#fde68a;">★★★★★</div>
         </div>
+        <div class="review-text-new" style="color:rgba(255,255,255,.85);">"InnovateLab transformed our STEM program. Students now compete at national robotics competitions. Absolutely recommend!"</div>
+        <div class="review-course-tag" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.2);">School Partner</div>
       </div>
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"Setup was seamless and the admin dashboard gives us complete visibility into every student's progress."</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#5b4cf5;">PN</div>
+
+      <!-- Card 3 -->
+      <div class="review-card-new">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:#00c9a7;">NK</div>
           <div>
-            <div class="testimonial-name">Pradeep Nair</div>
-            <div class="testimonial-role">IT Coordinator · St. Xavier's</div>
+            <div class="review-name-new">Neha Kapoor</div>
+            <div class="review-role-new">Student · Grade 10</div>
           </div>
+          <div class="review-stars-new">★★★★★</div>
         </div>
+        <div class="review-text-new">"Zero coding experience before this. After AI Basics I built my first image classifier. My parents couldn't believe it. Mind-blowing!"</div>
+        <div class="review-course-tag">AI Basics</div>
       </div>
-      <div class="testimonial-card-new">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-quote">"The trainer quality is exceptional. Our students' confidence in science and tech has improved dramatically."</div>
-        <div class="testimonial-author">
-          <div class="testimonial-av" style="background:#00c9a7;">RR</div>
+
+      <!-- Card 4 -->
+      <div class="review-card-new">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:#f43f5e;">AI</div>
           <div>
-            <div class="testimonial-name">Dr. Ramesh Rao</div>
-            <div class="testimonial-role">STEM Head · Delhi Public School</div>
+            <div class="review-name-new">Ananya Iyer</div>
+            <div class="review-role-new">Student · Grade 12</div>
           </div>
+          <div class="review-stars-new">★★★★★</div>
         </div>
+        <div class="review-text-new">"The hardware lending made a huge difference. I could experiment at home and my IoT project won first place at the district competition!"</div>
+        <div class="review-course-tag">Smart Agriculture</div>
       </div>
+
+      <!-- Card 5 -->
+      <div class="review-card-new" style="background:var(--ink);">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:rgba(255,255,255,.15);">PN</div>
+          <div>
+            <div class="review-name-new" style="color:white;">Pradeep Nair</div>
+            <div class="review-role-new" style="color:rgba(255,255,255,.5);">IT Coordinator</div>
+          </div>
+          <div class="review-stars-new" style="color:#fde68a;">★★★★★</div>
+        </div>
+        <div class="review-text-new" style="color:rgba(255,255,255,.75);">"Setup was seamless and the admin dashboard gives complete visibility. Our school management loves it. Highly recommended!"</div>
+        <div class="review-course-tag" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.1);">School Partner</div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="review-card-new">
+        <div class="review-card-top">
+          <div class="review-avatar-new" style="background:#f59e0b;">RR</div>
+          <div>
+            <div class="review-name-new">Dr. Ramesh Rao</div>
+            <div class="review-role-new">STEM Head</div>
+          </div>
+          <div class="review-stars-new">★★★★★</div>
+        </div>
+        <div class="review-text-new">"Trainer quality is exceptional. Students confidence in science and tech has improved dramatically. Best investment for our school."</div>
+        <div class="review-course-tag">Robotics</div>
+      </div>
+
+    </div>
+
+    <!-- Dots indicator -->
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:24px;" id="review-dots">
+      <div class="review-dot active"></div>
+      <div class="review-dot"></div>
+      <div class="review-dot"></div>
+      <div class="review-dot"></div>
+      <div class="review-dot"></div>
+      <div class="review-dot"></div>
     </div>
   </div>
 </section>
@@ -845,5 +1392,178 @@
 
 <div id="toast-container"></div>
 <script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+
+<script>
+// ── How It Works Animation ────────────────────────────
+(function() {
+  const steps = document.querySelectorAll('.hiw-step');
+  const progressFill = document.getElementById('hiw-progress');
+  const dots = document.querySelectorAll('.hiw-dot');
+
+  if (!steps.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const step = entry.target;
+        const index = parseInt(step.id.replace('hiw-', '')) - 1;
+
+        setTimeout(() => {
+          step.classList.add('visible');
+
+          const progress = ((index + 1) / steps.length) * 100;
+          if (progressFill) progressFill.style.width = progress + '%';
+
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i <= index);
+          });
+        }, index * 180);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  steps.forEach(step => observer.observe(step));
+})();
+
+// ── Review Carousel ───────────────────────────────────
+function scrollReviews(dir) {
+  const carousel = document.getElementById('reviews-carousel');
+  carousel.scrollBy({ left: dir * 344, behavior: 'smooth' });
+}
+
+document.getElementById('reviews-carousel')?.addEventListener('scroll', function() {
+  const index = Math.round(this.scrollLeft / 344);
+  document.querySelectorAll('.review-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+});
+</script>
+<script>
+function init3DMentors() {
+  const scene   = document.getElementById('mentor-3d-scene');
+  const section = document.getElementById('mentors');
+  if (!scene || !section) return;
+
+  // ── Drag to scroll ────────────────────────────────
+  let isDown    = false;
+  let startX    = 0;
+  let scrollLeft = 0;
+  let velocity  = 0;
+  let lastX     = 0;
+  let rafId;
+
+  scene.addEventListener('mousedown', (e) => {
+    isDown = true;
+    scene.style.cursor = 'grabbing';
+    startX    = e.pageX - scene.offsetLeft;
+    scrollLeft = scene.scrollLeft;
+    lastX     = e.pageX;
+    velocity  = 0;
+    cancelAnimationFrame(rafId);
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    isDown = false;
+    scene.style.cursor = 'grab';
+    startMomentum();
+  });
+
+  scene.addEventListener('mouseup', () => {
+    isDown = false;
+    scene.style.cursor = 'grab';
+    startMomentum();
+  });
+
+  scene.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x    = e.pageX - scene.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scene.scrollLeft = scrollLeft - walk;
+    velocity = e.pageX - lastX;
+    lastX    = e.pageX;
+
+    // 3D tilt on drag
+    applyTilt(velocity * 0.8);
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  let touchScrollLeft = 0;
+
+  scene.addEventListener('touchstart', (e) => {
+    touchStartX    = e.touches[0].pageX;
+    touchScrollLeft = scene.scrollLeft;
+    velocity = 0;
+    cancelAnimationFrame(rafId);
+  }, { passive: true });
+
+  scene.addEventListener('touchmove', (e) => {
+    const x    = e.touches[0].pageX;
+    const walk = (touchStartX - x) * 1.5;
+    scene.scrollLeft = touchScrollLeft + walk;
+    velocity = x - touchStartX;
+    applyTilt((touchStartX - x) * 0.5);
+  }, { passive: true });
+
+  scene.addEventListener('touchend', () => {
+    startMomentum();
+  });
+
+  // ── Momentum scrolling ────────────────────────────
+  function startMomentum() {
+    cancelAnimationFrame(rafId);
+    function momentum() {
+      if (Math.abs(velocity) < 0.5) {
+        applyTilt(0);
+        return;
+      }
+      velocity *= 0.92;
+      scene.scrollLeft -= velocity;
+      applyTilt(velocity * 0.6);
+      rafId = requestAnimationFrame(momentum);
+    }
+    momentum();
+  }
+
+  // ── 3D Tilt ───────────────────────────────────────
+  let currentRotX = 0;
+  let targetRotX  = 0;
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function applyTilt(speed) {
+    targetRotX = Math.max(-20, Math.min(20, speed));
+  }
+
+  function animateTilt() {
+    currentRotX = lerp(currentRotX, targetRotX, 0.1);
+    targetRotX  = lerp(targetRotX, 0, 0.06);
+
+    const cards = scene.querySelectorAll('.mentor-3d-card');
+    const total = cards.length;
+
+    cards.forEach((card, i) => {
+      const offset = ((i / Math.max(total - 1, 1)) - 0.5) * 15;
+      card.style.transform = `
+        perspective(600px)
+        rotateX(${currentRotX * 0.3}deg)
+        rotateY(${offset + currentRotX * 0.2}deg)
+        translateZ(${Math.abs(currentRotX) * 0.8}px)
+      `;
+      card.style.boxShadow = `0 ${10 + Math.abs(currentRotX)}px ${20 + Math.abs(currentRotX) * 2}px rgba(0,0,0,0.1)`;
+    });
+
+    requestAnimationFrame(animateTilt);
+  }
+
+  // Set cursor
+  scene.style.cursor = 'grab';
+  scene.style.userSelect = 'none';
+
+  animateTilt();
+}
+</script>
 </body>
 </html>

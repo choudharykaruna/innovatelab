@@ -205,32 +205,35 @@ function filterCourses(el, level) {
 
 // ── LOAD MENTORS ─────────────────────────────────────
 async function loadMentors() {
-  const grid = document.getElementById('mentors-grid');
-  if (!grid) return;
+  const scene = document.getElementById('mentor-3d-scene');
+  if (!scene) return;
+
   try {
     const users = await api('GET', '/admin/users?role=trainer');
+
     if (!users.length) {
-      grid.innerHTML = `
+      scene.innerHTML = `
         <div class="empty-state">
           <div class="empty-state-icon">👨‍🏫</div>
           <div class="empty-state-text">No trainers yet</div>
         </div>`;
       return;
     }
-    grid.innerHTML = users.map(t => `
-      <div class="mentor-card-new">
-        <div class="mentor-av" style="background:${t.avatarColor||'#5b4cf5'}">${t.avatar||'TR'}</div>
-        <div class="mentor-name-new">${t.name}</div>
-        <div class="mentor-spec">${t.specialization||'Trainer'}</div>
-        <div class="mentor-rating-new">★ ${t.rating||'5.0'} rating</div>
+
+    scene.innerHTML = users.map((t, i) => `
+      <div class="mentor-3d-card" id="mentor-card-${i}">
+        <div class="mentor-3d-av" style="background:${t.avatarColor||'#5b4cf5'}">${t.avatar||'TR'}</div>
+        <div class="mentor-3d-name">${t.name}</div>
+        <div class="mentor-3d-spec">${t.specialization||'Trainer'}</div>
+        <div class="mentor-3d-rating">★ ${t.rating||'5.0'}</div>
       </div>
     `).join('');
+
+    // Start 3D scroll animation
+    init3DMentors();
+
   } catch {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">👨‍🏫</div>
-        <div class="empty-state-text">No trainers yet</div>
-      </div>`;
+    if (scene) scene.innerHTML = '';
   }
 }
 
