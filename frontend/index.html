@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Maze&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
@@ -884,57 +885,206 @@
 </div>
 
 <!-- ══════════════════════════════════════ HERO ══════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-bg-gradient"></div>
-  <div class="hero-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
+<section style="
+  width:100%;
+  min-height:100vh;
+  background-color:#b8d4e8;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  font-family:'Syne',sans-serif;
+">
 
-  <div class="hero-content">
-    <div class="hero-badge">
-      <div class="hero-badge-dot"></div>
-      Now live in 50+ schools across India 🇮🇳
+  <!-- Load Rubik Maze font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Maze&display=swap">
+
+
+
+  <!-- INVENT watermark text -->
+  <div id="invent-text" style="
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Rubik Maze',cursive;
+  font-size:clamp(80px,14vw,200px);
+  line-height:1;
+  color:rgba(255,255,255,0.5);
+  white-space:nowrap;
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+  letter-spacing:8px;
+">INVENT</div>
+
+  <!-- Robot image — RIGHT SIDE -->
+  <div style="
+    position:absolute;
+    right:-20px;
+    bottom:-40px;
+    width:clamp(400px,55%,700px);
+    z-index:5;
+    pointer-events:none;
+  ">
+    <img
+      src="public/robot.png"
+      alt="Arduino Robot"
+      id="hero-robot"
+      style="width:130%;height:auto;object-fit:contain;transform:translateX(-250px) translateY(50px);;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.15));"
+      onerror="this.style.display='none'"
+    />
+    <!-- Fallback SVG robot if no image -->
+    <svg id="svg-robot" viewBox="0 0 500 600" style="width:100%;height:auto;display:none;">
+      <!-- Arduino board body -->
+      <rect x="170" y="200" width="160" height="220" rx="8" fill="#1d4ed8"/>
+      <rect x="185" y="215" width="130" height="190" rx="4" fill="#1e40af"/>
+      <!-- USB port -->
+      <rect x="215" y="400" width="70" height="25" rx="3" fill="#94a3b8"/>
+      <!-- Green LEDs -->
+      <circle cx="195" cy="240" r="6" fill="#22c55e"/>
+      <circle cx="195" cy="260" r="6" fill="#22c55e"/>
+      <!-- Chip -->
+      <rect x="210" y="280" width="80" height="60" rx="4" fill="#0f172a"/>
+      <!-- Sensor head -->
+      <rect x="185" y="150" width="130" height="55" rx="6" fill="#e2e8f0"/>
+      <circle cx="220" cy="177" r="18" fill="#1e293b"/>
+      <circle cx="280" cy="177" r="18" fill="#1e293b"/>
+      <circle cx="215" cy="172" r="5" fill="rgba(255,255,255,.3)"/>
+      <circle cx="275" cy="172" r="5" fill="rgba(255,255,255,.3)"/>
+      <!-- Head connector -->
+      <rect x="245" y="205" width="10" height="20" fill="#94a3b8"/>
+      <!-- Left arm wire -->
+      <path d="M170 260 C130 250 100 230 60 240" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="240" rx="8" ry="12" fill="#22c55e" transform="rotate(-30 60 240)"/>
+      <!-- Right arm wire -->
+      <path d="M330 260 C370 250 400 230 440 240" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="440" cy="240" rx="8" ry="12" fill="#22c55e" transform="rotate(30 440 240)"/>
+      <!-- Extra LEDs on arms -->
+      <ellipse cx="80" cy="210" rx="6" ry="9" fill="#f59e0b"/>
+      <ellipse cx="420" cy="210" rx="6" ry="9" fill="#f59e0b"/>
+      <!-- Left leg wires -->
+      <path d="M210 420 C200 460 190 490 185 520" stroke="#ca8a04" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M205 520 C195 530 175 535 165 530" stroke="#ca8a04" stroke-width="3" fill="none"/>
+      <!-- Right leg wires -->
+      <path d="M290 420 C300 460 310 490 315 520" stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M310 520 C320 530 340 535 350 530" stroke="#2563eb" stroke-width="3" fill="none"/>
+      <!-- Breadboard feet -->
+      <rect x="140" y="528" width="80" height="22" rx="3" fill="#f8fafc"/>
+      <rect x="280" y="528" width="80" height="22" rx="3" fill="#f8fafc"/>
+      <!-- Scattered components -->
+      <ellipse cx="100" cy="480" rx="5" ry="9" fill="#22c55e" transform="rotate(-45 100 480)"/>
+      <ellipse cx="400" cy="460" rx="5" ry="9" fill="#ef4444" transform="rotate(45 400 460)"/>
+      <ellipse cx="130" cy="520" rx="5" ry="9" fill="#3b82f6" transform="rotate(-20 130 520)"/>
+      <ellipse cx="380" cy="510" rx="5" ry="9" fill="#22c55e" transform="rotate(20 380 510)"/>
+      <!-- Small components scattered -->
+      <circle cx="420" cy="490" r="8" fill="#64748b"/>
+      <circle cx="90" cy="440" r="6" fill="#94a3b8"/>
+    </svg>
+  </div>
+
+  <!-- HERO CONTENT — LEFT -->
+  <div style="
+    position:relative;
+    z-index:6;
+    padding:120px 48px 160px;
+    max-width:360px;
+    margin-top:auto;
+  ">
+    <!-- Learn Build headline -->
+    <div style="margin-bottom:16px;">
+      <h1 style="
+        font-family:'Syne',sans-serif;
+        font-size:clamp(36px,5vw,60px);
+        font-weight:700;
+        color:#0a0a0f;
+        line-height:1.05;
+        margin:0 0 8px;
+      ">Learn<br>build</h1>
+      <div style="width:41px;height:5px;background:#2196f3;border-radius:10px;margin-top:4px;"></div>
     </div>
 
-    <h1 class="hero-title">
-      Build the Future with<br>
-      <span class="hero-title-line2">AI & IoT</span>
-    </h1>
-
-    <p class="hero-sub">
-      Hands-on technology courses for school students. Real hardware. Expert trainers. Industry certificates.
+    <!-- Subtitle -->
+    <p style="
+      font-size:clamp(14px,1.5vw,18px);
+      color:#374151;
+      line-height:1.6;
+      margin:0 0 28px;
+      font-weight:400;
+      max-width:260px;
+    ">
+      hands on ai &amp; iot learning<br>for the innovators of tomorrow
     </p>
 
-    <div class="hero-btns">
-      <button class="btn-hero-primary" onclick="openModal('register-modal')">Start Learning Free →</button>
-      <button class="btn-hero-ghost" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Explore Courses</button>
-    </div>
+    <!-- CTA Button -->
+    <button onclick="openModal('register-modal')" style="
+      padding:11px 32px;
+      background:#2196f3;
+      color:#0a0a0f;
+      border:none;
+      border-radius:25px;
+      font-family:'Syne',sans-serif;
+      font-size:clamp(14px,1.5vw,18px);
+      font-weight:700;
+      cursor:pointer;
+      transition:all .2s;
+      display:inline-block;
+    " onmouseover="this.style.background='#1976d2';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#2196f3';this.style.transform='translateY(0)'">
+      Start Learning
+    </button>
+  </div>
 
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="hero-stat-num" id="stat-students">—</span>
-        <span class="hero-stat-label">Students</span>
-      </div>
-      <div class="hero-stat-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num" id="stat-courses">—</span>
-        <span class="hero-stat-label">Courses</span>
-      </div>
-      <div class="hero-stat-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">50+</span>
-        <span class="hero-stat-label">Schools</span>
-      </div>
-      <div class="hero-stat-divider"></div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">4.9★</span>
-        <span class="hero-stat-label">Rating</span>
-      </div>
+  <!-- STATS BAR — BOTTOM LEFT -->
+  <div style="
+    position:absolute;
+    bottom:40px;
+    left:48px;
+    display:flex;
+    align-items:center;
+    gap:32px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.4);
+    border-radius:16px;
+    padding:16px 28px;
+    z-index:8;
+    flex-wrap:wrap;
+  ">
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#0a0a0f;">🎓 50+</div>
+      <div style="font-size:13px;color:#374151;font-weight:400;margin-top:2px;">Schools</div>
+    </div>
+    <div style="width:1px;height:36px;background:rgba(0,0,0,0.1);"></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#0a0a0f;" id="stat-students">👥 20K+</div>
+      <div style="font-size:13px;color:#374151;font-weight:400;margin-top:2px;">Students</div>
+    </div>
+    <div style="width:1px;height:36px;background:rgba(0,0,0,0.1);"></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#0a0a0f;" id="stat-courses">📦 100+</div>
+      <div style="font-size:13px;color:#374151;font-weight:400;margin-top:2px;">Courses</div>
+    </div>
+    <div style="width:1px;height:36px;background:rgba(0,0,0,0.1);"></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:#0a0a0f;">⭐ 4.9</div>
+      <div style="font-size:13px;color:#374151;font-weight:400;margin-top:2px;">Rating</div>
     </div>
   </div>
-</section>
 
+  <!-- Scattered component decorations -->
+  <div style="position:absolute;bottom:120px;left:320px;z-index:3;pointer-events:none;">
+    <svg width="200" height="150" viewBox="0 0 200 150">
+      <ellipse cx="30" cy="80" rx="5" ry="10" fill="#22c55e" transform="rotate(-45 30 80)"/>
+      <ellipse cx="80" cy="40" rx="5" ry="10" fill="#f59e0b" transform="rotate(20 80 40)"/>
+      <ellipse cx="140" cy="110" rx="5" ry="10" fill="#3b82f6" transform="rotate(-60 140 110)"/>
+      <ellipse cx="170" cy="50" rx="5" ry="10" fill="#ef4444" transform="rotate(40 170 50)"/>
+      <circle cx="100" cy="90" r="7" fill="#64748b"/>
+      <rect x="50" y="110" width="30" height="12" rx="2" fill="#f8fafc" opacity=".8"/>
+    </svg>
+  </div>
+
+</section>
 <!-- ══════════════════ SCHOOL MARQUEE ══════════════════ -->
 <div class="marquee-section">
   <div class="marquee-track" id="marquee-track">
@@ -1564,6 +1714,26 @@ function init3DMentors() {
 
   animateTilt();
 }
+</script>
+<script>
+(function() {
+  function waitForGSAP() {
+    if (typeof gsap === 'undefined') { setTimeout(waitForGSAP, 100); return; }
+
+    // INVENT — slides up from bottom, no fade
+    const invent = document.querySelector('.invent') || document.getElementById('invent-text');
+    if (invent) {
+      gsap.from(invent, {
+        y: 200,
+        duration: 1.2,
+        ease: 'power4.out',
+        delay: 0.3,
+      });
+    }
+
+  }
+  waitForGSAP();
+})();
 </script>
 </body>
 </html>

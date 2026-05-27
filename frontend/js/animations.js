@@ -1,195 +1,179 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-  // Check if GSAP is loaded
   if (typeof gsap === 'undefined') return;
-
   gsap.registerPlugin(ScrollTrigger);
 
-  // ── IMPORTANT: Set all elements visible by default ──
-  // This prevents elements staying hidden if animation fails
-  gsap.set([
-    '.feature-card',
-    '.how-step-new',
-    '.course-card-new',
-    '.mentor-card-new',
-    '.testimonial-card-new',
-    '.review-card-new',
-    '.pricing-card-new',
-    '.hiw-step',
-    '.stat-card',
-    '.card',
-  ], { opacity: 1, y: 0, x: 0, scale: 1 });
+  // ── PAGE LOAD ─────────────────────────────────────
+  gsap.from('body', { opacity: 0, duration: 0.5, ease: 'power1.out', clearProps: 'all' });
+  gsap.from('nav',  { y: -80, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
 
-  // ── NAVBAR ───────────────────────────────────────────
-  gsap.from('nav', {
-    y: -80,
-    opacity: 0,
-    duration: 0.8,
-    ease: 'power3.out',
-    clearProps: 'all',
-  });
-
-  // ── HERO ─────────────────────────────────────────────
+  // ── HERO ─────────────────────────────────────────
   if (document.querySelector('.hero-content')) {
-    const tl = gsap.timeline({ delay: 0.2 });
-    tl.from('.hero-badge',  { y: 30, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', clearProps: 'all' })
-      .from('.hero-title',  { y: 60, opacity: 0, duration: 0.8, ease: 'power3.out',    clearProps: 'all' }, '-=0.2')
-      .from('.hero-sub',    { y: 40, opacity: 0, duration: 0.7, ease: 'power2.out',    clearProps: 'all' }, '-=0.4')
+    gsap.timeline({ delay: 0.2 })
+      .from('.hero-badge',  { y: 40, opacity: 0, duration: 0.7, ease: 'back.out(1.7)', clearProps: 'all' })
+      .from('.hero-title',  { y: 80, opacity: 0, duration: 0.9, ease: 'power4.out',    clearProps: 'all' }, '-=0.3')
+      .from('.hero-sub',    { y: 40, opacity: 0, duration: 0.7, ease: 'power3.out',    clearProps: 'all' }, '-=0.4')
       .from('.hero-btns',   { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out',    clearProps: 'all' }, '-=0.3')
       .from('.hero-stats',  { y: 30, opacity: 0, duration: 0.6, ease: 'power2.out',    clearProps: 'all' }, '-=0.2');
   }
 
-  // ── HELPER: safe scroll animation ────────────────────
-  function scrollAnim(targets, vars) {
+  // ── HELPER ───────────────────────────────────────
+  function reveal(trigger, targets, vars) {
     const els = gsap.utils.toArray(targets);
     if (!els.length) return;
     gsap.from(els, {
+      scrollTrigger: {
+        trigger: trigger,
+        start: 'top 82%',
+        toggleActions: 'play none none none',
+      },
       ...vars,
-      clearProps: 'all', // IMPORTANT: resets properties after animation
-      onComplete: function() {
-        // Make sure elements are fully visible after animation
+      clearProps: 'all',
+      onComplete() {
         els.forEach(el => {
-          el.style.opacity  = '';
+          el.style.opacity = '';
           el.style.transform = '';
-          el.style.visibility = '';
         });
       }
     });
   }
 
-  // ── SECTION EYEBROWS ─────────────────────────────────
-  gsap.utils.toArray('.section-eyebrow').forEach(el => {
-    scrollAnim(el, {
-      scrollTrigger: { trigger: el, start: 'top 90%' },
-      x: -30, opacity: 0, duration: 0.6, ease: 'power2.out',
-    });
+  // ── MARQUEE ───────────────────────────────────────
+  reveal('.marquee-section', '.marquee-section', {
+    opacity: 0, y: 30, duration: 0.8, ease: 'power2.out'
   });
 
-  // ── SECTION TITLES ────────────────────────────────────
-  gsap.utils.toArray('.section-h2').forEach(el => {
-    scrollAnim(el, {
-      scrollTrigger: { trigger: el, start: 'top 90%' },
-      y: 40, opacity: 0, duration: 0.7, ease: 'power3.out',
-    });
+  // ── FEATURES ─────────────────────────────────────
+  reveal('.features-grid', '.section-eyebrow', {
+    x: -30, opacity: 0, duration: 0.6, ease: 'power2.out'
+  });
+  reveal('.features-grid', '.section-h2', {
+    y: 40, opacity: 0, duration: 0.7, ease: 'power3.out', delay: 0.1
+  });
+  reveal('.features-grid', '.feature-card', {
+    y: 60, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out'
   });
 
-  // ── FEATURE CARDS ─────────────────────────────────────
-  scrollAnim('.feature-card', {
-    scrollTrigger: { trigger: '.features-grid', start: 'top 85%' },
-    y: 50, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
+  // ── HOW IT WORKS ──────────────────────────────────
+  reveal('#how-it-works', '#how-it-works .section-h2', {
+    y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
   });
 
-  // ── HOW IT WORKS STEPS ────────────────────────────────
-  scrollAnim('.hiw-step', {
-    scrollTrigger: { trigger: '.hiw-steps-row', start: 'top 80%' },
-    x: -50, opacity: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out',
+  // ── COURSES ───────────────────────────────────────
+  reveal('#courses', '#courses .section-h2', {
+    y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
   });
 
-  // ── PRICING CARDS ─────────────────────────────────────
-  scrollAnim('.pricing-card-new', {
-    scrollTrigger: { trigger: '.pricing-grid', start: 'top 85%' },
-    y: 50, opacity: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out',
-  });
-
-  // ── TESTIMONIALS / REVIEWS ────────────────────────────
-  scrollAnim('.review-card-new', {
-    scrollTrigger: { trigger: '#reviews-carousel', start: 'top 85%' },
-    y: 40, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
-  });
-
-  // ── CTA ───────────────────────────────────────────────
-  if (document.querySelector('.cta-section')) {
-    scrollAnim('.cta-title', {
-      scrollTrigger: { trigger: '.cta-section', start: 'top 85%' },
-      y: 40, opacity: 0, duration: 0.7, ease: 'power3.out',
-    });
-  }
-
-  // ── COURSES (dynamic - wait for load) ─────────────────
   const coursesGrid = document.getElementById('courses-grid');
   if (coursesGrid) {
-    const obs = new MutationObserver(() => {
+    new MutationObserver((_, obs) => {
       const cards = coursesGrid.querySelectorAll('.course-card-new');
-      if (cards.length) {
-        obs.disconnect();
-        // Make sure visible first
-        cards.forEach(c => { c.style.opacity = '1'; });
-        gsap.from(cards, {
-          scrollTrigger: { trigger: coursesGrid, start: 'top 85%' },
-          y: 50, opacity: 0, duration: 0.5, stagger: 0.08,
-          ease: 'power2.out', clearProps: 'all',
-        });
-      }
-    });
-    obs.observe(coursesGrid, { childList: true, subtree: true });
+      if (!cards.length) return;
+      obs.disconnect();
+      cards.forEach(c => c.style.opacity = '1');
+      gsap.from(cards, {
+        scrollTrigger: { trigger: coursesGrid, start: 'top 85%' },
+        y: 60, opacity: 0, duration: 0.5, stagger: 0.08,
+        ease: 'power2.out', clearProps: 'all',
+      });
+    }).observe(coursesGrid, { childList: true });
 
-    // Fallback: if courses already loaded
     setTimeout(() => {
-      const cards = coursesGrid.querySelectorAll('.course-card-new');
-      cards.forEach(c => { if (!c.style.opacity) c.style.opacity = '1'; });
-    }, 3000);
+      coursesGrid.querySelectorAll('.course-card-new').forEach(c => {
+        c.style.opacity = '';
+        c.style.transform = '';
+      });
+    }, 4000);
   }
 
-  // ── MENTORS (dynamic - wait for load) ─────────────────
-  const mentorsGrid = document.getElementById('mentors-grid');
-  if (mentorsGrid) {
-    const obs2 = new MutationObserver(() => {
-      const cards = mentorsGrid.querySelectorAll('.mentor-card-new');
-      if (cards.length) {
-        obs2.disconnect();
-        cards.forEach(c => { c.style.opacity = '1'; });
-        gsap.from(cards, {
-          scrollTrigger: { trigger: mentorsGrid, start: 'top 85%' },
-          scale: 0.9, opacity: 0, duration: 0.5, stagger: 0.1,
-          ease: 'back.out(1.5)', clearProps: 'all',
-        });
-      }
-    });
-    obs2.observe(mentorsGrid, { childList: true, subtree: true });
+  // ── MENTORS ───────────────────────────────────────
+  reveal('#mentors', '#mentors .section-h2', {
+    y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
+  });
 
-    // Fallback
-    setTimeout(() => {
-      const cards = mentorsGrid.querySelectorAll('.mentor-card-new');
-      cards.forEach(c => { if (!c.style.opacity) c.style.opacity = '1'; });
-    }, 3000);
+  const mentorsScene = document.getElementById('mentor-3d-scene');
+  if (mentorsScene) {
+    new MutationObserver((_, obs) => {
+      const cards = mentorsScene.querySelectorAll('.mentor-3d-card');
+      if (!cards.length) return;
+      obs.disconnect();
+      gsap.from(cards, {
+        scrollTrigger: { trigger: mentorsScene, start: 'top 85%' },
+        x: 100, opacity: 0, duration: 0.6, stagger: 0.1,
+        ease: 'back.out(1.4)', clearProps: 'all',
+      });
+    }).observe(mentorsScene, { childList: true });
   }
 
-  // ── DASHBOARD ANIMATIONS ─────────────────────────────
+  // ── REVIEWS ───────────────────────────────────────
+  reveal('#reviews-carousel', '.review-card-new', {
+    y: 50, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out'
+  });
+
+  // ── PRICING ───────────────────────────────────────
+  reveal('.pricing-grid', '.pricing-card-new', {
+    y: 60, opacity: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out'
+  });
+
+  // Featured card extra pop
+  const featured = document.querySelector('.pricing-card-new.featured');
+  if (featured) {
+    gsap.from(featured, {
+      scrollTrigger: { trigger: '.pricing-grid', start: 'top 82%' },
+      scale: 0.9, duration: 0.8, ease: 'back.out(2)', clearProps: 'all'
+    });
+  }
+
+  // ── CTA ───────────────────────────────────────────
+  if (document.querySelector('.cta-section')) {
+    gsap.timeline({
+      scrollTrigger: { trigger: '.cta-section', start: 'top 80%' }
+    })
+    .from('.cta-title', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' })
+    .from('.cta-sub',   { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'all' }, '-=0.4');
+  }
+
+  // ── IOT CONTACT ───────────────────────────────────
+  if (document.getElementById('pcb-board')) {
+    gsap.from('#pcb-board', {
+      scrollTrigger: { trigger: '#iot-contact', start: 'top 70%' },
+      y: 80, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all'
+    });
+  }
+
+  // ── FOOTER ───────────────────────────────────────
+  if (document.querySelector('.footer-new')) {
+    gsap.from('.footer-grid > div', {
+      scrollTrigger: { trigger: '.footer-new', start: 'top 90%' },
+      y: 40, opacity: 0, duration: 0.6, stagger: 0.1,
+      ease: 'power2.out', clearProps: 'all'
+    });
+  }
+
+  // ── DASHBOARD ─────────────────────────────────────
   if (document.querySelector('.stat-card')) {
     gsap.from('.stat-card', {
       y: 40, opacity: 0, duration: 0.5,
       stagger: 0.1, ease: 'power2.out',
-      delay: 0.3, clearProps: 'all',
+      delay: 0.3, clearProps: 'all'
     });
   }
-
   if (document.querySelector('.card')) {
     gsap.from('.card', {
       y: 30, opacity: 0, duration: 0.5,
       stagger: 0.08, ease: 'power2.out',
-      delay: 0.5, clearProps: 'all',
+      delay: 0.5, clearProps: 'all'
     });
   }
 
-  // ── PAGE FADE IN ──────────────────────────────────────
-  gsap.from('body', {
-    opacity: 0, duration: 0.3,
-    ease: 'power1.out', clearProps: 'all',
-  });
-
-});
-
-// ── SAFETY NET ────────────────────────────────────────
-// If page loads and elements are still invisible after 4s, force show them
-window.addEventListener('load', () => {
+  // ── SAFETY NET ────────────────────────────────────
   setTimeout(() => {
-    const els = document.querySelectorAll(
-      '.course-card-new, .mentor-card-new, .feature-card, .pricing-card-new, .hiw-step, .stat-card, .card'
-    );
-    els.forEach(el => {
+    document.querySelectorAll(
+      '.course-card-new,.mentor-3d-card,.feature-card,.pricing-card-new,.hiw-step,.stat-card,.card,.review-card-new'
+    ).forEach(el => {
       el.style.opacity   = '';
       el.style.transform = '';
       el.style.visibility = 'visible';
     });
-  }, 4000);
+  }, 5000);
+
 });
