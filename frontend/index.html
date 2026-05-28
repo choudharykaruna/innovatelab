@@ -797,6 +797,168 @@
   font-weight: 600;
   color: #b45309;
 }
+/* ══════════════════ RESPONSIVE ══════════════════ */
+
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid  { grid-template-columns: repeat(2, 1fr); }
+  .hiw-steps-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .hiw-arrow     { display: none !important; }
+  .footer-grid   { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  #mobile-menu-btn { display: block !important; }
+
+  /* Navbar */
+  nav#main-nav { padding: 14px 20px !important; background: rgba(184,212,232,0.95) !important; backdrop-filter: blur(10px) !important; }
+  .nav-links { display: none !important; }
+  #nav-guest .btn-ghost { display: none; }
+  #nav-guest { gap: 8px; }
+  #nav-user { display: none !important; }
+  #mobile-menu-btn { border-color: rgba(0,0,0,0.2) !important; color: #0a0a0f !important; }
+
+  /* INVENT */
+  #invent-text {
+    top: 100px !important;
+    font-size: 44px !important;
+    letter-spacing: 2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    opacity: 0.25 !important;
+    z-index: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Robot image — show real photo */
+  #hero-robot {
+    position: absolute !important;
+    width: 205% !important;
+    right: -200px !important;
+    bottom: 60px !important;
+    opacity: 1 !important;
+    z-index: 5 !important;
+    display: block !important;
+    transform: none !important;
+  }
+  /* Hide SVG fallback always */
+  #svg-robot { display: none !important; }
+
+  /* Hero left content */
+  section > div[style*="max-width:360px"],
+  section > div[style*="padding:120px 48px"] {
+    padding: 120px 24px 160px !important;
+    max-width: 55% !important;
+    min-width: 200px !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+  section > div[style*="max-width:360px"] h1 { font-size: clamp(26px, 7vw, 40px) !important; }
+
+  /* Stats bar */
+  div[style*="bottom:40px"] {
+    bottom: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    gap: 6px !important;
+    padding: 10px 12px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+  div[style*="bottom:40px"]::-webkit-scrollbar { display: none !important; }
+  div[style*="bottom:40px"] > div[style*="width:1px"] { display: none !important; }
+  div[style*="bottom:40px"] div[style*="font-size:clamp"] { font-size: 13px !important; }
+
+  /* Scattered components */
+  section > div[style*="bottom:120px"] { display: none !important; }
+
+  /* Hero dark section */
+  .hero { padding: 100px 20px 60px !important; min-height: auto !important; }
+  .hero-content { max-width: 100%; }
+  .hero-title { font-size: clamp(32px, 10vw, 52px) !important; }
+  .hero-sub { font-size: 15px !important; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-hero-primary, .btn-hero-ghost { width: 100%; max-width: 300px; text-align: center; }
+  .hero-stats { flex-wrap: wrap; padding: 16px !important; gap: 12px !important; justify-content: center; }
+  .hero-stat { padding: 8px 16px !important; }
+  .hero-stat-divider { display: none; }
+  .hero-stat-num { font-size: 22px !important; }
+  .orb-1, .orb-2, .orb-3 { display: none; }
+
+  /* Sections */
+  .landing-section { padding: 48px 20px !important; }
+  .section-h2 { font-size: 26px !important; }
+  .section-sub { font-size: 15px !important; }
+
+  /* Features */
+  .features-grid { grid-template-columns: 1fr !important; gap: 14px; }
+  .feature-card { padding: 20px; }
+
+  /* How it works */
+  .hiw-steps-row { grid-template-columns: 1fr !important; gap: 16px; }
+  .hiw-arrow { display: none !important; }
+  .hiw-step { opacity: 1 !important; transform: none !important; }
+  .hiw-card { min-height: auto !important; }
+
+  /* Courses */
+  .courses-grid { grid-template-columns: 1fr !important; }
+  .courses-filter { gap: 6px; }
+  .filter-chip { padding: 6px 12px; font-size: 12px; }
+
+  /* Reviews */
+  .review-card-new { min-width: 280px !important; max-width: 280px !important; }
+
+  /* Pricing */
+  .pricing-grid { grid-template-columns: 1fr !important; gap: 20px; }
+  .pricing-card-new { padding: 24px; }
+  .pricing-amount { font-size: 36px !important; }
+
+  /* Testimonials */
+  .testimonials-section { padding: 48px 20px !important; }
+  .testimonials-grid { grid-template-columns: 1fr !important; }
+
+  /* Mentors */
+  .mentor-3d-scene { gap: 12px !important; padding: 12px 20px 24px !important; }
+  .mentor-3d-card { width: 150px !important; min-width: 150px !important; padding: 16px 12px !important; }
+  .mentor-3d-av { width: 52px !important; height: 52px !important; font-size: 18px !important; }
+
+  /* CTA */
+  .cta-section { padding: 60px 20px !important; }
+  .cta-title { font-size: 28px !important; }
+
+  /* Footer */
+  .footer-new { padding: 48px 20px 24px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 32px; margin-bottom: 40px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-bottom-links { flex-wrap: wrap; gap: 12px; }
+
+  /* Modal */
+  .modal { padding: 24px 20px !important; margin: 16px; max-width: calc(100vw - 32px) !important; }
+  .modal-title { font-size: 20px !important; }
+
+  /* Marquee */
+  .marquee-section { padding: 16px 0; }
+}
+
+/* ── SMALL MOBILE ── */
+@media (max-width: 480px) {
+  #invent-text { font-size: 36px !important; }
+  .hero-title { font-size: 32px !important; }
+  .pricing-grid { grid-template-columns: 1fr !important; }
+  .footer-bottom-links { flex-direction: column; }
+  .modal div[style*="grid-template-columns:1fr 1fr"] { display: block !important; }
+}
+
+/* ── LARGE SCREENS ── */
+@media (min-width: 1400px) {
+  .landing-inner { max-width: 1280px; }
+  .features-grid { grid-template-columns: repeat(3, 1fr); }
+  .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -820,6 +982,39 @@
     <span id="nav-username" style="font-size:14px;color:var(--muted);"></span>
     <button class="btn btn-ghost btn-sm" onclick="gotoDashboard()">Dashboard</button>
     <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+  </div>
+
+  <!-- Mobile hamburger button -->
+  <button id="mobile-menu-btn" onclick="toggleMobileMenu()" style="
+    display:none;
+    background:none;
+    border:1px solid rgba(0,0,0,0.15);
+    border-radius:8px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:18px;
+    color:#0a0a0f;
+  ">☰</button>
+
+  <!-- Mobile full screen menu -->
+  <div id="mobile-menu" style="
+    display:none;
+    position:fixed;
+    top:0;left:0;right:0;bottom:0;
+    background:rgba(10,10,15,0.97);
+    z-index:1000;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+  ">
+    <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:20px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">✕</button>
+    <div id="mobile-menu-user" style="display:none;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px;"></div>
+    <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Features</a>
+    <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Courses</a>
+    <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Mentors</a>
+    <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Pricing</a>
+    <button onclick="openModal('register-modal');toggleMobileMenu()" style="padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">Get Started</button>
   </div>
 </nav>
 
@@ -919,22 +1114,24 @@
   letter-spacing:8px;
 ">INVENT</div>
 
-  <!-- Robot image — RIGHT SIDE -->
-  <div style="
-    position:absolute;
-    right:-20px;
-    bottom:-40px;
-    width:clamp(400px,55%,700px);
-    z-index:5;
-    pointer-events:none;
-  ">
-    <img
-      src="public/robot.png"
-      alt="Arduino Robot"
-      id="hero-robot"
-      style="width:130%;height:auto;object-fit:contain;transform:translateX(-250px) translateY(50px);;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.15));"
-      onerror="this.style.display='none'"
-    />
+
+<!-- Robot image — RIGHT SIDE -->
+<div style="
+  position:absolute;
+  right:-20px;
+  bottom:-40px;
+  width:clamp(400px,55%,700px);
+  z-index:5;
+  pointer-events:none;
+">
+  <img
+    src="public/robot.png"
+    alt="Arduino Robot"
+    id="hero-robot"
+    style="width:130%;height:auto;object-fit:contain;transform:translateX(-250px) translateY(50px);filter:drop-shadow(0 20px 40px rgba(0,0,0,0.15));"
+    onerror="this.style.display='none'"
+  />
+</div>
     <!-- Fallback SVG robot if no image -->
     <svg id="svg-robot" viewBox="0 0 500 600" style="width:100%;height:auto;display:none;">
       <!-- Arduino board body -->
@@ -1550,29 +1747,21 @@
   const steps = document.querySelectorAll('.hiw-step');
   const progressFill = document.getElementById('hiw-progress');
   const dots = document.querySelectorAll('.hiw-dot');
-
   if (!steps.length) return;
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const step = entry.target;
         const index = parseInt(step.id.replace('hiw-', '')) - 1;
-
         setTimeout(() => {
           step.classList.add('visible');
-
           const progress = ((index + 1) / steps.length) * 100;
           if (progressFill) progressFill.style.width = progress + '%';
-
-          dots.forEach((dot, i) => {
-            dot.classList.toggle('active', i <= index);
-          });
+          dots.forEach((dot, i) => { dot.classList.toggle('active', i <= index); });
         }, index * 180);
       }
     });
   }, { threshold: 0.2 });
-
   steps.forEach(step => observer.observe(step));
 })();
 
@@ -1581,156 +1770,43 @@ function scrollReviews(dir) {
   const carousel = document.getElementById('reviews-carousel');
   carousel.scrollBy({ left: dir * 344, behavior: 'smooth' });
 }
-
 document.getElementById('reviews-carousel')?.addEventListener('scroll', function() {
   const index = Math.round(this.scrollLeft / 344);
   document.querySelectorAll('.review-dot').forEach((dot, i) => {
     dot.classList.toggle('active', i === index);
   });
 });
-</script>
-<script>
-function init3DMentors() {
-  const scene   = document.getElementById('mentor-3d-scene');
-  const section = document.getElementById('mentors');
-  if (!scene || !section) return;
 
-  // ── Drag to scroll ────────────────────────────────
-  let isDown    = false;
-  let startX    = 0;
-  let scrollLeft = 0;
-  let velocity  = 0;
-  let lastX     = 0;
-  let rafId;
+// ── Mobile Menu ───────────────────────────────────────
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const isOpen = menu.style.display === 'flex';
+  menu.style.display = isOpen ? 'none' : 'flex';
+  document.body.style.overflow = isOpen ? '' : 'hidden';
 
-  scene.addEventListener('mousedown', (e) => {
-    isDown = true;
-    scene.style.cursor = 'grabbing';
-    startX    = e.pageX - scene.offsetLeft;
-    scrollLeft = scene.scrollLeft;
-    lastX     = e.pageX;
-    velocity  = 0;
-    cancelAnimationFrame(rafId);
-  });
-
-  scene.addEventListener('mouseleave', () => {
-    isDown = false;
-    scene.style.cursor = 'grab';
-    startMomentum();
-  });
-
-  scene.addEventListener('mouseup', () => {
-    isDown = false;
-    scene.style.cursor = 'grab';
-    startMomentum();
-  });
-
-  scene.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x    = e.pageX - scene.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    scene.scrollLeft = scrollLeft - walk;
-    velocity = e.pageX - lastX;
-    lastX    = e.pageX;
-
-    // 3D tilt on drag
-    applyTilt(velocity * 0.8);
-  });
-
-  // Touch support
-  let touchStartX = 0;
-  let touchScrollLeft = 0;
-
-  scene.addEventListener('touchstart', (e) => {
-    touchStartX    = e.touches[0].pageX;
-    touchScrollLeft = scene.scrollLeft;
-    velocity = 0;
-    cancelAnimationFrame(rafId);
-  }, { passive: true });
-
-  scene.addEventListener('touchmove', (e) => {
-    const x    = e.touches[0].pageX;
-    const walk = (touchStartX - x) * 1.5;
-    scene.scrollLeft = touchScrollLeft + walk;
-    velocity = x - touchStartX;
-    applyTilt((touchStartX - x) * 0.5);
-  }, { passive: true });
-
-  scene.addEventListener('touchend', () => {
-    startMomentum();
-  });
-
-  // ── Momentum scrolling ────────────────────────────
-  function startMomentum() {
-    cancelAnimationFrame(rafId);
-    function momentum() {
-      if (Math.abs(velocity) < 0.5) {
-        applyTilt(0);
-        return;
-      }
-      velocity *= 0.92;
-      scene.scrollLeft -= velocity;
-      applyTilt(velocity * 0.6);
-      rafId = requestAnimationFrame(momentum);
-    }
-    momentum();
-  }
-
-  // ── 3D Tilt ───────────────────────────────────────
-  let currentRotX = 0;
-  let targetRotX  = 0;
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
-  function applyTilt(speed) {
-    targetRotX = Math.max(-20, Math.min(20, speed));
-  }
-
-  function animateTilt() {
-    currentRotX = lerp(currentRotX, targetRotX, 0.1);
-    targetRotX  = lerp(targetRotX, 0, 0.06);
-
-    const cards = scene.querySelectorAll('.mentor-3d-card');
-    const total = cards.length;
-
-    cards.forEach((card, i) => {
-      const offset = ((i / Math.max(total - 1, 1)) - 0.5) * 15;
-      card.style.transform = `
-        perspective(600px)
-        rotateX(${currentRotX * 0.3}deg)
-        rotateY(${offset + currentRotX * 0.2}deg)
-        translateZ(${Math.abs(currentRotX) * 0.8}px)
+  // Show user info if logged in
+  if (!isOpen) {
+    const user = typeof getUser === 'function' ? getUser() : null;
+    const userSection = document.getElementById('mobile-menu-user');
+    if (userSection && user) {
+      userSection.style.display = 'flex';
+      userSection.innerHTML = `
+        <span style="color:rgba(255,255,255,.5);font-size:14px;">Hi, ${user.name.split(' ')[0]}</span>
+        <button onclick="gotoDashboard();toggleMobileMenu()" style="padding:10px 24px;background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Dashboard</button>
+        <button onclick="logout();toggleMobileMenu()" style="padding:10px 24px;background:none;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Sign Out</button>
       `;
-      card.style.boxShadow = `0 ${10 + Math.abs(currentRotX)}px ${20 + Math.abs(currentRotX) * 2}px rgba(0,0,0,0.1)`;
-    });
-
-    requestAnimationFrame(animateTilt);
+    }
   }
-
-  // Set cursor
-  scene.style.cursor = 'grab';
-  scene.style.userSelect = 'none';
-
-  animateTilt();
 }
-</script>
-<script>
+
+// ── INVENT GSAP animation ─────────────────────────────
 (function() {
   function waitForGSAP() {
     if (typeof gsap === 'undefined') { setTimeout(waitForGSAP, 100); return; }
-
-    // INVENT — slides up from bottom, no fade
-    const invent = document.querySelector('.invent') || document.getElementById('invent-text');
+    const invent = document.getElementById('invent-text');
     if (invent) {
-      gsap.from(invent, {
-        y: 200,
-        duration: 1.2,
-        ease: 'power4.out',
-        delay: 0.3,
-      });
+      gsap.from(invent, { y: 200, duration: 1.2, ease: 'power4.out', delay: 0.3 });
     }
-
   }
   waitForGSAP();
 })();
