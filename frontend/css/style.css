@@ -1,27 +1,31 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink: #0a0a0f;
-  --ink-2: #1c1c28;
-  --muted: #6b6b85;
-  --surface: #f4f3f8;
-  --surface-2: #eceaf4;
-  --white: #ffffff;
-  --accent: #5b4cf5;
-  --accent-2: #7c6ff7;
-  --accent-glow: rgba(91,76,245,.12);
-  --teal: #00c9a7;
-  --teal-dim: rgba(0,201,167,.12);
-  --amber: #f59e0b;
-  --amber-dim: rgba(245,158,11,.12);
-  --rose: #f43f5e;
-  --rose-dim: rgba(244,63,94,.12);
-  --border: rgba(0,0,0,.07);
-  --border-2: rgba(0,0,0,.12);
-  --radius: 12px;
-  --radius-lg: 20px;
-  --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.06);
-  --shadow-lg: 0 2px 8px rgba(0,0,0,.04), 0 16px 48px rgba(0,0,0,.10);
+  /* ── NEW BLUE THEME ── */
+  --accent:       #2196f3;
+  --accent-2:     #1565c0;
+  --accent-glow:  rgba(33,150,243,.12);
+  --accent-dim:   rgba(33,150,243,.08);
+
+  --teal:         #00acc1;
+  --teal-dim:     rgba(0,172,193,.12);
+
+  --amber:        #f59e0b;
+  --amber-dim:    rgba(245,158,11,.12);
+
+  --rose:         #f43f5e;
+  --rose-dim:     rgba(244,63,94,.12);
+
+  --ink:          #0a0a0f;
+  --muted:        #64748b;
+  --border:       #e8f4fd;
+  --border-2:     #d0e8f8;
+
+  --surface:      #f0f8ff;
+  --surface-2:    #e8f4fd;
+
+  --hero-blue:    #b8d4e8;
+  --section-blue: #ddeef8;
 }
 
 html { scroll-behavior: smooth; }
