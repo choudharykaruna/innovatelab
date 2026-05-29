@@ -13,7 +13,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
-
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleDashboardSidebar()"></div>
 <!-- NAV -->
 <nav id="main-nav">
   <a class="nav-logo" href="index.html">
@@ -23,6 +23,19 @@
     <span id="nav-username" style="font-size:14px;color:var(--muted);"></span>
     <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
   </div>
+  <!-- Add this inside your top nav -->
+<button id="dashboard-menu-btn" onclick="toggleDashboardSidebar()" style="
+  display:none;
+  background:none;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-size:18px;
+  color:var(--ink);
+  align-items:center;
+  justify-content:center;
+">☰</button>
 </nav>
 
 <!-- DASHBOARD LAYOUT -->
@@ -707,5 +720,17 @@
 <script src="js/dashboard.js"></script>
 <script src="js/animations.js"></script>
 <!-- This is already handled inline above, no extra modal needed -->
+<script>
+// ── Mobile Sidebar Toggle ─────────────────────────────
+function toggleDashboardSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (!sidebar) return;
+  const isOpen = sidebar.classList.contains('open');
+  sidebar.classList.toggle('open', !isOpen);
+  if (overlay) overlay.classList.toggle('open', !isOpen);
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+</script>
 </body>
 </html>
