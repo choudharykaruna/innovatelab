@@ -214,3 +214,47 @@ footer { background: var(--surface); padding: 40px 48px; border-top: 1px solid v
 .empty-state { text-align: center; padding: 60px 24px; color: var(--muted); }
 .empty-state-icon { font-size: 44px; margin-bottom: 14px; }
 .empty-state-text { font-size: 15px; }
+
+/* ── CTA PATH SECTION MOBILE ── */
+@media (max-width: 768px) {
+  #cta-path {
+    min-height: 800px !important;
+    padding: 40px 0 60px !important;
+  }
+
+  #cta-path > div[style*="justify-content:flex-end"] {
+    justify-content: center !important;
+    padding: 0 24px !important;
+    align-items: flex-end !important;
+    min-height: 800px !important;
+  }
+
+  #cta-path #cta-content-box {
+    max-width: 100% !important;
+    padding-bottom: 40px !important;
+  }
+
+  #cta-path h2 {
+    font-size: clamp(28px, 8vw, 40px) !important;
+  }
+
+  /* Scale down path SVG on mobile */
+  #path-svg {
+    viewBox: 0 0 600 800 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #cta-path {
+    min-height: 700px !important;
+  }
+
+  #cta-path h2 {
+    font-size: 28px !important;
+  }
+
+  #cta-path button {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+}
