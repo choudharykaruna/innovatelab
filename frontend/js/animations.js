@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTrigger: {
         trigger: trigger,
         start: 'top 82%',
-        toggleActions: 'play none none none',
+        toggleActions: 'play none none reverse',
       },
       ...vars,
       clearProps: 'all',

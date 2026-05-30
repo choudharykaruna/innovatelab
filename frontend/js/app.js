@@ -122,30 +122,67 @@ async function handleRegister() {
 
   errorEl.classList.remove('visible');
 
+  // ── Required fields ──────────────────────────────
   if (!name || !email || !password) {
     errorEl.textContent = 'Name, email and password are required';
     errorEl.classList.add('visible');
     return;
   }
-  if (password.length < 6) {
-    errorEl.textContent = 'Password must be at least 6 characters';
+
+  // ── Email format ──────────────────────────────────
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    errorEl.textContent = 'Please enter a valid email like example@gmail.com';
     errorEl.classList.add('visible');
     return;
   }
 
+  // ── Password strength ─────────────────────────────
+  if (password.length < 8) {
+    errorEl.textContent = 'Password must be at least 8 characters';
+    errorEl.classList.add('visible');
+    return;
+  }
+  if (!/[A-Z]/.test(password)) {
+    errorEl.textContent = 'Password must contain at least one uppercase letter (A-Z)';
+    errorEl.classList.add('visible');
+    return;
+  }
+  if (!/[0-9]/.test(password)) {
+    errorEl.textContent = 'Password must contain at least one number (0-9)';
+    errorEl.classList.add('visible');
+    return;
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    errorEl.textContent = 'Password must contain at least one special character (!@#$...)';
+    errorEl.classList.add('visible');
+    return;
+  }
+
+  // ── Submit ────────────────────────────────────────
+  const btn = document.querySelector('#register-modal .btn-accent');
+  if (btn) { btn.textContent = 'Creating...'; btn.disabled = true; }
+
   try {
-    const data = await api('POST', '/auth/register', { name, email, password, grade, school, role: 'student' });
+    const data = await api('POST', '/auth/register', {
+      name, email, password, grade, school, role: 'student'
+    });
     saveAuth(data.token, data.user);
     closeModal('register-modal');
     updateNav();
-    toast('Account created! Welcome, ' + data.user.name.split(' ')[0] + '!', 'success');
+    if (data.requiresVerification) {
+      toast('Account created! Check your email to verify 📧', 'success');
+    } else {
+      toast('Welcome, ' + data.user.name.split(' ')[0] + '!', 'success');
+    }
     setTimeout(() => window.location.href = 'dashboard.html', 800);
   } catch (err) {
     errorEl.textContent = err.message;
     errorEl.classList.add('visible');
+  } finally {
+    if (btn) { btn.textContent = 'Create Account →'; btn.disabled = false; }
   }
 }
-
 // ── LOAD COURSES ─────────────────────────────────────
 let allCourses = [];
 

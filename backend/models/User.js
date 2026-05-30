@@ -4,7 +4,17 @@ const bcrypt = require('bcryptjs');
 const userSchema = new mongoose.Schema({
   // Basic
   name:           { type: String, required: true, trim: true },
-  email:          { type: String, required: true, unique: true, lowercase: true },
+  email: {
+  type:     String,
+  required: [true, 'Email is required'],
+  unique:   true,
+  trim:     true,
+  lowercase: true,
+  match: [
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    'Please enter a valid email address'
+  ],
+},
   password:       { type: String, required: true, minlength: 6 },
   role:           { type: String, enum: ['student', 'trainer', 'admin'], default: 'student' },
 
@@ -50,11 +60,13 @@ const userSchema = new mongoose.Schema({
 
   // Avatar
   avatar:         { type: String, default: '' },
-  avatarColor:    { type: String, default: '#5b4cf5' },
+  avatarColor:    { type: String, default: '#2196f3' },
   photo:          { type: String, default: '' },
 
   // Trainer ID
   trainerId:      { type: String, default: '' },
+
+  isVerified: { type:    Boolean, default: false, },
 
 }, { timestamps: true });
 
