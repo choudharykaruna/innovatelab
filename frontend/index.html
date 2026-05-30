@@ -314,7 +314,7 @@
 
 /* ── CTA ── */
 .cta-section {
-  background: linear-gradient(135deg, #1565c0, #2196f3);
+  background: linear-gradient(135deg, #feffff, #fbfcfd);
   padding:96px 48px;
   text-align:center;
   position:relative;
@@ -327,8 +327,8 @@
   background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,255,255,.08) 0%,transparent 70%);
 }
 .cta-content { position:relative;z-index:1; }
-.cta-title { font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:800;color:white;margin-bottom:16px;line-height:1.1; }
-.cta-sub { font-size:17px;color:rgba(255,255,255,.7);max-width:480px;margin:0 auto 40px;line-height:1.7;font-weight:300; }
+.cta-title { font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:800;color:#1565c0;margin-bottom:16px;line-height:1.1; }
+.cta-sub { font-size:17px;color: #2196f3 ;max-width:480px;margin:0 auto 40px;line-height:1.7;font-weight:300; }
 
 /* ── FOOTER ── */
 .footer-new {
@@ -1240,7 +1240,7 @@
         <div class="pricing-period">per month</div>
         <div class="pricing-desc">For institutions that want to bring InnovateLab to their entire student body.</div>
         <ul class="pricing-features-new">
-          <li><div class="check">✓</div> Up to 100 students</div></li>
+          <li><div class="check">✓</div> Up to 100 students</li>
           <li><div class="check">✓</div> Admin dashboard</li>
           <li><div class="check">✓</div> Device inventory management</li>
           <li><div class="check">✓</div> Custom branding</li>
@@ -1252,17 +1252,119 @@
   </div>
 </section>
 
-<!-- ══════════════════ CTA ══════════════════ -->
-<section class="cta-section">
-  <div class="cta-content">
-    <h2 class="cta-title">Ready to build the future?</h2>
-    <p class="cta-sub">Join thousands of students already learning AI & IoT with InnovateLab.</p>
-    <button class="btn-hero-primary" style="font-size:16px;padding:16px 40px;" onclick="openModal('register-modal')">
-      Start Learning Today →
-    </button>
-  </div>
-</section>
+<!-- ══════════════════ CTA + PATH SECTION ══════════════════ -->
+<section id="cta-path" style="
+  background: white;
+  padding: 60px 0 80px;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+">
 
+  <!-- Dot pattern -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle,#d0e8f8 1px,transparent 1px);background-size:28px 28px;opacity:0.4;pointer-events:none;"></div>
+
+  <!-- Circuit lines -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.1;" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+    <path d="M 0 80 L 80 80 L 80 40 L 160 40" stroke="#2196f3" stroke-width="1.5" fill="none"/>
+    <circle cx="80" cy="80" r="4" fill="#2196f3"/>
+    <path d="M 0 140 L 50 140 L 50 180 L 110 180" stroke="#2196f3" stroke-width="1.5" fill="none"/>
+    <circle cx="50" cy="140" r="3" fill="#2196f3"/>
+    <path d="M 1200 60 L 1100 60 L 1100 100 L 1020 100" stroke="#2196f3" stroke-width="1.5" fill="none"/>
+    <circle cx="1100" cy="60" r="4" fill="#2196f3"/>
+    <path d="M 1200 480 L 1120 480 L 1120 440 L 1060 440" stroke="#2196f3" stroke-width="1.5" fill="none"/>
+    <circle cx="1120" cy="480" r="4" fill="#2196f3"/>
+    <path d="M 0 520 L 60 520 L 60 480 L 120 480" stroke="#2196f3" stroke-width="1.5" fill="none"/>
+    <circle cx="60" cy="520" r="3" fill="#2196f3"/>
+  </svg>
+
+  <!-- Full width SVG canvas for path + plane -->
+  <svg id="path-svg" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+
+    <!-- Ghost dashed path — ends near button (1000, 300) -->
+    <path id="ghost-path"
+      d="M 150 80 C 150 180, 160 240, 220 310 C 280 380, 340 400, 420 430 C 500 460, 600 450, 700 400 C 800 350, 880 320, 1000 300"
+      stroke="#e0f0ff" stroke-width="2.5" fill="none" stroke-dasharray="6,8"/>
+
+    <!-- Animated path -->
+    <path id="journey-path-animated"
+      d="M 150 80 C 150 180, 160 240, 220 310 C 280 380, 340 400, 420 430 C 500 460, 600 450, 700 400 C 800 350, 880 320, 1000 300"
+      stroke="#2196f3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Dot 1 — Learn -->
+    <circle id="dot-1" cx="150" cy="80"  r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
+    <circle id="d1i"   cx="150" cy="80"  r="5"  fill="#2196f3" opacity="0"/>
+
+    <!-- Dot 2 — Build -->
+    <circle id="dot-2" cx="220" cy="310" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
+    <circle id="d2i"   cx="220" cy="310" r="5"  fill="#2196f3" opacity="0"/>
+
+    <!-- Dot 3 — Innovate -->
+    <circle id="dot-3" cx="420" cy="430" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
+    <circle id="d3i"   cx="420" cy="430" r="5"  fill="#2196f3" opacity="0"/>
+
+    <!-- Dot 4 — Lead -->
+    <circle id="dot-4" cx="1000" cy="300" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
+    <circle id="d4i"   cx="1000" cy="300" r="5"  fill="#2196f3" opacity="0"/>
+
+    <!-- Learn label -->
+    <g id="label-1" opacity="0">
+      <text x="170" y="74"  font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Learn</text>
+      <text x="170" y="90"  font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Smart learning experiences</text>
+    </g>
+
+    <!-- Build label -->
+    <g id="label-2" opacity="0">
+      <text x="240" y="304" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Build</text>
+      <text x="240" y="320" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Hands-on IoT projects</text>
+    </g>
+
+    <!-- Innovate label -->
+    <g id="label-3" opacity="0">
+      <text x="350" y="455" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Innovate</text>
+      <text x="350" y="471" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Turn ideas into real solutions</text>
+    </g>
+
+    <!-- Lead label — near button -->
+    <g id="label-4" opacity="0">
+      <text x="870" y="294" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#2196f3">Lead</text>
+      <text x="870" y="310" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Shape the future</text>
+      <text x="870" y="324" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">with technology</text>
+    </g>
+
+  </svg>
+
+  <!-- CTA content — right side -->
+  <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 48px;display:flex;justify-content:flex-end;align-items:center;min-height:600px;">
+    <div id="cta-content-box" style="max-width:420px;text-align:center;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,56px);font-weight:800;color:#0a0a0f;line-height:1.05;margin-bottom:16px;">
+        Ready to build<br>
+        <span style="color:#2196f3;">the future?</span>
+      </h2>
+      <p style="font-size:16px;color:#64748b;margin:0 auto 32px;line-height:1.7;">
+        Join thousands of students already learning AI & IoT with InnovateLab.
+      </p>
+      <button id="cta-btn" onclick="openModal('register-modal')" style="
+        padding:14px 40px;
+        background:#2196f3;
+        color:white;
+        border:none;
+        border-radius:12px;
+        font-family:'Syne',sans-serif;
+        font-size:16px;
+        font-weight:700;
+        cursor:pointer;
+        transition:all .2s;
+        box-shadow:0 8px 24px rgba(33,150,243,.3);
+      "
+      onmouseover="this.style.background='#1976d2';this.style.transform='translateY(-2px)'"
+      onmouseout="this.style.background='#2196f3';this.style.transform='translateY(0)'">
+        Start Learning Today →
+      </button>
+    </div>
+  </div>
+
+</section>
 <!-- ══════════════════ FOOTER ══════════════════ -->
 <footer class="footer-new">
   <div class="footer-grid">
@@ -1401,6 +1503,125 @@ function toggleMobileMenu() {
       gsap.from(invent, { y: 200, duration: 1.2, ease: 'power4.out', delay: 0.3 });
     }
   }
+  waitForGSAP();
+})();
+</script>
+<script>
+(function() {
+  const section = document.getElementById('cta-path');
+  if (!section) return;
+
+  function waitForGSAP() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      setTimeout(waitForGSAP, 100); return;
+    }
+    init();
+  }
+
+  function init() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const animPath = document.getElementById('journey-path-animated');
+    const svgEl    = document.getElementById('path-svg');
+    if (!animPath || !svgEl) return;
+
+    const totalLen = animPath.getTotalLength();
+    animPath.style.strokeDasharray  = totalLen;
+    animPath.style.strokeDashoffset = totalLen;
+
+    // ── 3D Plane image ────────────────────────────────
+    const ns    = 'http://www.w3.org/2000/svg';
+    const plane = document.createElementNS(ns, 'g');
+    plane.setAttribute('id', 'paper-plane');
+    plane.style.opacity = '0';
+
+    const planeImg = document.createElementNS(ns, 'image');
+    planeImg.setAttribute('href', 'public/plane.png');
+    planeImg.setAttribute('width',  '200');
+    planeImg.setAttribute('height', '200');
+    planeImg.setAttribute('x', '-100');
+    planeImg.setAttribute('y', '-100');
+    plane.appendChild(planeImg);
+    svgEl.appendChild(plane);
+
+    // ── Trail lines ───────────────────────────────────
+    const trail1 = document.createElementNS(ns, 'path');
+    const trail2 = document.createElementNS(ns, 'path');
+    trail1.setAttribute('fill', 'none');
+    trail1.setAttribute('stroke', 'rgba(33,150,243,0.2)');
+    trail1.setAttribute('stroke-width', '1.5');
+    trail1.setAttribute('stroke-linecap', 'round');
+    trail2.setAttribute('fill', 'none');
+    trail2.setAttribute('stroke', 'rgba(33,150,243,0.1)');
+    trail2.setAttribute('stroke-width', '1');
+    trail2.setAttribute('stroke-linecap', 'round');
+    svgEl.insertBefore(trail1, plane);
+    svgEl.insertBefore(trail2, plane);
+
+    // ── Dot stops ─────────────────────────────────────
+    const stops = [
+      { dot:'dot-1', inner:'d1i', label:'label-1', at: 0.02 },
+      { dot:'dot-2', inner:'d2i', label:'label-2', at: 0.30 },
+      { dot:'dot-3', inner:'d3i', label:'label-3', at: 0.58 },
+      { dot:'dot-4', inner:'d4i', label:'label-4', at: 0.88 },
+    ];
+
+    let trailPoints = [];
+
+    ScrollTrigger.create({
+      trigger: section,
+      start:   'top 70%',
+      end:     'bottom 30%',
+      scrub:   1,
+      onUpdate(self) {
+        const p   = self.progress;
+        const len = totalLen * p;
+
+        // Draw path
+        animPath.style.strokeDashoffset = totalLen - len;
+
+        // Move plane along path
+        if (p > 0.01) {
+          try {
+            const safeLen = Math.min(len, totalLen - 2);
+            const pt    = animPath.getPointAtLength(safeLen);
+            const ptFwd = animPath.getPointAtLength(Math.min(safeLen + 12, totalLen));
+            const angle = Math.atan2(ptFwd.y - pt.y, ptFwd.x - pt.x) * (180 / Math.PI);
+
+            plane.setAttribute('transform',
+              `translate(${pt.x}, ${pt.y}) rotate(${angle})`
+            );
+            plane.style.opacity = '1';
+
+            // Trail
+            trailPoints.push({ x: pt.x, y: pt.y });
+            if (trailPoints.length > 10) trailPoints.shift();
+
+            if (trailPoints.length > 2) {
+              trail1.setAttribute('d', `M ${trailPoints.map(p=>`${p.x},${p.y}`).join(' L ')}`);
+              trail2.setAttribute('d', `M ${trailPoints.map(p=>`${p.x-4},${p.y-4}`).join(' L ')}`);
+            }
+
+          } catch(e) {}
+        } else {
+          plane.style.opacity = '0';
+          trailPoints = [];
+        }
+
+        // Show dots + labels
+        stops.forEach(s => {
+          const show = p >= s.at ? '1' : '0';
+          const d = document.getElementById(s.dot);
+          const i = document.getElementById(s.inner);
+          const l = document.getElementById(s.label);
+          if (d) d.setAttribute('opacity', show);
+          if (i) i.setAttribute('opacity', show);
+          if (l) l.setAttribute('opacity', show);
+        });
+      }
+    });
+  }
+
   waitForGSAP();
 })();
 </script>
