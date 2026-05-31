@@ -1,24 +1,25 @@
 require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
-const express    = require('express');
-const mongoose   = require('mongoose');
-const cors       = require('cors');
-const path       = require('path');
-const helmet     = require('helmet');
-const rateLimit  = require('express-rate-limit');
+const express   = require('express');
+const cors      = require('cors');
+const path      = require('path');
+const helmet    = require('helmet');
+const rateLimit = require('express-rate-limit');
+const bcrypt    = require('bcryptjs');
+const prisma    = require('./prisma');
 
 const app  = express();
 const PORT = process.env.PORT || 4000;
 
 // ── Security Headers ────────────────────────────────
 app.use(helmet({
-  contentSecurityPolicy: false, // disabled to not break frontend
+  contentSecurityPolicy:    false,
   crossOriginEmbedderPolicy: false,
 }));
 
 // ── CORS ────────────────────────────────────────────
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  origin:         '*',
+  methods:        ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 app.options('*', cors());
@@ -29,22 +30,22 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // ── Global Rate Limit ───────────────────────────────
 const globalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100,
-  message: { error: 'Too many requests, please try again later.' },
+  windowMs:        15 * 60 * 1000,
+  max:             100,
+  message:         { error: 'Too many requests, please try again later.' },
   standardHeaders: true,
-  legacyHeaders: false,
-  skip: (req) => req.path === '/api/health', // skip health check
+  legacyHeaders:   false,
+  skip:            (req) => req.path === '/api/health',
 });
 app.use(globalLimiter);
 
 // ── Auth Rate Limit (stricter) ──────────────────────
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10, // 10 attempts per 15 min
-  message: { error: 'Too many login attempts. Please wait 15 minutes and try again.' },
+  windowMs:        15 * 60 * 1000,
+  max:             10,
+  message:         { error: 'Too many login attempts. Please wait 15 minutes and try again.' },
   standardHeaders: true,
-  legacyHeaders: false,
+  legacyHeaders:   false,
 });
 app.use('/api/auth/login',    authLimiter);
 app.use('/api/auth/register', authLimiter);
@@ -53,35 +54,44 @@ app.use('/api/reset/forgot',  authLimiter);
 // ── Serve frontend files ────────────────────────────
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-// ── Connect to MongoDB ──────────────────────────────
-mongoose.connect(process.env.MONGO_URI)
+// ── Connect to PostgreSQL via Prisma ─────────────────
+prisma.$connect()
   .then(() => {
-    console.log('✅  MongoDB Atlas connected!');
+    console.log('✅  PostgreSQL connected via Prisma!');
     createDefaultAdmin();
   })
   .catch((err) => {
-    console.error('❌  MongoDB connection failed:', err.message);
+    console.error('❌  Database connection failed:', err.message);
     process.exit(1);
   });
 
 // ── Create default admin if none exists ─────────────
 async function createDefaultAdmin() {
-  const User = require('./models/User');
-  const adminExists = await User.findOne({ role: 'admin' });
-  if (!adminExists) {
-    await User.create({
-      name:        'Admin',
-      email:       'admin@innovatelab.in',
-      password:    'Admin@1234!',
-      role:        'admin',
-      avatar:      'AD',
-      avatarColor: '#2196f3',
-      isVerified:  true,
+  try {
+    const existing = await prisma.user.findFirst({
+      where: { role: 'ADMIN' }
     });
-    console.log('👤  Default admin created');
-    console.log('    Email:    admin@innovatelab.in');
-    console.log('    Password: Admin@1234!');
-    console.log('    ⚠️  Change this password after first login!');
+
+    if (!existing) {
+      const hashed = await bcrypt.hash('Admin@1234!', 10);
+      await prisma.user.create({
+        data: {
+          name:        'Admin',
+          email:       'admin@innovatelab.in',
+          password:    hashed,
+          role:        'ADMIN',
+          avatar:      'AD',
+          avatarColor: '#2196f3',
+          isVerified:  true,
+        }
+      });
+      console.log('👤  Default admin created');
+      console.log('    Email:    admin@innovatelab.in');
+      console.log('    Password: Admin@1234!');
+      console.log('    ⚠️  Change this password after first login!');
+    }
+  } catch (err) {
+    console.error('Admin creation error:', err.message);
   }
 }
 
@@ -100,9 +110,10 @@ app.use('/api/reset',       require('./routes/resetpassword'));
 // ── Health Check ─────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({
-    status:  'ok',
-    message: 'InnovateLab API running!',
-    time:    new Date().toISOString(),
+    status:   'ok',
+    message:  'InnovateLab API running!',
+    database: 'PostgreSQL',
+    time:     new Date().toISOString(),
   });
 });
 
@@ -122,6 +133,13 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
 
+// ── Graceful shutdown ────────────────────────────────
+process.on('beforeExit', async () => {
+  await prisma.$disconnect();
+  console.log('🔌  Database disconnected');
+});
+
 app.listen(PORT, () => {
   console.log(`🚀  InnovateLab running at http://localhost:${PORT}`);
+  console.log(`📦  Database: PostgreSQL (Supabase)`);
 });

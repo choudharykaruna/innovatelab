@@ -1,12 +1,14 @@
 require('dotenv').config();
-const express = require('express');
-const jwt     = require('jsonwebtoken');
-const Joi     = require('joi');
-const User    = require('../models/User');
+const express  = require('express');
+const jwt      = require('jsonwebtoken');
+const bcrypt   = require('bcryptjs');
+const Joi      = require('joi');
+const crypto   = require('crypto');
+const prisma   = require('../prisma');
 const { Resend } = require('resend');
 
-const router  = express.Router();
-const resend  = new Resend(process.env.RESEND_API_KEY);
+const router = express.Router();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // ── Validation schemas ────────────────────────────
 const registerSchema = Joi.object({
@@ -19,7 +21,7 @@ const registerSchema = Joi.object({
                     .pattern(/[^A-Za-z0-9]/, 'special char')
                     .required()
                     .messages({
-                      'string.min':     'Password must be at least 8 characters',
+                      'string.min':          'Password must be at least 8 characters',
                       'string.pattern.name': 'Password must contain uppercase, number and special character',
                     }),
   role:           Joi.string().valid('student', 'trainer').default('student'),
@@ -32,10 +34,6 @@ const loginSchema = Joi.object({
   email:    Joi.string().email().required(),
   password: Joi.string().required(),
 });
-
-// ── Email verification token store (memory) ───────
-// In production use Redis or MongoDB
-const verificationTokens = {};
 
 // ── Send verification email ───────────────────────
 async function sendVerificationEmail(email, name, token) {
@@ -66,7 +64,7 @@ async function sendVerificationEmail(email, name, token) {
 // ── REGISTER ──────────────────────────────────────
 router.post('/register', async (req, res) => {
   try {
-    // 1. Validate input
+    // 1. Validate
     const { error, value } = registerSchema.validate(req.body, { abortEarly: false });
     if (error) {
       const messages = error.details.map(d => d.message).join(', ');
@@ -76,52 +74,63 @@ router.post('/register', async (req, res) => {
     const { name, email, password, role, grade, school, specialization } = value;
 
     // 2. Check existing
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    const existing = await prisma.user.findUnique({
+      where: { email: email.toLowerCase() }
+    });
     if (existing)
       return res.status(409).json({ error: 'Email already registered' });
 
-    // 3. Create avatar
-    const colors = ['#2196f3', '#00acc1', '#f59e0b', '#f43f5e'];
+    // 3. Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // 4. Avatar
+    const colors      = ['#2196f3', '#00acc1', '#f59e0b', '#f43f5e'];
     const avatar      = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
     const avatarColor = colors[Math.floor(Math.random() * colors.length)];
 
-    // 4. Create user (unverified)
-    const user = await User.create({
-      name,
-      email:          email.toLowerCase(),
-      password,
-      role:           ['student','trainer'].includes(role) ? role : 'student',
-      grade:          grade || null,
-      school:         school || '',
-      specialization: specialization || '',
-      avatar,
-      avatarColor,
-      isVerified:     false,
+    // 5. Create user
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email:          email.toLowerCase(),
+        password:       hashedPassword,
+        role:           role.toUpperCase(),
+        grade:          grade ? parseInt(grade) : null,
+        school:         school         || '',
+        specialization: specialization || '',
+        avatar,
+        avatarColor,
+        isVerified: false,
+      }
     });
 
-    // 5. Send verification email
-    const crypto = require('crypto');
+    // 6. Create verification token in DB
     const verifyToken = crypto.randomBytes(32).toString('hex');
-    verificationTokens[verifyToken] = {
-      userId:    user._id,
-      expiresAt: Date.now() + 24 * 60 * 60 * 1000,
-    };
+    const expiresAt   = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
+    await prisma.passwordReset.create({
+      data: {
+        email:     email.toLowerCase(),
+        token:     verifyToken,
+        expiresAt,
+      }
+    });
+
+    // 7. Send verification email
     try {
       await sendVerificationEmail(email, name, verifyToken);
     } catch (emailErr) {
       console.error('Verification email failed:', emailErr.message);
-      // Don't block registration if email fails
     }
 
-    // 6. Return token (allow login but show verification notice)
+    // 8. Return JWT token
     const token = jwt.sign(
-      { id: user._id, role: user.role, name: user.name },
+      { id: user.id, role: user.role, name: user.name },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
 
-    const { password: _, ...safeUser } = user.toObject();
+    const { password: _, ...safeUser } = user;
     res.status(201).json({
       token,
       user: safeUser,
@@ -146,27 +155,29 @@ router.post('/login', async (req, res) => {
     const { email, password } = value;
 
     // 2. Find user
-    const user = await User.findOne({ email: email.toLowerCase() });
+    const user = await prisma.user.findUnique({
+      where: { email: email.toLowerCase() }
+    });
     if (!user)
       return res.status(401).json({ error: 'Invalid email or password' });
 
     // 3. Check password
-    const match = await user.comparePassword(password);
+    const match = await bcrypt.compare(password, user.password);
     if (!match)
       return res.status(401).json({ error: 'Invalid email or password' });
 
     // 4. Issue token
     const token = jwt.sign(
-      { id: user._id, role: user.role, name: user.name },
+      { id: user.id, role: user.role, name: user.name },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
 
-    const { password: _, ...safeUser } = user.toObject();
+    const { password: _, ...safeUser } = user;
     res.json({
       token,
       user: safeUser,
-      verified: user.isVerified || false,
+      verified: user.isVerified,
     });
 
   } catch (err) {
@@ -179,18 +190,27 @@ router.post('/login', async (req, res) => {
 router.get('/verify-email/:token', async (req, res) => {
   try {
     const { token } = req.params;
-    const data = verificationTokens[token];
 
-    if (!data)
+    const record = await prisma.passwordReset.findUnique({
+      where: { token }
+    });
+
+    if (!record)
       return res.status(400).json({ error: 'Invalid or expired verification link' });
 
-    if (Date.now() > data.expiresAt) {
-      delete verificationTokens[token];
+    if (new Date() > record.expiresAt) {
+      await prisma.passwordReset.delete({ where: { token } });
       return res.status(400).json({ error: 'Verification link has expired' });
     }
 
-    await User.findByIdAndUpdate(data.userId, { isVerified: true });
-    delete verificationTokens[token];
+    // Mark user verified
+    await prisma.user.update({
+      where: { email: record.email },
+      data:  { isVerified: true }
+    });
+
+    // Delete used token
+    await prisma.passwordReset.delete({ where: { token } });
 
     res.json({ message: 'Email verified successfully! You can now login.' });
 
@@ -203,25 +223,58 @@ router.get('/verify-email/:token', async (req, res) => {
 router.post('/resend-verification', async (req, res) => {
   try {
     const { email } = req.body;
-    const user = await User.findOne({ email: email.toLowerCase() });
+
+    const user = await prisma.user.findUnique({
+      where: { email: email.toLowerCase() }
+    });
 
     if (!user)
       return res.status(404).json({ error: 'No account found' });
     if (user.isVerified)
       return res.status(400).json({ error: 'Email already verified' });
 
-    const crypto = require('crypto');
     const verifyToken = crypto.randomBytes(32).toString('hex');
-    verificationTokens[verifyToken] = {
-      userId:    user._id,
-      expiresAt: Date.now() + 24 * 60 * 60 * 1000,
-    };
+    const expiresAt   = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+    await prisma.passwordReset.create({
+      data: { email: email.toLowerCase(), token: verifyToken, expiresAt }
+    });
 
     await sendVerificationEmail(email, user.name, verifyToken);
     res.json({ message: 'Verification email sent!' });
 
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ── GET CURRENT USER ──────────────────────────────
+router.get('/me', async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader)
+      return res.status(401).json({ error: 'No token provided' });
+
+    const token   = authHeader.split(' ')[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.id },
+      select: {
+        id: true, name: true, email: true,
+        role: true, grade: true, school: true,
+        avatar: true, avatarColor: true,
+        isVerified: true, createdAt: true,
+      }
+    });
+
+    if (!user)
+      return res.status(404).json({ error: 'User not found' });
+
+    res.json({ user });
+
+  } catch (err) {
+    res.status(401).json({ error: 'Invalid token' });
   }
 });
 
