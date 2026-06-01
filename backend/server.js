@@ -8,6 +8,8 @@ const bcrypt    = require('bcryptjs');
 const prisma    = require('./prisma');
 
 const app  = express();
+// Trust Render's proxy
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
 // ── Security Headers ────────────────────────────────
