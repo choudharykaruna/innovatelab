@@ -3,9 +3,13 @@ const { PrismaPg }     = require('@prisma/adapter-pg');
 const { Pool }         = require('pg');
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl:              { rejectUnauthorized: false },
-  family:           4, // ← Force IPv4
+  host:     'db.lcvnfislbsqtkazmotki.supabase.co',
+  port:     5432,
+  database: 'postgres',
+  user:     'postgres',
+  password: process.env.DB_PASSWORD,
+  ssl:      { rejectUnauthorized: false },
+  family:   4,
 });
 
 const adapter = new PrismaPg(pool);
