@@ -53,8 +53,18 @@ app.use('/api/auth/login',    authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/reset/forgot',  authLimiter);
 
-// ── Serve frontend files ────────────────────────────
-app.use(express.static(path.join(__dirname, '../frontend')));
+// ── Serve frontend files (no HTML caching) ──────────
+app.use(express.static(path.join(__dirname, '../frontend'), {
+  etag:         false,
+  lastModified: false,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma',  'no-cache');
+      res.setHeader('Expires', '0');
+    }
+  }
+}));
 
 // ── Connect to PostgreSQL via Prisma ─────────────────
 prisma.$connect()
@@ -126,6 +136,9 @@ app.use('/api/*', (req, res) => {
 
 // ── Serve Frontend ───────────────────────────────────
 app.get('*', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma',  'no-cache');
+  res.setHeader('Expires', '0');
   res.sendFile(path.join(__dirname, '../frontend/index.html'));
 });
 
