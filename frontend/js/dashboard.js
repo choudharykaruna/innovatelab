@@ -6,14 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('nav-username').textContent = 'Hi, ' + user.name.split(' ')[0];
 
   // Show correct sidebar nav
-  if (user.role === 'student') {
+  if (user.role === 'STUDENT') {
     document.getElementById('student-nav').style.display = 'block';
     loadStudentDashboard();
-  } else if (user.role === 'trainer') {
+  } else if (user.role === 'TRAINER') {
     document.getElementById('trainer-nav').style.display = 'block';
     showTab('t-overview');
     loadTrainerDashboard();
-  } else if (user.role === 'admin') {
+  } else if (user.role === 'ADMIN') {
     document.getElementById('admin-nav').style.display = 'block';
     showTab('a-overview');
     loadAdminDashboard();
@@ -36,6 +36,7 @@ function showTab(tabId) {
   if (tabId === 'a-announcements') loadAnnouncements('a-announcements-list');
   if (tabId === 't-liveclasses') { loadTrainerLiveClasses(); loadCoursesDropdown(); }
 if (tabId === 's-liveclasses') loadStudentLiveClasses();
+if (tabId === 'a-liveclasses') loadAdminLiveClasses();
 }
 function openModal(id)  { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1420,6 +1421,32 @@ async function loadStudentLiveClasses() {
 
     el.innerHTML = html;
 
+  } catch (err) {
+    toast('Error loading live classes: ' + err.message, 'error');
+  }
+}
+// Load live classes for admin
+async function loadAdminLiveClasses() {
+  try {
+    const classes = await api('GET', '/liveclasses');
+    const el = document.getElementById('a-liveclasses-list');
+    if (!classes.length) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📅</div><div class="empty-state-text">No live classes yet</div></div>`;
+      return;
+    }
+    el.innerHTML = classes.map(cls => {
+      const d = new Date(cls.date);
+      return `
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="flex:1;">
+              <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;">${cls.title}</div>
+              <div style="font-size:13px;color:var(--muted);">📅 ${d.toLocaleDateString()} · ⏰ ${d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · ⏱ ${cls.duration}</div>
+            </div>
+            <span class="badge ${cls.status==='live'?'badge-rose':cls.status==='completed'?'badge-green':'badge-purple'}">${cls.status}</span>
+          </div>
+        </div>`;
+    }).join('');
   } catch (err) {
     toast('Error loading live classes: ' + err.message, 'error');
   }
