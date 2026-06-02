@@ -13,17 +13,40 @@ const PORT = process.env.PORT || 4000;
 
 // ── Security Headers ────────────────────────────────
 app.use(helmet({
-  contentSecurityPolicy:    false,
+  contentSecurityPolicy:     false,
   crossOriginEmbedderPolicy: false,
 }));
 
 // ── CORS ────────────────────────────────────────────
+const allowedOrigins = [
+  'https://learn.kulfiwala.in',
+  'https://innovatelab-theta.vercel.app',
+  'https://innovatelab-backend.onrender.com',
+  'http://localhost:4000',
+  'http://localhost:3000',
+  'http://127.0.0.1:5500',
+];
+
 app.use(cors({
-  origin:         '*',
-  methods:        ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  origin: function(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(null, true); // allow all for now
+  },
+  methods:             ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders:      ['Content-Type', 'Authorization'],
+  credentials:         true,
+  optionsSuccessStatus: 200,
 }));
-app.options('*', cors());
+
+// ── Manual CORS headers (extra safety) ──────────────
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin',  '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  next();
+});
 
 // ── Body Parser ─────────────────────────────────────
 app.use(express.json({ limit: '10mb' }));
@@ -52,7 +75,7 @@ app.use('/api/auth/login',    authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/reset/forgot',  authLimiter);
 
-// ── Routes (BEFORE static files) ────────────────────
+// ── API Routes ───────────────────────────────────────
 app.use('/api/auth',        require('./routes/auth'));
 app.use('/api/courses',     require('./routes/courses'));
 app.use('/api/devices',     require('./routes/devices'));
@@ -79,25 +102,25 @@ app.use('/api/*', (req, res) => {
   res.status(404).json({ error: 'API endpoint not found' });
 });
 
-// ── Serve frontend static files (no HTML caching) ───
+// ── Serve frontend static files ──────────────────────
 app.use(express.static(path.join(__dirname, '../frontend'), {
   etag:         false,
   lastModified: false,
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('.html')) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      res.setHeader('Pragma',  'no-cache');
-      res.setHeader('Expires', '0');
+      res.setHeader('Pragma',        'no-cache');
+      res.setHeader('Expires',       '0');
     }
   }
 }));
 
-// ── SPA fallback — only for non-file routes ──────────
+// ── SPA fallback ──────────────────────────────────────
 app.get('*', (req, res, next) => {
   if (req.path.includes('.')) return next();
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-  res.setHeader('Pragma',  'no-cache');
-  res.setHeader('Expires', '0');
+  res.setHeader('Pragma',        'no-cache');
+  res.setHeader('Expires',       '0');
   res.sendFile(path.join(__dirname, '../frontend/index.html'));
 });
 
@@ -107,18 +130,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
 
-// ── Connect to PostgreSQL via Prisma ─────────────────
-prisma.$connect()
-  .then(() => {
-    console.log('✅  PostgreSQL connected via Prisma!');
-    createDefaultAdmin();
-  })
-  .catch((err) => {
-    console.error('❌  Database connection failed:', err.message);
-    process.exit(1);
-  });
-
-// ── Create default admin if none exists ─────────────
+// ── Create default admin ──────────────────────────────
 async function createDefaultAdmin() {
   try {
     const existing = await prisma.user.findFirst({
@@ -138,19 +150,40 @@ async function createDefaultAdmin() {
         }
       });
       console.log('👤  Default admin created');
+      console.log('    Email:    admin@innovatelab.in');
+      console.log('    Password: Admin@1234!');
     }
   } catch (err) {
     console.error('Admin creation error:', err.message);
   }
 }
 
-// ── Graceful shutdown ────────────────────────────────
+// ── Start server ──────────────────────────────────────
+async function startServer() {
+  try {
+    await prisma.$connect();
+    console.log('✅  PostgreSQL connected via Prisma!');
+    await createDefaultAdmin();
+
+    app.listen(PORT, () => {
+      console.log(`🚀  InnovateLab running at http://localhost:${PORT}`);
+      console.log(`📦  Database: PostgreSQL (Supabase)`);
+    });
+  } catch (err) {
+    console.error('❌  Failed to start server:', err.message);
+    process.exit(1);
+  }
+}
+
+// ── Graceful shutdown ─────────────────────────────────
 process.on('beforeExit', async () => {
   await prisma.$disconnect();
   console.log('🔌  Database disconnected');
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀  InnovateLab running at http://localhost:${PORT}`);
-  console.log(`📦  Database: PostgreSQL (Supabase)`);
+process.on('SIGTERM', async () => {
+  await prisma.$disconnect();
+  process.exit(0);
 });
+
+startServer();
