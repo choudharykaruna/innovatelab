@@ -8,7 +8,6 @@ const bcrypt    = require('bcryptjs');
 const prisma    = require('./prisma');
 
 const app  = express();
-// Trust Render's proxy
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
@@ -53,61 +52,7 @@ app.use('/api/auth/login',    authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/reset/forgot',  authLimiter);
 
-// ── Serve frontend files (no HTML caching) ──────────
-app.use(express.static(path.join(__dirname, '../frontend'), {
-  etag:         false,
-  lastModified: false,
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      res.setHeader('Pragma',  'no-cache');
-      res.setHeader('Expires', '0');
-    }
-  }
-}));
-
-// ── Connect to PostgreSQL via Prisma ─────────────────
-prisma.$connect()
-  .then(() => {
-    console.log('✅  PostgreSQL connected via Prisma!');
-    createDefaultAdmin();
-  })
-  .catch((err) => {
-    console.error('❌  Database connection failed:', err.message);
-    process.exit(1);
-  });
-
-// ── Create default admin if none exists ─────────────
-async function createDefaultAdmin() {
-  try {
-    const existing = await prisma.user.findFirst({
-      where: { role: 'ADMIN' }
-    });
-
-    if (!existing) {
-      const hashed = await bcrypt.hash('Admin@1234!', 10);
-      await prisma.user.create({
-        data: {
-          name:        'Admin',
-          email:       'admin@innovatelab.in',
-          password:    hashed,
-          role:        'ADMIN',
-          avatar:      'AD',
-          avatarColor: '#2196f3',
-          isVerified:  true,
-        }
-      });
-      console.log('👤  Default admin created');
-      console.log('    Email:    admin@innovatelab.in');
-      console.log('    Password: Admin@1234!');
-      console.log('    ⚠️  Change this password after first login!');
-    }
-  } catch (err) {
-    console.error('Admin creation error:', err.message);
-  }
-}
-
-// ── Routes ──────────────────────────────────────────
+// ── Routes (BEFORE static files) ────────────────────
 app.use('/api/auth',        require('./routes/auth'));
 app.use('/api/courses',     require('./routes/courses'));
 app.use('/api/devices',     require('./routes/devices'));
@@ -129,13 +74,27 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// ── 404 Handler ──────────────────────────────────────
+// ── 404 Handler for API ──────────────────────────────
 app.use('/api/*', (req, res) => {
   res.status(404).json({ error: 'API endpoint not found' });
 });
 
-// ── Serve Frontend ───────────────────────────────────
-app.get('*', (req, res) => {
+// ── Serve frontend static files (no HTML caching) ───
+app.use(express.static(path.join(__dirname, '../frontend'), {
+  etag:         false,
+  lastModified: false,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma',  'no-cache');
+      res.setHeader('Expires', '0');
+    }
+  }
+}));
+
+// ── SPA fallback — only for non-file routes ──────────
+app.get('*', (req, res, next) => {
+  if (req.path.includes('.')) return next();
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma',  'no-cache');
   res.setHeader('Expires', '0');
@@ -147,6 +106,43 @@ app.use((err, req, res, next) => {
   console.error('Unhandled error:', err.message);
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
+
+// ── Connect to PostgreSQL via Prisma ─────────────────
+prisma.$connect()
+  .then(() => {
+    console.log('✅  PostgreSQL connected via Prisma!');
+    createDefaultAdmin();
+  })
+  .catch((err) => {
+    console.error('❌  Database connection failed:', err.message);
+    process.exit(1);
+  });
+
+// ── Create default admin if none exists ─────────────
+async function createDefaultAdmin() {
+  try {
+    const existing = await prisma.user.findFirst({
+      where: { role: 'ADMIN' }
+    });
+    if (!existing) {
+      const hashed = await bcrypt.hash('Admin@1234!', 10);
+      await prisma.user.create({
+        data: {
+          name:        'Admin',
+          email:       'admin@innovatelab.in',
+          password:    hashed,
+          role:        'ADMIN',
+          avatar:      'AD',
+          avatarColor: '#2196f3',
+          isVerified:  true,
+        }
+      });
+      console.log('👤  Default admin created');
+    }
+  } catch (err) {
+    console.error('Admin creation error:', err.message);
+  }
+}
 
 // ── Graceful shutdown ────────────────────────────────
 process.on('beforeExit', async () => {
