@@ -18,35 +18,13 @@ app.use(helmet({
 }));
 
 // ── CORS ────────────────────────────────────────────
-const allowedOrigins = [
-  'https://learn.kulfiwala.in',
-  'https://innovatelab-theta.vercel.app',
-  'https://innovatelab-backend.onrender.com',
-  'http://localhost:4000',
-  'http://localhost:3000',
-  'http://127.0.0.1:5500',
-];
-
 app.use(cors({
-  origin: function(origin, callback) {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(null, true); // allow all for now
-  },
+  origin: '*',
   methods:             ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders:      ['Content-Type', 'Authorization'],
-  credentials:         true,
   optionsSuccessStatus: 200,
 }));
-
-// ── Manual CORS headers (extra safety) ──────────────
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin',  '*');
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  next();
-});
+app.options('*', cors());
 
 // ── Body Parser ─────────────────────────────────────
 app.use(express.json({ limit: '10mb' }));
