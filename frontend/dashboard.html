@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,24 +48,24 @@
 
     <!-- STUDENT NAV -->
     <div id="student-nav" style="display:none;">
-  <div class="dash-nav-group">
-    <div class="dash-nav-group-label">Student</div>
-    <div class="dash-nav-item active" onclick="showTab('s-overview')">
-      <span class="nav-icon">🏠</span> Overview
-    </div>
-    <div class="dash-nav-item" onclick="showTab('s-courses')">
-      <span class="nav-icon">📚</span> My Courses
+      <div class="dash-nav-group">
+        <div class="dash-nav-group-label">Student</div>
+        <div class="dash-nav-item active" onclick="showTab('s-overview')">
+          <span class="nav-icon">🏠</span> Overview
+        </div>
+        <div class="dash-nav-item" onclick="showTab('s-courses')">
+          <span class="nav-icon">📚</span> My Courses
+        </div>
+        <div class="dash-nav-item" onclick="showTab('s-device')">
+          <span class="nav-icon">🔧</span> My Device
+        </div>
+        <div class="dash-nav-item" onclick="showTab('s-certificates')">
+          <span class="nav-icon">🏆</span> Certificates
+        </div>
+      </div>
     </div>
     <div class="dash-nav-item" onclick="showTab('s-liveclasses')">
-      <span class="nav-icon">🔴</span> Live Classes
-    </div>
-    <div class="dash-nav-item" onclick="showTab('s-device')">
-      <span class="nav-icon">🔧</span> My Device
-    </div>
-    <div class="dash-nav-item" onclick="showTab('s-certificates')">
-      <span class="nav-icon">🏆</span> Certificates
-    </div>
-  </div>
+  <span class="nav-icon">🔴</span> Live Classes
 </div>
 
 <!-- TRAINER NAV -->
@@ -113,9 +114,6 @@
 <div class="dash-nav-item" onclick="showTab('a-announcements')">
   <span class="nav-icon">📢</span> Announcements
 </div>
-<div class="dash-nav-item" onclick="showTab('a-liveclasses')">
-  <span class="nav-icon">🔴</span> Live Classes
-</div>
       </div>
     </div>
 
@@ -128,7 +126,6 @@
 
   <!-- MAIN CONTENT -->
   <main class="dash-main">
-  
 
     <!-- ═══════ STUDENT TABS ═══════ -->
 
@@ -645,14 +642,7 @@
         <div id="a-announcements-list"><div class="loading-state"><div class="spinner"></div></div></div>
       </div>
     </div>
-<!-- Admin Live Classes -->
-    <div class="dash-tab" id="tab-a-liveclasses" style="display:none;">
-      <div class="dash-page-title">Live Classes</div>
-      <div class="dash-page-sub">All scheduled live classes</div>
-      <div id="a-liveclasses-list">
-        <div class="loading-state"><div class="spinner"></div></div>
-      </div>
-    </div>
+
   </main>
 </div>
 
@@ -727,8 +717,8 @@
 </div>
 
 <div id="toast-container"></div>
-<script src="js/app.js?v=2"></script>
-<script src="js/dashboard.js?v=2"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
 <script src="js/animations.js"></script>
 <!-- This is already handled inline above, no extra modal needed -->
 <script>
