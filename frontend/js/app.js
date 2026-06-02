@@ -1,4 +1,4 @@
-const API = 'https://innovatelab-backend.onrender.com/api';
+const API = 'https://innovatelab.onrender.com/api';
 
 // ── TOKEN HELPERS ────────────────────────────────────
 function getToken() { return localStorage.getItem('token'); }
