@@ -589,26 +589,28 @@
     color:#0a0a0f;
   ">☰</button>
 
-  <!-- Mobile full screen menu -->
-  <div id="mobile-menu" style="
-    display:none;
-    position:fixed;
-    top:0;left:0;right:0;bottom:0;
-    background:rgba(10,10,15,0.97);
-    z-index:1000;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:28px;
-  ">
-    <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:20px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">✕</button>
-    <div id="mobile-menu-user" style="display:none;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px;"></div>
-    <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Features</a>
-    <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Courses</a>
-    <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Mentors</a>
-    <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Pricing</a>
-    <button onclick="openModal('register-modal');toggleMobileMenu()" style="padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">Get Started</button>
-  </div>
+ <!-- Mobile full screen menu -->
+<div id="mobile-menu" style="
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(10,10,15,0.97);
+  z-index:1000;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+">
+  <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:20px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">✕</button>
+  <div id="mobile-menu-user" style="display:none;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px;"></div>
+  <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Features</a>
+  <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Courses</a>
+  <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Mentors</a>
+  <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Pricing</a>
+  <button id="mobile-dashboard-btn" onclick="window.location.href='dashboard.html'" style="display:none;padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">📊 Dashboard</button>
+  <button id="mobile-signout-btn" onclick="localStorage.clear();window.location.reload();toggleMobileMenu()" style="display:none;padding:12px 40px;background:none;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:600;cursor:pointer;">Sign Out</button>
+  <button id="mobile-getstarted-btn" onclick="openModal('register-modal');toggleMobileMenu()" style="padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">Get Started</button>
+</div>
 </nav>
 
 <!-- LOGIN MODAL -->
@@ -1481,22 +1483,18 @@ function toggleMobileMenu() {
 
   if (!isOpen) {
     const user = typeof getUser === 'function' ? getUser() : null;
-    const userSection = document.getElementById('mobile-menu-user');
-    const getStartedBtn = menu.querySelector('button[onclick*="register-modal"]');
+    const dashBtn     = document.getElementById('mobile-dashboard-btn');
+    const signoutBtn  = document.getElementById('mobile-signout-btn');
+    const getStartBtn = document.getElementById('mobile-getstarted-btn');
 
     if (user) {
-      if (userSection) {
-        userSection.style.display = 'flex';
-        userSection.innerHTML = `
-          <span style="color:rgba(255,255,255,.6);font-size:15px;">👋 Hi, ${user.name.split(' ')[0]}</span>
-          <button onclick="window.location.href='dashboard.html'" style="padding:12px 32px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:200px;">📊 Dashboard</button>
-          <button onclick="localStorage.clear();window.location.reload()" style="padding:10px 32px;background:none;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);border-radius:12px;font-family:'Syne',sans-serif;font-size:14px;cursor:pointer;width:200px;">Sign Out</button>
-        `;
-      }
-      if (getStartedBtn) getStartedBtn.style.display = 'none';
+      if (dashBtn)     dashBtn.style.display     = 'block';
+      if (signoutBtn)  signoutBtn.style.display   = 'block';
+      if (getStartBtn) getStartBtn.style.display  = 'none';
     } else {
-      if (userSection) userSection.style.display = 'none';
-      if (getStartedBtn) getStartedBtn.style.display = 'block';
+      if (dashBtn)     dashBtn.style.display     = 'none';
+      if (signoutBtn)  signoutBtn.style.display   = 'none';
+      if (getStartBtn) getStartBtn.style.display  = 'block';
     }
   }
 }
