@@ -13,7 +13,6 @@
   top: 64px;
   height: calc(100vh - 64px);
   overflow-y: auto;
-  position: relative;
 }
 
 .dash-logo {
@@ -238,202 +237,20 @@
 .empty-state-icon { font-size: 44px; margin-bottom: 12px; }
 .empty-state-text { font-size: 14px; }
 
-/* ── RESPONSIVE ── */
-@media(max-width: 768px) {
-  .dash-wrap { grid-template-columns: 1fr; }
-  .dash-sidebar { display: none; }
-  .content-grid { grid-template-columns: 1fr; }
-  .stat-grid { grid-template-columns: 1fr 1fr !important; }
-  .dash-main { padding: 20px; }
+/* ── LOADING SPINNER ── */
+.loading-state { display: flex; align-items: center; justify-content: center; padding: 40px; }
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
 }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* ══════════════════════════════════════
-   DASHBOARD MOBILE RESPONSIVE
+   IMPROVED MODALS
 ══════════════════════════════════════ */
-
-@media (max-width: 768px) {
-
-  /* ── Sidebar ── */
-  .sidebar {
-    position: fixed !important;
-    left: -280px !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    z-index: 200 !important;
-    transition: left 0.3s ease !important;
-    width: 260px !important;
-  }
-  .sidebar.open {
-    left: 0 !important;
-  }
-  .sidebar-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 199;
-  }
-  .sidebar-overlay.open { display: block; }
-
-  /* ── Main content ── */
-  .main-content {
-    margin-left: 0 !important;
-    padding: 16px !important;
-    width: 100% !important;
-  }
-
-  /* ── Top navbar ── */
-  .top-nav, .dashboard-header {
-    padding: 12px 16px !important;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  /* ── Mobile menu toggle ── */
-  #dashboard-menu-btn {
-    display: flex !important;
-  }
-
-  /* ── Stats grid ── */
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
-  }
-  .stat-card { padding: 16px !important; }
-  .stat-number { font-size: 24px !important; }
-
-  /* ── Cards grid ── */
-  .cards-grid,
-  .grid-2,
-  .grid-3 {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-  }
-
-  /* ── Card ── */
-  .card {
-    padding: 16px !important;
-    border-radius: 16px !important;
-  }
-  .card-title { font-size: 16px !important; }
-
-  /* ── Tables ── */
-  .table-responsive {
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  table {
-    min-width: 500px !important;
-  }
-  .data-table th,
-  .data-table td {
-    padding: 10px 12px !important;
-    font-size: 13px !important;
-  }
-
-  /* ── Enrolled courses ── */
-  .enrolled-course-card {
-    padding: 14px !important;
-  }
-  .enrolled-course-card .course-thumb {
-    width: 48px !important;
-    height: 48px !important;
-    font-size: 24px !important;
-  }
-
-  /* ── Progress bar ── */
-  .progress-bar { height: 6px !important; }
-
-  /* ── Buttons ── */
-  .btn-sm { padding: 6px 12px !important; font-size: 12px !important; }
-
-  /* ── Section titles ── */
-  .section-title { font-size: 18px !important; }
-
-  /* ── Forms ── */
-  .form-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .form-input { font-size: 16px !important; } /* prevents zoom on iOS */
-
-  /* ── Device cards ── */
-  .device-card {
-    padding: 14px !important;
-  }
-
-  /* ── Live class cards ── */
-  .live-class-card {
-    padding: 14px !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-
-  /* ── Profile section ── */
-  .profile-header {
-    flex-direction: column !important;
-    text-align: center !important;
-    gap: 12px !important;
-  }
-  .profile-avatar {
-    margin: 0 auto !important;
-  }
-
-  /* ── Tab navigation ── */
-  .tab-nav {
-    overflow-x: auto !important;
-    scrollbar-width: none !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  .tab-nav::-webkit-scrollbar { display: none !important; }
-  .tab-btn {
-    white-space: nowrap !important;
-    padding: 8px 14px !important;
-    font-size: 13px !important;
-  }
-
-  /* ── Charts ── */
-  .chart-container {
-    height: 200px !important;
-  }
-
-  /* ── Welcome header ── */
-  .welcome-title { font-size: 22px !important; }
-  .welcome-sub { font-size: 14px !important; }
-
-  /* ── Action buttons row ── */
-  .action-btns {
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-  .action-btns .btn {
-    flex: 1 !important;
-    min-width: 120px !important;
-    text-align: center !important;
-  }
-
-  /* ── Modal on mobile ── */
-  .modal {
-    margin: 12px !important;
-    padding: 20px !important;
-    max-width: calc(100vw - 24px) !important;
-    max-height: 90vh !important;
-    overflow-y: auto !important;
-  }
-
-  /* ── Announcement cards ── */
-  .announcement-card { padding: 14px !important; }
-
-  /* ── Badge ── */
-  .badge { font-size: 10px !important; padding: 2px 8px !important; }
-}
-
-@media (max-width: 480px) {
-  .stats-grid { grid-template-columns: 1fr !important; }
-  .stat-card { padding: 14px !important; }
-  .main-content { padding: 12px !important; }
-  .card { padding: 14px !important; }
-  .welcome-title { font-size: 20px !important; }
-}
-/* ── IMPROVED MODALS ── */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -529,7 +346,6 @@
 .modal-body .form-label { font-size: 12px; margin-bottom: 4px; }
 .modal-body .form-input { padding: 9px 12px; font-size: 13px; }
 
-/* Old modal-close button */
 .modal-close {
   width: 32px;
   height: 32px;
@@ -551,7 +367,116 @@
   transform: rotate(90deg);
 }
 
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════════════ */
 @media (max-width: 768px) {
+
+  body { overflow-x: hidden; }
+
+  /* Dashboard layout */
+  .dash-wrap {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Sidebar — hidden, slides in */
+  .dash-sidebar {
+    position: fixed !important;
+    left: -280px !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 260px !important;
+    height: 100vh !important;
+    z-index: 300 !important;
+    transition: left 0.3s ease !important;
+    padding-top: 80px !important;
+    overflow-y: auto !important;
+  }
+
+  .dash-sidebar.open {
+    left: 0 !important;
+  }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 299;
+  }
+  .sidebar-overlay.open { display: block !important; }
+
+  /* Show hamburger button */
+  #dashboard-menu-btn {
+    display: flex !important;
+  }
+
+  /* Main content */
+  .dash-main {
+    padding: 20px 16px !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .dash-page-title { font-size: 20px !important; }
+
+  /* Stats grid */
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .stat-card { padding: 14px !important; }
+  .stat-card-num { font-size: 22px !important; }
+
+  /* Content grid */
+  .content-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Cards */
+  .card { padding: 16px !important; }
+  .card-title { font-size: 15px !important; }
+
+  /* Tables scrollable */
+  .card { overflow-x: auto; }
+  .data-table { min-width: 480px; }
+  .data-table th, .data-table td {
+    padding: 10px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Forms */
+  .form-input { font-size: 16px !important; }
+  .btn-sm { padding: 6px 10px !important; font-size: 12px !important; }
+
+  /* Inline grids → single column */
+  [style*="grid-template-columns:1fr 1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  [style*="grid-template-columns:repeat(3,1fr)"],
+  [style*="grid-template-columns: repeat(3,1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  [style*="grid-template-columns:repeat(5,1fr)"],
+  [style*="grid-template-columns: repeat(5,1fr)"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Trainer profile top grid */
+  #tab-t-overview > div[style*="grid-template-columns:1fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Enrolled course card */
+  .enrolled-course-card { padding: 12px !important; }
+  .enrolled-course-emoji { font-size: 24px !important; }
+
+  /* Modal on mobile — bottom sheet */
   .modal-overlay {
     align-items: flex-end !important;
     padding: 0 !important;
@@ -560,12 +485,27 @@
     max-width: 100% !important;
     max-height: 85vh !important;
     border-radius: 20px 20px 0 0 !important;
-  }
-  .modal-overlay .modal {
     transform: translateY(100%) !important;
     opacity: 1 !important;
   }
   .modal-overlay.open .modal {
     transform: translateY(0) !important;
+  }
+
+  /* Nav */
+  #main-nav {
+    padding: 0 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr 1fr !important; }
+  .dash-main { padding: 14px 12px !important; }
+  .card { padding: 14px !important; }
+  .dash-page-title { font-size: 18px !important; }
+
+  [style*="grid-template-columns:1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
   }
 }
