@@ -577,7 +577,8 @@
     <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
   </div>
 
-  <!-- Mobile hamburger button -->
+  
+<!-- Mobile Hamburger Button -->
   <button id="mobile-menu-btn" onclick="toggleMobileMenu()" style="
     display:none;
     background:none;
@@ -589,28 +590,54 @@
     color:#0a0a0f;
   ">☰</button>
 
- <!-- Mobile full screen menu -->
-<div id="mobile-menu" style="
-  display:none;
-  position:fixed;
-  top:0;left:0;right:0;bottom:0;
-  background:rgba(10,10,15,0.97);
-  z-index:1000;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:28px;
-">
-  <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:20px;background:none;border:none;color:white;font-size:28px;cursor:pointer;">✕</button>
-  <div id="mobile-menu-user" style="display:none;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px;"></div>
-  <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Features</a>
-  <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Courses</a>
-  <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Mentors</a>
-  <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:white;cursor:pointer;text-decoration:none;">Pricing</a>
-  <button id="mobile-dashboard-btn" onclick="window.location.href='dashboard.html'" style="display:none;padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">📊 Dashboard</button>
-  <button id="mobile-signout-btn" onclick="localStorage.clear();window.location.reload();toggleMobileMenu()" style="display:none;padding:12px 40px;background:none;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:600;cursor:pointer;">Sign Out</button>
-  <button id="mobile-getstarted-btn" onclick="openModal('register-modal');toggleMobileMenu()" style="padding:14px 40px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px;">Get Started</button>
-</div>
+  <!-- Fullscreen Slide-in Menu -->
+  <div id="mobile-menu" style="
+    height:100%;
+    width:0;
+    position:fixed;
+    z-index:999;
+    top:0;
+    left:0;
+    background:rgba(10,10,15,0.98);
+    overflow-x:hidden;
+    transition:0.4s cubic-bezier(0.4,0,0.2,1);
+  ">
+    <!-- Close Button -->
+    <button onclick="toggleMobileMenu()" style="
+      position:absolute;
+      top:20px;
+      right:24px;
+      background:none;
+      border:none;
+      color:white;
+      font-size:40px;
+      cursor:pointer;
+      line-height:1;
+    ">×</button>
+
+    <!-- User Section -->
+    <div id="mobile-menu-user" style="display:none;position:absolute;top:24px;left:24px;flex-direction:column;gap:6px;"></div>
+
+    <!-- Nav Links -->
+    <div style="position:relative;top:20%;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:30px;">
+      <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:10px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;"
+        onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#818181'">Features</a>
+      <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:10px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;"
+        onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#818181'">Courses</a>
+      <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:10px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;"
+        onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#818181'">Mentors</a>
+      <a onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:10px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;"
+        onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#818181'">Pricing</a>
+
+      <!-- Bottom Buttons -->
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;width:220px;">
+        <button id="mobile-dashboard-btn" onclick="window.location.href='dashboard.html'" style="display:none;padding:14px;background:#2196f3;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;">📊 Dashboard</button>
+        <button id="mobile-signout-btn" onclick="localStorage.clear();window.location.reload()" style="display:none;padding:12px;background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);border-radius:12px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Sign Out</button>
+        <button id="mobile-getstarted-btn" onclick="openModal('register-modal');toggleMobileMenu()" style="padding:14px;background:#2196f3;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;">Get Started →</button>
+        <button id="mobile-signin-btn" onclick="openModal('login-modal');toggleMobileMenu()" style="padding:12px;background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2);border-radius:12px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Sign In</button>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <!-- LOGIN MODAL -->
@@ -1476,26 +1503,42 @@ document.getElementById('reviews-carousel')?.addEventListener('scroll', function
 
 // ── Mobile Menu ───────────────────────────────────────
 function toggleMobileMenu() {
-  const menu = document.getElementById('mobile-menu');
-  const isOpen = menu.style.display === 'flex';
-  menu.style.display = isOpen ? 'none' : 'flex';
-  document.body.style.overflow = isOpen ? '' : 'hidden';
+  const menu    = document.getElementById('mobile-menu');
+  const isOpen  = menu.style.width === '100%';
 
   if (!isOpen) {
-    const user = typeof getUser === 'function' ? getUser() : null;
+    menu.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+
+    const user        = typeof getUser === 'function' ? getUser() : null;
+    const userDiv     = document.getElementById('mobile-menu-user');
     const dashBtn     = document.getElementById('mobile-dashboard-btn');
     const signoutBtn  = document.getElementById('mobile-signout-btn');
     const getStartBtn = document.getElementById('mobile-getstarted-btn');
+    const signinBtn   = document.getElementById('mobile-signin-btn');
 
     if (user) {
-      if (dashBtn)     dashBtn.style.display     = 'block';
-      if (signoutBtn)  signoutBtn.style.display   = 'block';
-      if (getStartBtn) getStartBtn.style.display  = 'none';
+      userDiv.style.display = 'flex';
+      userDiv.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#2196f3;display:flex;align-items:center;justify-content:center;color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;">${user.name.slice(0,2).toUpperCase()}</div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;color:rgba(255,255,255,0.7);">${user.name}</div>
+        </div>
+      `;
+      dashBtn.style.display     = 'block';
+      signoutBtn.style.display  = 'block';
+      getStartBtn.style.display = 'none';
+      signinBtn.style.display   = 'none';
     } else {
-      if (dashBtn)     dashBtn.style.display     = 'none';
-      if (signoutBtn)  signoutBtn.style.display   = 'none';
-      if (getStartBtn) getStartBtn.style.display  = 'block';
+      userDiv.style.display     = 'none';
+      dashBtn.style.display     = 'none';
+      signoutBtn.style.display  = 'none';
+      getStartBtn.style.display = 'block';
+      signinBtn.style.display   = 'block';
     }
+  } else {
+    menu.style.width = '0%';
+    document.body.style.overflow = '';
   }
 }
 
