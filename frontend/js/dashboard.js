@@ -1119,7 +1119,7 @@ async function downloadCertificate(courseId) {
     const token = getToken();
     toast('Generating certificate...', 'default');
 
-    const res = await fetch(`https://innovatelab-backend.onrender.com/api/certificate/${courseId}`, {
+    const res = await fetch(`https://innovatelab.onrender.com/api/certificate/${courseId}`, {
       headers: { 'Authorization': 'Bearer ' + token }
     });
 
@@ -1612,4 +1612,7 @@ async function deleteDevice(id) {
   } catch (err) {
     toast(err.message, 'error');
   }
+}
+function handleModalOverlayClick(e, id) {
+  if (e.target === e.currentTarget) closeModal(id);
 }

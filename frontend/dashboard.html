@@ -657,71 +657,92 @@
 </div>
 
 <!-- ADD COURSE MODAL -->
-<div class="modal-overlay" id="add-course-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('add-course-modal')">✕</button>
-    <div class="modal-title">Add New Course</div>
-    <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="c-title" placeholder="e.g. IoT Fundamentals"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <div class="form-group"><label class="form-label">Tag</label><input class="form-input" id="c-tag" placeholder="e.g. IoT"></div>
-      <div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="c-emoji" placeholder="🔌"></div>
+<div class="modal-overlay" id="add-course-modal" onclick="handleModalOverlayClick(event,'add-course-modal')">
+  <div class="modal modal-compact">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Add New Course</div>
+      <button class="modal-x-btn" onclick="closeModal('add-course-modal')">✕</button>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <div class="form-group"><label class="form-label">Duration</label><input class="form-input" id="c-duration" placeholder="8 weeks"></div>
-      <div class="form-group"><label class="form-label">Modules</label><input class="form-input" id="c-modules" type="number" placeholder="12"></div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input class="form-input" id="c-title" placeholder="e.g. IoT Fundamentals">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group"><label class="form-label">Tag</label><input class="form-input" id="c-tag" placeholder="e.g. IoT"></div>
+        <div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="c-emoji" placeholder="🔌"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group"><label class="form-label">Duration</label><input class="form-input" id="c-duration" placeholder="8 weeks"></div>
+        <div class="form-group"><label class="form-label">Modules</label><input class="form-input" id="c-modules" type="number" placeholder="12"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Level</label>
+          <select class="form-input" id="c-level">
+            <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color Theme</label>
+          <select class="form-input" id="c-thumb">
+            <option value="purple">Purple</option><option value="teal">Teal</option>
+            <option value="amber">Amber</option><option value="blue">Blue</option>
+            <option value="green">Green</option><option value="rose">Rose</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input" id="c-desc" rows="2" placeholder="Course description..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input class="form-input" id="c-price" type="number" placeholder="999" min="0">
+      </div>
+      <button class="btn btn-accent" style="width:100%;margin-top:4px;" onclick="addCourse()">🚀 Create Course</button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Level</label>
-      <select class="form-input" id="c-level">
-        <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Color Theme</label>
-      <select class="form-input" id="c-thumb">
-        <option value="purple">Purple</option><option value="teal">Teal</option>
-        <option value="amber">Amber</option><option value="blue">Blue</option>
-        <option value="green">Green</option><option value="rose">Rose</option>
-      </select>
-    </div>
-   <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" id="c-desc" rows="2" placeholder="Course description..."></textarea></div>
-<div class="form-group">
-  <label class="form-label">Price (₹)</label>
-  <input class="form-input" id="c-price" type="number" placeholder="999" min="0">
-</div>
-<button class="btn btn-accent" style="width:100%;margin-top:8px;" onclick="addCourse()">Create Course</button>
   </div>
 </div>
 
 <!-- ADD DEVICE MODAL -->
-<div class="modal-overlay" id="add-device-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('add-device-modal')">✕</button>
-    <div class="modal-title">Add New Device</div>
-    <div class="form-group"><label class="form-label">Device Name</label><input class="form-input" id="d-name" placeholder="e.g. ESP32 Dev Board"></div>
-    <div class="form-group"><label class="form-label">Device Code</label><input class="form-input" id="d-code" placeholder="e.g. ESP32-008"></div>
-    <div class="form-group">
-      <label class="form-label">Condition</label>
-      <select class="form-input" id="d-condition">
-        <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
-      </select>
+<div class="modal-overlay" id="add-device-modal" onclick="handleModalOverlayClick(event,'add-device-modal')">
+  <div class="modal modal-compact">
+    <div class="modal-header">
+      <div class="modal-title">🔧 Add New Device</div>
+      <button class="modal-x-btn" onclick="closeModal('add-device-modal')">✕</button>
     </div>
-    <button class="btn btn-accent" style="width:100%;margin-top:8px;" onclick="addDevice()">Add Device</button>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Device Name</label><input class="form-input" id="d-name" placeholder="e.g. ESP32 Dev Board"></div>
+      <div class="form-group"><label class="form-label">Device Code</label><input class="form-input" id="d-code" placeholder="e.g. ESP32-008"></div>
+      <div class="form-group">
+        <label class="form-label">Condition</label>
+        <select class="form-input" id="d-condition">
+          <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+        </select>
+      </div>
+      <button class="btn btn-accent" style="width:100%;margin-top:4px;" onclick="addDevice()">+ Add Device</button>
+    </div>
   </div>
 </div>
+
 <!-- Device Request Modal -->
-<div class="modal-overlay" id="device-req-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('device-req-modal')">✕</button>
-    <div class="modal-title">Request Device</div>
-    <div class="modal-sub" id="req-device-name">Request this device from the lab</div>
-    <div class="form-group">
-      <label class="form-label">Reason for Request</label>
-      <input class="form-input" id="req-reason-input" type="text" placeholder="e.g. Final project for IoT course">
+<div class="modal-overlay" id="device-req-modal" onclick="handleModalOverlayClick(event,'device-req-modal')">
+  <div class="modal modal-compact">
+    <div class="modal-header">
+      <div class="modal-title">📋 Request Device</div>
+      <button class="modal-x-btn" onclick="closeModal('device-req-modal')">✕</button>
     </div>
-    <div class="modal-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
-      <button class="btn btn-ghost" onclick="closeModal('device-req-modal')">Cancel</button>
-      <button class="btn btn-accent" onclick="submitDeviceRequest()">Submit Request</button>
+    <div class="modal-sub" id="req-device-name">Request this device from the lab</div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Reason for Request</label>
+        <input class="form-input" id="req-reason-input" type="text" placeholder="e.g. Final project for IoT course">
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+        <button class="btn btn-ghost" onclick="closeModal('device-req-modal')">Cancel</button>
+        <button class="btn btn-accent" onclick="submitDeviceRequest()">Submit Request</button>
+      </div>
     </div>
   </div>
 </div>
