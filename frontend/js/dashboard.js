@@ -1203,7 +1203,7 @@ async function addTrainer() {
       name,
       email,
       password,
-      role:           'trainer',
+      role:           'TRAINER',
       specialization,
       rating,
     });
