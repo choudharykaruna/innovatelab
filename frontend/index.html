@@ -1485,19 +1485,16 @@ function toggleMobileMenu() {
     const getStartedBtn = menu.querySelector('button[onclick*="register-modal"]');
 
     if (user) {
-      // Show user info
       if (userSection) {
         userSection.style.display = 'flex';
         userSection.innerHTML = `
-          <span style="color:rgba(255,255,255,.5);font-size:14px;">Hi, ${user.name.split(' ')[0]} 👋</span>
-          <button onclick="gotoDashboard();toggleMobileMenu()" style="padding:10px 24px;background:#5b4cf5;color:white;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:180px;">Dashboard</button>
-          <button onclick="logout();toggleMobileMenu()" style="padding:10px 24px;background:none;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;width:180px;">Sign Out</button>
+          <span style="color:rgba(255,255,255,.6);font-size:15px;">👋 Hi, ${user.name.split(' ')[0]}</span>
+          <button onclick="window.location.href='dashboard.html'" style="padding:12px 32px;background:#5b4cf5;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:200px;">📊 Dashboard</button>
+          <button onclick="localStorage.clear();window.location.reload()" style="padding:10px 32px;background:none;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);border-radius:12px;font-family:'Syne',sans-serif;font-size:14px;cursor:pointer;width:200px;">Sign Out</button>
         `;
       }
-      // Hide Get Started button
       if (getStartedBtn) getStartedBtn.style.display = 'none';
     } else {
-      // Show Get Started button
       if (userSection) userSection.style.display = 'none';
       if (getStartedBtn) getStartedBtn.style.display = 'block';
     }
