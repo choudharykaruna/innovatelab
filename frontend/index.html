@@ -1479,17 +1479,27 @@ function toggleMobileMenu() {
   menu.style.display = isOpen ? 'none' : 'flex';
   document.body.style.overflow = isOpen ? '' : 'hidden';
 
-  // Show user info if logged in
   if (!isOpen) {
     const user = typeof getUser === 'function' ? getUser() : null;
     const userSection = document.getElementById('mobile-menu-user');
-    if (userSection && user) {
-      userSection.style.display = 'flex';
-      userSection.innerHTML = `
-        <span style="color:rgba(255,255,255,.5);font-size:14px;">Hi, ${user.name.split(' ')[0]}</span>
-        <button onclick="gotoDashboard();toggleMobileMenu()" style="padding:10px 24px;background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Dashboard</button>
-        <button onclick="logout();toggleMobileMenu()" style="padding:10px 24px;background:none;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Sign Out</button>
-      `;
+    const getStartedBtn = menu.querySelector('button[onclick*="register-modal"]');
+
+    if (user) {
+      // Show user info
+      if (userSection) {
+        userSection.style.display = 'flex';
+        userSection.innerHTML = `
+          <span style="color:rgba(255,255,255,.5);font-size:14px;">Hi, ${user.name.split(' ')[0]} 👋</span>
+          <button onclick="gotoDashboard();toggleMobileMenu()" style="padding:10px 24px;background:#5b4cf5;color:white;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:180px;">Dashboard</button>
+          <button onclick="logout();toggleMobileMenu()" style="padding:10px 24px;background:none;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;width:180px;">Sign Out</button>
+        `;
+      }
+      // Hide Get Started button
+      if (getStartedBtn) getStartedBtn.style.display = 'none';
+    } else {
+      // Show Get Started button
+      if (userSection) userSection.style.display = 'none';
+      if (getStartedBtn) getStartedBtn.style.display = 'block';
     }
   }
 }
