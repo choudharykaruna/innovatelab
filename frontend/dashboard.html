@@ -755,7 +755,7 @@
 <script>
 // ── Mobile Sidebar Toggle ─────────────────────────────
 function toggleDashboardSidebar() {
-  const sidebar = document.querySelector('.sidebar');
+  const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebar-overlay');
   if (!sidebar) return;
   const isOpen = sidebar.classList.contains('open');
