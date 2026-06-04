@@ -70,10 +70,16 @@ router.get('/', async (req, res) => {
 router.get('/:id', async (req, res) => {
   try {
     const course = await prisma.course.findUnique({
-      where: { id: req.params.id },
+  where: { id: req.params.id },
+  include: {
+    lessons: { orderBy: { order: 'asc' } },
+    courseModules: {
+      orderBy: { order: 'asc' },
       include: {
-        lessons: { orderBy: { order: 'asc' } },
-        reviews: {
+        lessons: { orderBy: { order: 'asc' } }
+      }
+    },
+    reviews: {
           include: {
             user: {
               select: { id: true, name: true, avatar: true, avatarColor: true }
@@ -303,4 +309,72 @@ router.put('/:id/lessons/:lessonId', auth, trainerOrAdmin, async (req, res) => {
   }
 });
 
+// ── ADD MODULE TO COURSE ──────────────────────────────
+router.post('/:id/modules', auth, trainerOrAdmin, async (req, res) => {
+  try {
+    const course = await prisma.course.findUnique({
+      where: { id: req.params.id }
+    });
+    if (!course) return res.status(404).json({ error: 'Course not found' });
+
+    const { title } = req.body;
+    if (!title) return res.status(400).json({ error: 'Module title required' });
+
+    const module = await prisma.courseModule.create({
+      data: {
+        courseId: req.params.id,
+        title,
+      }
+    });
+
+    res.status(201).json(module);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ── DELETE MODULE ─────────────────────────────────────
+router.delete('/:id/modules/:moduleId', auth, adminOnly, async (req, res) => {
+  try {
+    await prisma.courseModule.delete({
+      where: { id: req.params.moduleId }
+    });
+    res.json({ message: 'Module deleted' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ── ADD LESSON TO MODULE ──────────────────────────────
+router.post('/:id/modules/:moduleId/lessons', auth, trainerOrAdmin, async (req, res) => {
+  try {
+    const { title, duration, vimeoUrl } = req.body;
+    if (!title) return res.status(400).json({ error: 'Lesson title required' });
+
+    const lesson = await prisma.moduleLesson.create({
+      data: {
+        moduleId: req.params.moduleId,
+        title,
+        duration:  duration  || '',
+        vimeoUrl:  vimeoUrl  || '',
+      }
+    });
+
+    res.status(201).json(lesson);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ── DELETE MODULE LESSON ──────────────────────────────
+router.delete('/:id/modules/:moduleId/lessons/:lessonId', auth, adminOnly, async (req, res) => {
+  try {
+    await prisma.moduleLesson.delete({
+      where: { id: req.params.lessonId }
+    });
+    res.json({ message: 'Lesson deleted' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 module.exports = router;

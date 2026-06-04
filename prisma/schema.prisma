@@ -60,6 +60,7 @@ model Course {
   reviews     Review[]
   discussions Discussion[]
   lessons     Lesson[]
+  courseModules CourseModule[]  
 }
 
 model Lesson {
@@ -166,6 +167,28 @@ model Certificate {
   courseId      String
   certificateId String   @unique @default(cuid())
   issuedAt      DateTime @default(now())
+}
+
+model CourseModule {
+  id        String   @id @default(cuid())
+  courseId  String
+  title     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+course  Course       @relation(fields: [courseId], references: [id], onDelete: Cascade) 
+  lessons ModuleLesson[]
+}
+
+model ModuleLesson {
+  id        String   @id @default(cuid())
+  moduleId  String
+  title     String
+  duration  String   @default("")
+  vimeoUrl  String   @default("")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  module CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 }
 
 model PasswordReset {
