@@ -34,7 +34,7 @@ async function loadCourse(courseId) {
     currentCourse = await apiFetch('GET', '/courses/' + courseId);
 
     const user = getUser();
-    if (user?.role === 'student') {
+     if (user?.role === 'STUDENT' || user?.role === 'student') {
       try {
         const enrollments = await apiFetch('GET', '/admin/my-enrollments');
         currentEnrollment = enrollments.find(e => {
