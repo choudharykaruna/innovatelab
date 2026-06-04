@@ -102,7 +102,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ease: 'back.out(1.4)', clearProps: 'all',
       });
     }).observe(mentorsScene, { childList: true });
-  }
+    
+    setTimeout(() => {
+    const cards = mentorsScene.querySelectorAll('.mentor-3d-card');
+    cards.forEach(c => { c.style.opacity = '1'; c.style.transform = ''; });
+  }, 3000);
+}
 
   // ── REVIEWS ───────────────────────────────────────
   reveal('#reviews-carousel', '.review-card-new', {

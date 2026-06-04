@@ -267,7 +267,7 @@ async function loadMentors() {
     `).join('');
 
     // Start 3D scroll animation
-    init3DMentors();
+    
 
   } catch {
     if (scene) scene.innerHTML = '';
