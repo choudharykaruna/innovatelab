@@ -1193,9 +1193,18 @@ async function addTrainer() {
   if (!name || !email || !password) {
     return toast('Name, email and password are required', 'error');
   }
-  if (password.length < 6) {
-    return toast('Password must be at least 6 characters', 'error');
-  }
+  if (password.length < 8) {
+  return toast('Password must be at least 8 characters', 'error');
+}
+if (!/[A-Z]/.test(password)) {
+  return toast('Password must contain at least one uppercase letter', 'error');
+}
+if (!/[0-9]/.test(password)) {
+  return toast('Password must contain at least one number', 'error');
+}
+if (!/[^A-Za-z0-9]/.test(password)) {
+  return toast('Password must contain at least one special character (!@#$...)', 'error');
+}
 
   try {
     // Register trainer using auth endpoint

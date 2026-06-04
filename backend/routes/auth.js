@@ -28,6 +28,9 @@ const registerSchema = Joi.object({
   grade:          Joi.number().min(6).max(12).allow(null, ''),
   school:         Joi.string().max(100).allow(''),
   specialization: Joi.string().max(100).allow(''),
+  rating:         Joi.number().min(1).max(5).allow(null, ''),  
+  bio:            Joi.string().max(500).allow(''),              
+  experience:     Joi.string().max(100).allow(''), 
 });
 
 const loginSchema = Joi.object({
