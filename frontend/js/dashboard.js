@@ -805,11 +805,11 @@ async function loadAdminCourses() {
             <div style="font-size:13px;color:var(--muted);">${c.tag} · ${c.level} · ${c.lessons?.length || 0} lessons · ₹${c.price || 999}</div>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="openLessonsTab('${c._id}','${c.title}','${c.tag}')">
+            <button class="btn btn-ghost btn-sm" onclick="openLessonsTab('${c._id || c.id}','${c.title}','${c.tag}')">
               📹 Manage Lessons
             </button>
-            <a href="course.html?id=${c._id}" target="_blank" class="btn btn-ghost btn-sm">👁 Preview</a>
-            <button class="btn btn-danger btn-sm" onclick="deleteCourse('${c._id}')">Delete</button>
+            <a href="course.html?id=${c._id || c.id}" target="_blank" class="btn btn-ghost btn-sm">👁 Preview</a>
+            <button class="btn btn-danger btn-sm" onclick="deleteCourse('${c._id || c.id}')">Delete</button>
           </div>
         </div>
       </div>

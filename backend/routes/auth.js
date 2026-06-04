@@ -24,7 +24,7 @@ const registerSchema = Joi.object({
                       'string.min':          'Password must be at least 8 characters',
                       'string.pattern.name': 'Password must contain uppercase, number and special character',
                     }),
-  role:           Joi.string().valid('student', 'trainer').default('student'),
+  role: Joi.string().valid('student', 'trainer', 'STUDENT', 'TRAINER').default('student'),
   grade:          Joi.number().min(6).max(12).allow(null, ''),
   school:         Joi.string().max(100).allow(''),
   specialization: Joi.string().max(100).allow(''),
