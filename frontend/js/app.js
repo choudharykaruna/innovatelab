@@ -208,7 +208,7 @@ function renderCourses(courses) {
     return;
   }
   grid.innerHTML = courses.map(c => `
-    <div class="course-card-new" onclick="window.location.href='course.html?id=${c._id}'">
+    <div class="course-card-new" onclick="window.location.href='course.html?id=${c._id || c.id}'">
       <div class="course-card-thumb course-thumb-${c.thumb}">
         ${c.emoji}
         <div class="course-card-level">${c.level}</div>
