@@ -1027,7 +1027,7 @@ async function loadLessons(courseId) {
             </div>
             <div style="font-size:12px;color:var(--muted);">${mod.lessons?.length || 0} lessons</div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteModule('${courseId}','${mod._id}')">
+          <button class="btn btn-danger btn-sm" onclick="deleteModule('${courseId}','${mod._id || mod.id}')">
             Delete Module
           </button>
         </div>
@@ -1041,7 +1041,7 @@ async function loadLessons(courseId) {
                 <div style="font-size:13px;font-weight:600;color:var(--ink);">${l.title}</div>
                 <div style="font-size:11px;color:var(--muted);">${l.duration||'10 min'} ${l.vimeoUrl ? '· 🎬 Video added' : '· ⚠️ No video'}</div>
               </div>
-              <button class="btn btn-danger btn-sm" onclick="deleteModuleLesson('${courseId}','${mod._id}','${l._id}')">✕</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteModuleLesson('${courseId}','${mod._id || mod.id}','${l._id || l.id}')">✕</button>
             </div>
           `).join('') : '<div style="font-size:13px;color:var(--muted);padding:8px;">No lessons yet</div>'}
         </div>
@@ -1052,18 +1052,18 @@ async function loadLessons(courseId) {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <div class="form-group" style="margin-bottom:0;">
               <label class="form-label">Lesson Title</label>
-              <input class="form-input" id="l-title-${mod._id}" type="text" placeholder="e.g. What is IoT?">
+              <input class="form-input" id="l-title-${mod._id || mod.id}" type="text" placeholder="e.g. What is IoT?">
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label class="form-label">Duration</label>
-              <input class="form-input" id="l-dur-${mod._id}" type="text" placeholder="e.g. 15 min">
+              <input class="form-input" id="l-dur-${mod._id || mod.id}" type="text" placeholder="e.g. 15 min">
             </div>
           </div>
           <div class="form-group" style="margin-bottom:10px;">
             <label class="form-label">Vimeo URL</label>
-            <input class="form-input" id="l-vimeo-${mod._id}" type="text" placeholder="https://vimeo.com/123456789">
+            <input class="form-input" id="l-vimeo-${mod._id || mod.id}" type="text" placeholder="https://vimeo.com/123456789">
           </div>
-          <button class="btn btn-accent btn-sm" onclick="addLessonToModule('${courseId}','${mod._id}')">
+          <button class="btn btn-accent btn-sm" onclick="addLessonToModule('${courseId}','${mod._id || mod.id}')">
             + Add Lesson
           </button>
         </div>
