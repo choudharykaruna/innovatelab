@@ -140,14 +140,14 @@ async function loadStudentCourses(enrollments) {
   // All courses
   try {
     const courses = await api('GET', '/courses');
-    const enrolledIds = enrollments.map(e => e.courseId?._id);
+    const enrolledIds = enrollments.map(e => e.courseId?._id || e.courseId?.id || e.courseId);
     const allCoursesEl = document.getElementById('s-all-courses');
     if (!courses.length) {
       allCoursesEl.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📚</div><div class="empty-state-text">No courses available yet</div></div>`;
       return;
     }
     allCoursesEl.innerHTML = `<div class="courses-grid">` + courses.map(c => {
-      const enrolled = enrolledIds.includes(c._id);
+      const enrolled = enrolledIds.includes(c._id || c.id);
       return `
         <div class="course-card">
           <div class="course-thumb course-thumb-${c.thumb}">${c.emoji}</div>
@@ -157,11 +157,11 @@ async function loadStudentCourses(enrollments) {
             <div class="course-meta"><span>📅 ${c.duration}</span><span>📖 ${c.modules} modules</span></div>
            <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
   ${enrolled
-    ? `<a href="course.html?id=${c._id}" class="btn btn-accent btn-sm">Continue →</a>`
+    ? `<a href="course.html?id=${c._id || c.id}" class="btn btn-accent btn-sm">Continue →</a>`
     : `<span style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--accent);">₹${c.price || 999}</span>
-       <button class="btn btn-accent btn-sm" onclick="enrollCourse('${c._id}','${c.title}',${c.price || 999})">Pay & Enroll</button>`
+       <button class="btn btn-accent btn-sm" onclick="enrollCourse('${c._id || c.id},'${c.title}',${c.price || 999})">Pay & Enroll</button>`
   }
-  <a href="course.html?id=${c._id}" class="btn btn-ghost btn-sm">View</a>
+  <a href="course.html?id=${c._id || c.id}" class="btn btn-ghost btn-sm">View</a>
 </div>
           </div>
         </div>
@@ -383,12 +383,12 @@ async function loadTrainerDashboard() {
       api('GET', '/liveclasses'),
     ]);
 
-    const myCourses  = courses.filter(c =>
-      c.trainerId?._id === user.id || c.trainerId === user.id
-    );
-    const myStudents = enrollments.filter(e =>
-      myCourses.find(c => c._id === (e.courseId?._id || e.courseId))
-    );
+  const myCourses = courses.filter(c =>
+  c.trainerId?._id === user.id || c.trainerId?.id === user.id || c.trainerId === user.id
+);
+   const myStudents = enrollments.filter(e =>
+  myCourses.find(c => (c._id || c.id) === (e.courseId?._id || e.courseId?.id || e.courseId))
+);
 
     // ── Welcome Banner ──
     const hour = new Date().getHours();
@@ -513,7 +513,7 @@ async function loadTrainerDashboard() {
             <span class="course-tag">${c.tag}</span>
             <div class="course-name">${c.title}</div>
             <div class="course-meta"><span>📅 ${c.duration}</span><span>👥 ${c.enrolled} enrolled</span></div>
-            <div style="margin-top:10px;"><a href="course.html?id=${c._id}" target="_blank" class="btn btn-ghost btn-sm">View Course</a></div>
+            <div style="margin-top:10px;"><a href="course.html?id=${c._id || c.id}" target="_blank" class="btn btn-ghost btn-sm">View Course</a></div>
           </div>
         </div>
       `).join('') + `</div>`;
@@ -1281,7 +1281,7 @@ async function loadCoursesDropdown() {
     if (!select) return;
     courses.forEach(c => {
       const opt   = document.createElement('option');
-      opt.value   = c._id;
+      opt.value   =  c._id || c.id;
       opt.textContent = c.emoji + ' ' + c.title;
       select.appendChild(opt);
     });
