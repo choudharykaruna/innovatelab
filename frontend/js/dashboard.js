@@ -159,7 +159,7 @@ async function loadStudentCourses(enrollments) {
   ${enrolled
     ? `<a href="course.html?id=${c._id || c.id}" class="btn btn-accent btn-sm">Continue →</a>`
     : `<span style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--accent);">₹${c.price || 999}</span>
-       <button class="btn btn-accent btn-sm" onclick="enrollCourse('${c._id || c.id},'${c.title}',${c.price || 999})">Pay & Enroll</button>`
+       <button class="btn btn-accent btn-sm" onclick="enrollCourse('${c._id || c.id}','${c.title}',${c.price || 999})">Pay & Enroll</button>`
   }
   <a href="course.html?id=${c._id || c.id}" class="btn btn-ghost btn-sm">View</a>
 </div>
@@ -1261,7 +1261,7 @@ async function assignCourseToTrainer(trainerId, trainerName) {
     const course = courses[index];
     if (!course) return toast('Invalid selection', 'error');
 
-    await api('PATCH', '/admin/courses/' + course._id, { trainerId });
+    await api('PATCH', '/admin/courses/' + (course._id || course.id), { trainerId });
     toast(`${course.title} assigned to ${trainerName}!`, 'success');
     loadAdminCourses();
 
