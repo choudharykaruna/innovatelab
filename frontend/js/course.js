@@ -38,7 +38,7 @@ async function loadCourse(courseId) {
       try {
         const enrollments = await apiFetch('GET', '/admin/my-enrollments');
         currentEnrollment = enrollments.find(e => {
-          const id = e.courseId?._id || e.courseId;
+          const id = e.courseId?._id || e.courseId?.id || e.courseId;
           return id === courseId || id?.toString() === courseId;
         }) || null;
       } catch { currentEnrollment = null; }
@@ -248,7 +248,7 @@ async function markComplete(lessonNum) {
   if (!currentEnrollment) return;
   try {
     const updated = await apiFetch('PATCH',
-      `/courses/${currentCourse._id}/progress`,
+      `/courses/${(currentCourse._id || currentCourse.id)}/progress`,
       { lessonsCompleted: lessonNum }
     );
     currentEnrollment.lessonsCompleted = updated.lessonsCompleted;
@@ -305,7 +305,7 @@ function toggleFaq(index) {
 // ── DISCUSSION TAB ────────────────────────────────────
 async function loadDiscussions() {
   try {
-    const discussions = await apiFetch('GET', '/discussions/' + currentCourse._id);
+    const discussions = await apiFetch('GET', '/discussions/' + (currentCourse._id || currentCourse.id));
     const el = document.getElementById('discussion-list');
 
     if (!discussions.length) {
@@ -339,7 +339,7 @@ async function submitDiscussion() {
   const message = document.getElementById('disc-message').value.trim();
   if (!message) return toast('Please write a message', 'error');
   try {
-    await apiFetch('POST', '/discussions/' + currentCourse._id, { message });
+    await apiFetch('POST', '/discussions/' + (currentCourse._id || currentCourse.id), { message });
     document.getElementById('disc-message').value = '';
     closeModal('write-modal');
     toast('Message posted!', 'success');
@@ -350,7 +350,7 @@ async function submitDiscussion() {
 // ── REVIEWS TAB ───────────────────────────────────────
 async function loadReviews() {
   try {
-    const data = await apiFetch('GET', '/reviews/' + currentCourse._id);
+    const data = await apiFetch('GET', '/reviews/' + (currentCourse._id || currentCourse.id));
 
     // Average
     document.getElementById('avg-rating').textContent = data.avg || '0';
@@ -405,7 +405,7 @@ async function submitReview() {
   if (!getUser()) return openLoginModal();
   const comment = document.getElementById('review-text').value.trim();
   try {
-    await apiFetch('POST', '/reviews/' + currentCourse._id, { rating: selectedRating, comment });
+    await apiFetch('POST', '/reviews/' + (currentCourse._id || currentCourse.id), { rating: selectedRating, comment });
     toast('Review submitted! ⭐', 'success');
     document.getElementById('review-text').value = '';
     selectedRating = 0;
@@ -427,7 +427,7 @@ function switchCourseTab(name, el) {
 // ── PAYMENT ───────────────────────────────────────────
 async function startPayment() {
   try {
-    const order = await apiFetch('POST', '/payment/create-order', { courseId: currentCourse._id });
+    const order = await apiFetch('POST', '/payment/create-order', { courseId: (currentCourse._id || currentCourse.id) });
     const options = {
       key: order.keyId, amount: order.amount, currency: order.currency,
       name: 'InnovateLab', description: order.courseName, order_id: order.orderId,
@@ -439,10 +439,10 @@ async function startPayment() {
             razorpay_order_id:   response.razorpay_order_id,
             razorpay_payment_id: response.razorpay_payment_id,
             razorpay_signature:  response.razorpay_signature,
-            courseId:            currentCourse._id,
+            courseId:            (currentCourse._id || currentCourse.id),
           });
           toast('Payment successful! Course unlocked 🎉', 'success');
-          await loadCourse(currentCourse._id);
+          await loadCourse((currentCourse._id || currentCourse.id));
         } catch (err) { toast('Verification failed: ' + err.message, 'error'); }
       },
       modal: { ondismiss: () => toast('Payment cancelled', 'error') }
@@ -473,7 +473,7 @@ async function handleLogin() {
     closeModal('login-modal');
     updateNavCourse();
     toast('Welcome back!', 'success');
-    await loadCourse(currentCourse._id);
+    await loadCourse((currentCourse._id || currentCourse.id));
   } catch (err) {
     errorEl.textContent = err.message;
     errorEl.classList.add('visible');
