@@ -360,7 +360,7 @@ function loadStudentCertificates(enrollments) {
 
         <!-- Download Button -->
         <button
-          onclick="downloadCertificate('${e.courseId?._id}')"
+          onclick="downloadCertificate('${e.courseId?._id || e.courseId?.id || e.courseId}')"
           style="background:var(--accent);color:white;border:none;padding:14px 24px;border-radius:12px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;flex-shrink:0;"
           onmouseover="this.style.background='#7c6ff7';this.style.transform='translateY(-2px)'"
           onmouseout="this.style.background='var(--accent)';this.style.transform='translateY(0)'"

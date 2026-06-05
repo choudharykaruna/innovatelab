@@ -415,17 +415,6 @@ function evScroll(dir) {
   evAuto = setInterval(() => evGoTo((evCur + 1) % total), 3200);
 }
 
-// ── KEYBOARD SUPPORT ─────────────────────────────────
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    if (document.getElementById('login-modal').classList.contains('open'))    handleLogin();
-    if (document.getElementById('register-modal').classList.contains('open')) handleRegister();
-  }
-  if (e.key === 'Escape') {
-    closeModal('login-modal');
-    closeModal('register-modal');
-  }
-});
 
 // ── INIT ─────────────────────────────────────────────
 // ── LOAD STATS ───────────────────────────────────────
@@ -442,6 +431,12 @@ async function loadStats() {
     if (studEl) studEl.textContent = '500+';
     if (courEl) courEl.textContent = '18+';
   }
+}
+
+// ── REVIEWS SCROLL ────────────────────────────────────
+function scrollReviews(dir) {
+  const carousel = document.getElementById('reviews-carousel');
+  if (carousel) carousel.scrollBy({ left: dir * 344, behavior: 'smooth' });
 }
 
 // ── KEYBOARD SUPPORT ─────────────────────────────────

@@ -78,15 +78,16 @@ model Lesson {
 }
 
 model Enrollment {
-  id         String   @id @default(cuid())
-  userId     String
-  courseId   String
-  progress   Int      @default(0)
-  paidAmount Float    @default(0)
-  paymentId  String   @default("")
-  orderId    String   @default("")
-  status     String   @default("active")
-  createdAt  DateTime @default(now())
+  id               String   @id @default(cuid())
+  userId           String
+  courseId         String
+  progress         Int      @default(0)
+  lessonsCompleted Int      @default(0)
+  paidAmount       Float    @default(0)
+  paymentId        String   @default("")
+  orderId          String   @default("")
+  status           String   @default("active")
+  createdAt        DateTime @default(now())
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
