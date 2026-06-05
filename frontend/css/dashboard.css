@@ -15,17 +15,6 @@
   overflow-y: auto;
 }
 
-.dash-logo {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 17px;
-  color: var(--white);
-  padding: 0 8px;
-  margin-bottom: 28px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 .dash-nav-group { margin-bottom: 24px; }
 
