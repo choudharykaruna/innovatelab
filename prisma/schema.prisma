@@ -208,6 +208,7 @@ model Event {
   link       String   @default("")
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
+  image      String   @default("")
 }
 
 model PasswordReset {

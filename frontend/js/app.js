@@ -310,50 +310,55 @@ async function loadEvents() {
       const regText = e.registered ? `<div style="display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#059669;background:rgba(52,211,153,.1);padding:4px 10px;border-radius:8px;margin-top:4px;">✅ ${e.registered}</div>` : '';
       const btnClass = e.type === 'webinar' ? 'amber' : '';
 
-      return `
-        <div style="width:220px;height:300px;flex-shrink:0;perspective:1000px;cursor:pointer;" class="flip-wrap-home">
-          <div class="flip-inner-home" style="width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);">
+     return `
+  <div style="width:220px;height:420px;flex-shrink:0;perspective:1000px;cursor:pointer;" class="flip-wrap-home">
+    <div class="flip-inner-home" style="width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);">
 
-            <!-- FRONT -->
-            <div style="position:absolute;width:100%;height:100%;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:white;border:1px solid #e4e8ff;display:flex;flex-direction:column;">
-              <div style="height:110px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative;background:${e.bgColor};flex-shrink:0;">
-                ${e.emoji}
-                <div style="position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:100px;font-size:8px;font-weight:800;letter-spacing:.08em;background:${tag.bg};color:${tag.color};">${tag.label}</div>
-              </div>
-              <div style="padding:14px;flex:1;">
-                <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0d0d1a;margin-bottom:5px;line-height:1.3;">${e.title}</div>
-                <div style="font-size:11px;color:#888;margin-bottom:5px;">📅 ${e.date}${e.mode ? ' • ' + e.mode : ''}${e.location ? ' | ' + e.location : ''}</div>
-                <div style="font-size:11px;color:#0d0d1a;margin-bottom:5px;">⭐ <strong>${e.rating}</strong> (${e.reviews}) 🔥</div>
-                ${regText}
-              </div>
-              <div style="font-size:9px;color:#aaa;text-align:center;padding:8px;border-top:1px solid #f0f2ff;">🔄 Hover to see details</div>
-            </div>
-
-            <!-- BACK -->
-            <div style="position:absolute;width:100%;height:100%;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0d0d2b;border:1.5px solid #4a3aff;transform:rotateY(180deg);display:flex;flex-direction:column;padding:20px;justify-content:space-between;overflow:hidden;">
-              <div>
-                <div style="display:inline-block;padding:3px 10px;border-radius:100px;font-size:8px;font-weight:800;letter-spacing:.08em;margin-bottom:10px;background:${backTag.bg};color:${backTag.color};">${tag.label}</div>
-                <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white;margin-bottom:8px;line-height:1.3;">${e.title}</div>
-                <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:10px;">${e.desc}</div>
-                <ul style="list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:0;">
-                  ${feats.slice(0,3).map(f => `<li style="font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px;"><span style="color:#4a3aff;font-weight:800;font-size:10px;background:rgba(74,58,255,.2);width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✓</span>${f}</li>`).join('')}
-                </ul>
-              </div>
-              <div>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px;">
-                  <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Date</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:white;">${e.date.split(' ').slice(0,2).join(' ')}</div></div>
-                  <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Mode</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:white;">${e.mode}</div></div>
-                  <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Rating</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#f59e0b;">★ ${e.rating}</div></div>
-                </div>
-                <a href="${e.link || '#'}" target="_blank" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;border-radius:10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;background:${e.type === 'webinar' ? '#f59e0b' : '#4a3aff'};color:${e.type === 'webinar' ? '#0d0d1a' : 'white'};text-decoration:none;">
-                  ${e.type === 'webinar' ? 'Notify Me 🔔' : 'Register Now'} <span>→</span>
-                </a>
-              </div>
-            </div>
-
+      <!-- FRONT -->
+      <div style="position:absolute;width:100%;height:100%;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:white;border:1px solid #e4e8ff;display:flex;flex-direction:column;">
+        <div style="height:130px;position:relative;flex-shrink:0;overflow:hidden;background:${e.bgColor};">
+          ${e.image
+            ? `<img src="${e.image}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+            : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:42px;">${e.emoji}</div>`
+          }
+          <div style="position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:100px;font-size:8px;font-weight:800;letter-spacing:.08em;background:${tag.bg};color:${tag.color};">${tag.label}</div>
+        </div>
+        <div style="padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0d0d1a;margin-bottom:5px;line-height:1.3;">${e.title}</div>
+            <div style="font-size:11px;color:#888;margin-bottom:5px;">📅 ${e.date}${e.mode ? ' • ' + e.mode : ''}${e.location ? ' | ' + e.location : ''}</div>
+            <div style="font-size:11px;color:#0d0d1a;margin-bottom:5px;">⭐ <strong>${e.rating}</strong> (${e.reviews}) 🔥</div>
+            ${regText}
           </div>
         </div>
-      `;
+        <div style="font-size:9px;color:#aaa;text-align:center;padding:8px;border-top:1px solid #f0f2ff;">🔄 Hover to see details</div>
+      </div>
+
+      <!-- BACK -->
+      <div style="position:absolute;width:100%;height:100%;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0d0d2b;border:1.5px solid #4a3aff;transform:rotateY(180deg);display:flex;flex-direction:column;padding:20px;justify-content:space-between;overflow:hidden;">
+        <div style="overflow-y:auto;flex:1;padding-right:4px;">
+          <div style="display:inline-block;padding:3px 10px;border-radius:100px;font-size:8px;font-weight:800;letter-spacing:.08em;margin-bottom:10px;background:${backTag.bg};color:${backTag.color};">${tag.label}</div>
+          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white;margin-bottom:8px;line-height:1.3;">${e.title}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:10px;">${e.desc}</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:0;">
+            ${feats.slice(0,3).map(f => `<li style="font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px;"><span style="color:#4a3aff;font-weight:800;font-size:10px;background:rgba(74,58,255,.2);width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✓</span>${f}</li>`).join('')}
+          </ul>
+        </div>
+        <div style="flex-shrink:0;margin-top:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px;">
+            <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Date</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:white;">${e.date.split(' ').slice(0,2).join(' ')}</div></div>
+            <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Mode</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:white;">${e.mode}</div></div>
+            <div><div style="font-size:8px;color:rgba(255,255,255,.35);">Rating</div><div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#f59e0b;">★ ${e.rating}</div></div>
+          </div>
+          <a href="${e.link || '#'}" target="_blank" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;border-radius:10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;background:${e.type === 'webinar' ? '#f59e0b' : '#4a3aff'};color:${e.type === 'webinar' ? '#0d0d1a' : 'white'};text-decoration:none;">
+            ${e.type === 'webinar' ? 'Notify Me 🔔' : 'Register Now'} <span>→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+`;
     }).join('');
 
     // Dots

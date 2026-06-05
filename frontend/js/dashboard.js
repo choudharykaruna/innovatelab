@@ -1676,6 +1676,7 @@ async function addEvent() {
       desc:       document.getElementById('ev-desc').value,
       features:   document.getElementById('ev-features').value,
       link:       document.getElementById('ev-link').value,
+      image: document.getElementById('ev-image')?.value || '',
     });
 
     toast('Event added! ✅', 'success');
