@@ -1164,68 +1164,71 @@
 
   <!-- Full width SVG canvas for path + plane -->
   <svg id="path-svg" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+    
 
-    <!-- Ghost dashed path — ends near button (1000, 300) -->
-    <path id="ghost-path"
-      d="M 150 80 C 150 180, 160 240, 220 310 C 280 380, 340 400, 420 430 C 500 460, 600 450, 700 400 C 800 350, 880 320, 1000 300"
-      stroke="#e0f0ff" stroke-width="2.5" fill="none" stroke-dasharray="6,8"/>
+<!-- Ghost path -->
+<path id="ghost-path"
+  d="M 0 0 C 30 20, 60 10, 50 50 C 40 90, 0 80, 15 120 C 30 160, 80 150, 90 110 C 100 70, 70 40, 100 20 C 120 8, 138 40, 150 80 C 150 160, 60 220, 80 290 C 100 360, 220 370, 200 430 C 180 490, 60 500, 120 540 C 180 570, 320 550, 380 500 C 440 450, 440 380, 520 355 C 600 330, 680 370, 720 420 C 760 470, 740 530, 820 530 C 900 530, 980 470, 1040 420 C 1100 370, 1110 330, 1130 300"
+  stroke="#f5b800" stroke-width="3.5" fill="none" stroke-dasharray="12,8" stroke-linecap="round" opacity="0.25"/>
 
-    <!-- Animated path -->
-    <path id="journey-path-animated"
-      d="M 150 80 C 150 180, 160 240, 220 310 C 280 380, 340 400, 420 430 C 500 460, 600 450, 700 400 C 800 350, 880 320, 1000 300"
-      stroke="#2196f3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<!-- Animated path -->
+<path id="journey-path-animated"
+  d="M 0 0 C 30 20, 60 10, 50 50 C 40 90, 0 80, 15 120 C 30 160, 80 150, 90 110 C 100 70, 70 40, 100 20 C 120 8, 138 40, 150 80 C 150 160, 60 220, 80 290 C 100 360, 220 370, 200 430 C 180 490, 60 500, 120 540 C 180 570, 320 550, 380 500 C 440 450, 440 380, 520 355 C 600 330, 680 370, 720 420 C 760 470, 740 530, 820 530 C 900 530, 980 470, 1040 420 C 1100 370, 1110 330, 1130 300"
+  stroke="#f5b800" stroke-width="3.5" fill="none" stroke-dasharray="12,8" stroke-linecap="round"/>
 
-    <!-- Dot 1 — Learn -->
-    <circle id="dot-1" cx="150" cy="80"  r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
-    <circle id="d1i"   cx="150" cy="80"  r="5"  fill="#2196f3" opacity="0"/>
+<!-- Double offset line -->
+<path
+  d="M 10 10 C 40 30, 70 20, 60 60 C 50 100, 10 90, 25 130 C 40 170, 90 160, 100 120 C 110 80, 80 50, 110 30 C 130 18, 148 50, 160 90 C 160 170, 70 230, 90 300 C 110 370, 230 380, 210 440 C 190 500, 70 510, 130 550 C 190 580, 330 560, 390 510 C 450 460, 450 390, 530 365 C 610 340, 690 380, 730 430 C 770 480, 750 540, 830 540 C 910 540, 990 480, 1050 430 C 1110 380, 1120 340, 1140 310"
+  stroke="#f5b800" stroke-width="2" fill="none" stroke-dasharray="12,8" stroke-linecap="round" opacity="0.4"/>
 
-    <!-- Dot 2 — Build -->
-    <circle id="dot-2" cx="220" cy="310" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
-    <circle id="d2i"   cx="220" cy="310" r="5"  fill="#2196f3" opacity="0"/>
 
-    <!-- Dot 3 — Innovate -->
-    <circle id="dot-3" cx="420" cy="430" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
-    <circle id="d3i"   cx="420" cy="430" r="5"  fill="#2196f3" opacity="0"/>
+<!-- Dot 1 — Learn -->
+<circle id="dot-1" cx="150" cy="80"  r="10" fill="white" stroke="#f5b800" stroke-width="2.5" opacity="0"/>
+<circle id="d1i"   cx="150" cy="80"  r="5"  fill="#f5b800" opacity="0"/>
 
-    <!-- Dot 4 — Lead -->
-    <circle id="dot-4" cx="1000" cy="300" r="10" fill="white" stroke="#2196f3" stroke-width="2.5" opacity="0"/>
-    <circle id="d4i"   cx="1000" cy="300" r="5"  fill="#2196f3" opacity="0"/>
+<!-- Dot 2 — Build -->
+<circle id="dot-2" cx="80"  cy="290" r="10" fill="white" stroke="#f5b800" stroke-width="2.5" opacity="0"/>
+<circle id="d2i"   cx="80"  cy="290" r="5"  fill="#f5b800" opacity="0"/>
 
-    <!-- Learn label -->
-    <g id="label-1" opacity="0">
-      <text x="170" y="74"  font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Learn</text>
-      <text x="170" y="90"  font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Smart learning experiences</text>
-    </g>
+<!-- Dot 3 — Innovate -->
+<circle id="dot-3" cx="380" cy="500" r="10" fill="white" stroke="#f5b800" stroke-width="2.5" opacity="0"/>
+<circle id="d3i"   cx="380" cy="500" r="5"  fill="#f5b800" opacity="0"/>
 
-    <!-- Build label -->
-    <g id="label-2" opacity="0">
-      <text x="240" y="304" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Build</text>
-      <text x="240" y="320" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Hands-on IoT projects</text>
-    </g>
+<!-- Dot 4 — Lead -->
+<circle id="dot-4" cx="720" cy="420" r="10" fill="white" stroke="#f5b800" stroke-width="2.5" opacity="0"/>
+<circle id="d4i"   cx="720" cy="420" r="5"  fill="#f5b800" opacity="0"/>
 
-    <!-- Innovate label -->
-    <g id="label-3" opacity="0">
-      <text x="350" y="455" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Innovate</text>
-      <text x="350" y="471" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Turn ideas into real solutions</text>
-    </g>
 
-    <!-- Lead label — near button -->
-    <g id="label-4" opacity="0">
-      <text x="870" y="294" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#2196f3">Lead</text>
-      <text x="870" y="310" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Shape the future</text>
-      <text x="870" y="324" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">with technology</text>
-    </g>
+<g id="label-1" opacity="0">
+  <text x="168" y="74" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Learn</text>
+  <text x="168" y="90" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Smart learning experiences</text>
+</g>
 
+<g id="label-2" opacity="0">
+  <text x="98" y="284" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Build</text>
+  <text x="98" y="300" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Hands-on IoT projects</text>
+</g>
+
+<g id="label-3" opacity="0">
+  <text x="310" y="530" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Innovate</text>
+  <text x="310" y="546" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Turn ideas into real solutions</text>
+</g>
+
+<g id="label-4" opacity="0">
+  <text x="590" y="414" font-family="Syne,sans-serif" font-size="15" font-weight="700" fill="#f5b800">Lead</text>
+  <text x="590" y="430" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">Shape the future</text>
+  <text x="590" y="444" font-family="DM Sans,sans-serif" font-size="11" fill="#64748b">with technology</text>
+</g>
   </svg>
 
   <!-- CTA content — right side -->
-  <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 48px;display:flex;justify-content:flex-end;align-items:center;min-height:600px;">
+  <div style="position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 48px;display:flex;justify-content:flex-end;align-items:center;min-height:600px;">
     <div id="cta-content-box" style="max-width:420px;text-align:center;">
-      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,56px);font-weight:800;color:#0a0a0f;line-height:1.05;margin-bottom:16px;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,56px);font-weight:800;color:#0a0a0f;line-height:1.05;margin-bottom:100px;">
         Ready to build<br>
         <span style="color:#2196f3;">the future?</span>
       </h2>
-      <p style="font-size:16px;color:#64748b;margin:0 auto 32px;line-height:1.7;">
+      <p style="font-size:16px;color:#64748b;margin:0 auto 62px;line-height:1.7;">
         Join thousands of students already learning AI & IoT with InnovateLab.
       </p>
       <button id="cta-btn" onclick="openModal('register-modal')" style="
@@ -1428,13 +1431,12 @@ function toggleMobileMenu() {
     svgEl.insertBefore(trail2, plane);
 
     // ── Dot stops ─────────────────────────────────────
-    const stops = [
-      { dot:'dot-1', inner:'d1i', label:'label-1', at: 0.02 },
-      { dot:'dot-2', inner:'d2i', label:'label-2', at: 0.30 },
-      { dot:'dot-3', inner:'d3i', label:'label-3', at: 0.58 },
-      { dot:'dot-4', inner:'d4i', label:'label-4', at: 0.88 },
-    ];
-
+   const stops = [
+  { dot:'dot-1', inner:'d1i', label:'label-1', at: 0.15 },
+  { dot:'dot-2', inner:'d2i', label:'label-2', at: 0.40 },
+  { dot:'dot-3', inner:'d3i', label:'label-3', at: 0.65 },
+  { dot:'dot-4', inner:'d4i', label:'label-4', at: 0.85 },
+];
     let trailPoints = [];
 
     ScrollTrigger.create({
@@ -1448,6 +1450,7 @@ function toggleMobileMenu() {
 
         // Draw path
         animPath.style.strokeDashoffset = totalLen - len;
+    
 
         // Move plane along path
         if (p > 0.01) {
