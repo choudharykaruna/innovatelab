@@ -20,11 +20,22 @@ function adminOnly(req, res, next) {
   next();
 }
 
-// ── GET ALL ACTIVE EVENTS (public) ────────────────────
+// ── GET EVENTS ────────────────────────────────────────
 router.get('/', async (req, res) => {
   try {
+    const { all } = req.query;
+
+    let isAdmin = false;
+    const header = req.headers.authorization;
+    if (header) {
+      try {
+        const decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
+        isAdmin = decoded.role === 'ADMIN';
+      } catch {}
+    }
+
     const events = await prisma.event.findMany({
-      where:   { isActive: true },
+      where:   (all === 'true' && isAdmin) ? {} : { isActive: true },
       orderBy: { createdAt: 'desc' },
     });
     res.json(events);
@@ -40,7 +51,7 @@ router.post('/', auth, adminOnly, async (req, res) => {
       title, type, emoji, bgColor,
       date, mode, location,
       rating, reviews, registered,
-      desc, features, link
+      desc, features, link, image
     } = req.body;
 
     if (!title) return res.status(400).json({ error: 'Title is required' });
@@ -50,6 +61,7 @@ router.post('/', auth, adminOnly, async (req, res) => {
         title,
         type:       type       || 'workshop',
         emoji:      emoji      || '🎯',
+        image:      image      || '',
         bgColor:    bgColor    || '#0d1117',
         date:       date       || '',
         mode:       mode       || 'Online',

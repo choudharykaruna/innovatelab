@@ -1630,7 +1630,7 @@ function handleModalOverlayClick(e, id) {
 // ── EVENTS ────────────────────────────────────────────
 async function loadAdminEvents() {
   try {
-    const events = await api('GET', '/events');
+   const events = await api('GET', '/events?all=true');
     const el = document.getElementById('a-events-list');
     if (!events.length) {
       el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">No events yet. Add your first event above!</div></div>`;
@@ -1665,7 +1665,7 @@ async function addEvent() {
     await api('POST', '/events', {
       title,
       type:       document.getElementById('ev-type').value,
-      emoji:      document.getElementById('ev-emoji').value || '🎯',
+      image:      document.getElementById('ev-image').value || '',
       bgColor:    document.getElementById('ev-bgcolor').value || '#0d1117',
       date:       document.getElementById('ev-date').value,
       mode:       document.getElementById('ev-mode').value,
@@ -1676,13 +1676,11 @@ async function addEvent() {
       desc:       document.getElementById('ev-desc').value,
       features:   document.getElementById('ev-features').value,
       link:       document.getElementById('ev-link').value,
-      image: document.getElementById('ev-image')?.value || '',
     });
 
     toast('Event added! ✅', 'success');
 
-    // Clear form
-    ['ev-title','ev-emoji','ev-bgcolor','ev-date','ev-location',
+    ['ev-title','ev-image','ev-bgcolor','ev-date','ev-location',
      'ev-registered','ev-rating','ev-reviews','ev-link','ev-desc','ev-features']
     .forEach(id => document.getElementById(id).value = '');
 
