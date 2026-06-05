@@ -32,8 +32,8 @@ router.get('/:courseId', auth, async (req, res) => {
     if (!enrollment)
       return res.status(404).json({ error: 'Enrollment not found' });
 
-    if (enrollment.progress < 100)
-      return res.status(400).json({ error: 'Course not completed yet' });
+    if (enrollment.status !== 'completed')
+  return res.status(400).json({ error: 'Course not completed yet' });
 
     // Get user and course
     const [user, course] = await Promise.all([
@@ -103,7 +103,7 @@ router.get('/:courseId', auth, async (req, res) => {
 
     // Top badge
     doc.circle(W / 2, 72, 32).fill('#2196f3');
-    doc.fontSize(28).fillColor('#ffffff').text('🏆', W/2 - 16, 58);
+    doc.fontSize(28).fillColor('#f59e0b').text('*', W/2 - 8, 56);
 
     // Brand
     doc.fontSize(13)
