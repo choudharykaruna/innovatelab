@@ -37,6 +37,7 @@ function showTab(tabId) {
   if (tabId === 't-liveclasses') { loadTrainerLiveClasses(); loadCoursesDropdown(); }
 if (tabId === 's-liveclasses') loadStudentLiveClasses();
 if (tabId === 'a-liveclasses') loadAdminLiveClasses();
+if (tabId === 'a-events') loadAdminEvents();
 }
 function openModal(id)  { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1624,4 +1625,89 @@ async function deleteDevice(id) {
 }
 function handleModalOverlayClick(e, id) {
   if (e.target === e.currentTarget) closeModal(id);
+}
+
+// ── EVENTS ────────────────────────────────────────────
+async function loadAdminEvents() {
+  try {
+    const events = await api('GET', '/events');
+    const el = document.getElementById('a-events-list');
+    if (!events.length) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">No events yet. Add your first event above!</div></div>`;
+      return;
+    }
+    el.innerHTML = events.map(e => `
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="width:56px;height:56px;border-radius:12px;background:${e.bgColor};display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">${e.emoji}</div>
+          <div style="flex:1;">
+            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--ink);">${e.title}</div>
+            <div style="font-size:12px;color:var(--muted);">${e.type} · ${e.date} · ${e.mode}${e.location ? ' | ' + e.location : ''}</div>
+            <div style="font-size:12px;color:var(--muted);">⭐ ${e.rating} (${e.reviews}) · ${e.registered}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="toggleEvent('${e.id}', ${!e.isActive})">${e.isActive ? '🟢 Active' : '🔴 Hidden'}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteEvent('${e.id}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    toast('Error loading events: ' + err.message, 'error');
+  }
+}
+
+async function addEvent() {
+  const title = document.getElementById('ev-title').value.trim();
+  if (!title) return toast('Title is required', 'error');
+
+  try {
+    await api('POST', '/events', {
+      title,
+      type:       document.getElementById('ev-type').value,
+      emoji:      document.getElementById('ev-emoji').value || '🎯',
+      bgColor:    document.getElementById('ev-bgcolor').value || '#0d1117',
+      date:       document.getElementById('ev-date').value,
+      mode:       document.getElementById('ev-mode').value,
+      location:   document.getElementById('ev-location').value,
+      rating:     parseFloat(document.getElementById('ev-rating').value) || 5.0,
+      reviews:    parseInt(document.getElementById('ev-reviews').value) || 0,
+      registered: document.getElementById('ev-registered').value,
+      desc:       document.getElementById('ev-desc').value,
+      features:   document.getElementById('ev-features').value,
+      link:       document.getElementById('ev-link').value,
+    });
+
+    toast('Event added! ✅', 'success');
+
+    // Clear form
+    ['ev-title','ev-emoji','ev-bgcolor','ev-date','ev-location',
+     'ev-registered','ev-rating','ev-reviews','ev-link','ev-desc','ev-features']
+    .forEach(id => document.getElementById(id).value = '');
+
+    loadAdminEvents();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function deleteEvent(id) {
+  if (!confirm('Delete this event?')) return;
+  try {
+    await api('DELETE', '/events/' + id);
+    toast('Event deleted', 'success');
+    loadAdminEvents();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function toggleEvent(id, isActive) {
+  try {
+    await api('PATCH', '/events/' + id, { isActive });
+    toast(isActive ? 'Event is now visible' : 'Event hidden', 'success');
+    loadAdminEvents();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
 }
