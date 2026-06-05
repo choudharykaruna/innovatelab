@@ -928,103 +928,58 @@
   </div>
 </section>
 
-<!-- ══════════════════ HOW IT WORKS ══════════════════ -->
-<section class="landing-section" id="how-it-works" style="background:#f8f9ff;overflow:hidden;">
-  <div class="landing-inner">
-    <div style="text-align:center;margin-bottom:72px;">
-      <div class="section-eyebrow" style="justify-content:center;">Process</div>
-      <h2 class="section-h2" style="text-align:center;">How InnovateLab works</h2>
-      <p class="section-sub" style="margin:0 auto;text-align:center;">Get started in minutes. No prior experience needed.</p>
+<!-- ══════════════════ WHAT'S NEW ══════════════════ -->
+<section class="landing-section" id="whats-new" style="background:#eef2ff;overflow:visible;padding:48px 40px 40px;">
+  <div class="landing-inner" style="max-width:1100px;margin:0 auto;position:relative;">
+
+    <!-- Drone -->
+    <div style="position:absolute;top:-10px;right:20px;z-index:5;animation:dronefloat 4s ease-in-out infinite;font-size:60px;line-height:1;">🚁<br><span style="font-size:32px;display:block;text-align:center;margin-top:-8px;">📦</span></div>
+    @keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+
+    <!-- Doodle -->
+    <div style="position:absolute;top:4px;right:160px;z-index:4;transform:rotate(-7deg);">
+      <div style="font-family:'Caveat',cursive;font-size:14px;color:#4a3aff;font-weight:700;line-height:1.4;">New things<br>coming your way!</div>
+      <div style="font-family:'Caveat',cursive;font-size:20px;color:#4a3aff;position:absolute;bottom:-18px;right:-12px;">↗</div>
     </div>
 
-    <!-- Steps Row -->
-    <div class="hiw-steps-row">
+    <!-- Dashed arrow -->
+    <svg style="position:absolute;top:20px;right:220px;z-index:3;opacity:.4;" width="130" height="65" viewBox="0 0 130 65">
+      <path d="M8,55 Q55,8 122,16" stroke="#4a3aff" stroke-width="1.5" fill="none" stroke-dasharray="5,5"/>
+      <polygon points="122,10 130,18 118,20" fill="#4a3aff"/>
+    </svg>
 
-      <!-- Step 1 -->
-      <div class="hiw-step" id="hiw-1">
-        <div class="hiw-card">
-          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
-            <span class="hiw-icon">👤</span>
-          </div>
-          <div class="hiw-num">01</div>
-          <div class="hiw-title">Create Account</div>
-          <div class="hiw-desc">Sign up for free in 30 seconds. Just your name, email and school — no credit card needed.</div>
-          <div class="hiw-chips">
-            <span class="hiw-chip">Free signup</span>
-            <span class="hiw-chip">Instant access</span>
-          </div>
-        </div>
-        <div class="hiw-arrow">→</div>
-      </div>
+    <!-- Header -->
+    <div class="section-eyebrow" style="color:#4a3aff;">WHAT'S NEW</div>
+    <h2 class="section-h2" style="margin-bottom:6px;">Upcoming Courses<br>&amp; <span style="color:#4a3aff;">Events</span></h2>
+    <p class="section-sub" style="margin-bottom:20px;">Explore our latest programs, workshops, and events<br>designed to fuel your <span style="color:#f59e0b;border-bottom:2px solid #f59e0b;">innovation journey</span>.</p>
 
-      <!-- Step 2 -->
-      <div class="hiw-step" id="hiw-2">
-        <div class="hiw-card" style="background:var(--accent);color:white;">
-          <div class="hiw-icon-wrap" style="background:rgba(255,255,255,.15);">
-            <span class="hiw-icon">📚</span>
-          </div>
-          <div class="hiw-num" style="color:rgba(255,255,255,.5);">02</div>
-          <div class="hiw-title" style="color:white;">Choose Course</div>
-          <div class="hiw-desc" style="color:rgba(255,255,255,.75);">Browse AI, IoT, Robotics courses. Pay once and get lifetime access to all materials.</div>
-          <div class="hiw-chips">
-            <span class="hiw-chip" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.2);">18+ courses</span>
-            <span class="hiw-chip" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.2);">Lifetime access</span>
-          </div>
-        </div>
-        <div class="hiw-arrow">→</div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="hiw-step" id="hiw-3">
-        <div class="hiw-card">
-          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
-            <span class="hiw-icon">🔬</span>
-          </div>
-          <div class="hiw-num">03</div>
-          <div class="hiw-title">Learn & Build</div>
-          <div class="hiw-desc">Watch videos, join live classes, borrow real hardware devices and build actual projects.</div>
-          <div class="hiw-chips">
-            <span class="hiw-chip">Live classes</span>
-            <span class="hiw-chip">Real hardware</span>
-          </div>
-        </div>
-        <div class="hiw-arrow">→</div>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="hiw-step" id="hiw-4">
-        <div class="hiw-card">
-          <div class="hiw-icon-wrap" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">
-            <span class="hiw-icon">🏆</span>
-          </div>
-          <div class="hiw-num">04</div>
-          <div class="hiw-title">Get Certified</div>
-          <div class="hiw-desc">Complete the course and download your verified certificate to showcase your skills.</div>
-          <div class="hiw-chips">
-            <span class="hiw-chip">PDF certificate</span>
-            <span class="hiw-chip">Verifiable</span>
-          </div>
-        </div>
-        <div class="hiw-arrow" style="display:none;"></div>
-      </div>
-
+    <!-- Nav arrows -->
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <button onclick="evScroll(-1)" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #ccc;background:white;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.background='#4a3aff';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='black'">←</button>
+      <button onclick="evScroll(1)"  style="width:34px;height:34px;border-radius:50%;border:none;background:#4a3aff;color:white;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;">→</button>
     </div>
 
-    <!-- Progress line -->
-    <div class="hiw-progress-wrap">
-      <div class="hiw-progress-track">
-        <div class="hiw-progress-fill" id="hiw-progress"></div>
-        <div class="hiw-progress-dots">
-          <div class="hiw-dot active" id="hiw-dot-1"></div>
-          <div class="hiw-dot" id="hiw-dot-2"></div>
-          <div class="hiw-dot" id="hiw-dot-3"></div>
-          <div class="hiw-dot" id="hiw-dot-4"></div>
-        </div>
+    <!-- Cards track -->
+    <div style="overflow:hidden;width:100%;">
+      <div id="events-track" style="display:flex;gap:16px;transition:transform .55s cubic-bezier(.4,0,.2,1);">
+        <div style="font-size:14px;color:#64748b;padding:20px;">Loading events...</div>
       </div>
     </div>
+
+    <!-- Flip card CSS -->
+    <style>
+      .flip-wrap-home:hover .flip-inner-home { transform: rotateY(180deg) !important; }
+      @keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+    </style>
+
+    <!-- Dots -->
+    <div id="events-dots" style="display:flex;justify-content:center;gap:6px;margin-top:20px;"></div>
+    <div style="text-align:center;font-size:10px;color:#aaa;margin-top:5px;">✦ Auto scrolling...</div>
 
   </div>
 </section>
+
+
 <!-- ══════════════════ COURSES ══════════════════ -->
 <section class="landing-section" id="courses">
   <div class="landing-inner">
