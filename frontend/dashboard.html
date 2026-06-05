@@ -117,8 +117,7 @@
   <span class="nav-icon">🔴</span> Live Classes
 </div>
 <div class="dash-nav-item" onclick="showTab('a-events')">
-  <span class="dash-nav-icon">🎯</span>
-  <span>Events</span>
+  <span class="nav-icon">🎯</span> Events
 </div>
       </div>
     </div>
@@ -657,6 +656,86 @@
         <div class="loading-state"><div class="spinner"></div></div>
       </div>
     </div>
+    <!-- EVENTS TAB -->
+<div class="dash-tab" id="tab-a-events" style="display:none;">
+  <div class="tab-header">
+    <div class="tab-title">Events & Workshops</div>
+    <div class="tab-subtitle">Manage upcoming events shown on homepage</div>
+  </div>
+
+  <!-- Add Event Form -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">➕ Add New Event</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div class="form-group">
+        <label class="form-label">Event Title *</label>
+        <input class="form-input" id="ev-title" type="text" placeholder="e.g. Smart Home Workshop">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-input" id="ev-type">
+          <option value="workshop">Workshop</option>
+          <option value="hackathon">Hackathon</option>
+          <option value="webinar">Webinar</option>
+          <option value="live_class">Live Class</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input class="form-input" id="ev-emoji" type="text" placeholder="🏠">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Background Color</label>
+        <input class="form-input" id="ev-bgcolor" type="text" placeholder="#0d1117">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" id="ev-date" type="text" placeholder="25 Aug 2025">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mode</label>
+        <select class="form-input" id="ev-mode">
+          <option value="Online">Online</option>
+          <option value="Offline">Offline</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location (if offline)</label>
+        <input class="form-input" id="ev-location" type="text" placeholder="Jaipur">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Registered Text</label>
+        <input class="form-input" id="ev-registered" type="text" placeholder="120+ students registered">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Rating</label>
+        <input class="form-input" id="ev-rating" type="number" placeholder="4.8" step="0.1" min="1" max="5">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reviews Count</label>
+        <input class="form-input" id="ev-reviews" type="number" placeholder="64">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Register Link</label>
+        <input class="form-input" id="ev-link" type="text" placeholder="https://...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-input" id="ev-desc" rows="2" placeholder="Short description of the event..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Features (comma separated)</label>
+      <input class="form-input" id="ev-features" type="text" placeholder="ESP32 Kit included, Live session, Certificate">
+    </div>
+    <button class="btn btn-accent" onclick="addEvent()" style="margin-top:8px;">➕ Add Event</button>
+  </div>
+
+  <!-- Events List -->
+  <div id="a-events-list">
+    <div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">No events yet</div></div>
+  </div>
+</div>
   </main>
 </div>
 
@@ -751,86 +830,7 @@
   </div>
 </div>
 
-<!-- EVENTS TAB -->
-<div class="dash-tab" id="tab-a-events" style="display:none;">
-  <div class="tab-header">
-    <div class="tab-title">Events & Workshops</div>
-    <div class="tab-subtitle">Manage upcoming events shown on homepage</div>
-  </div>
 
-  <!-- Add Event Form -->
-  <div class="card" style="margin-bottom:24px;">
-    <div class="card-title">➕ Add New Event</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
-      <div class="form-group">
-        <label class="form-label">Event Title *</label>
-        <input class="form-input" id="ev-title" type="text" placeholder="e.g. Smart Home Workshop">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Type</label>
-        <select class="form-input" id="ev-type">
-          <option value="workshop">Workshop</option>
-          <option value="hackathon">Hackathon</option>
-          <option value="webinar">Webinar</option>
-          <option value="live_class">Live Class</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Emoji</label>
-        <input class="form-input" id="ev-emoji" type="text" placeholder="🏠">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Background Color</label>
-        <input class="form-input" id="ev-bgcolor" type="text" placeholder="#0d1117">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Date</label>
-        <input class="form-input" id="ev-date" type="text" placeholder="25 Aug 2025">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Mode</label>
-        <select class="form-input" id="ev-mode">
-          <option value="Online">Online</option>
-          <option value="Offline">Offline</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Location (if offline)</label>
-        <input class="form-input" id="ev-location" type="text" placeholder="Jaipur">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Registered Text</label>
-        <input class="form-input" id="ev-registered" type="text" placeholder="120+ students registered">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Rating</label>
-        <input class="form-input" id="ev-rating" type="number" placeholder="4.8" step="0.1" min="1" max="5">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Reviews Count</label>
-        <input class="form-input" id="ev-reviews" type="number" placeholder="64">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Register Link</label>
-        <input class="form-input" id="ev-link" type="text" placeholder="https://...">
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Description</label>
-      <textarea class="form-input" id="ev-desc" rows="2" placeholder="Short description of the event..."></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Features (comma separated)</label>
-      <input class="form-input" id="ev-features" type="text" placeholder="ESP32 Kit included, Live session, Certificate">
-    </div>
-    <button class="btn btn-accent" onclick="addEvent()" style="margin-top:8px;">➕ Add Event</button>
-  </div>
-
-  <!-- Events List -->
-  <div id="a-events-list">
-    <div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">No events yet</div></div>
-  </div>
-</div>
 
 <div id="toast-container"></div>
 <script src="js/app.js?v=2"></script>
