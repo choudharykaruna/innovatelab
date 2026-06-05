@@ -247,11 +247,15 @@ function playLessonByIndex(index) {
 async function markComplete(lessonNum) {
   if (!currentEnrollment) return;
   try {
+    const lessons = getAllLessons();
+    const totalLessons = lessons.length || 1;
+    const progressValue = Math.min(Math.round((lessonNum / totalLessons) * 100), 100);
+
     const updated = await apiFetch('PATCH',
       `/courses/${(currentCourse._id || currentCourse.id)}/progress`,
-      { lessonsCompleted: lessonNum }
+      { progress: progressValue }
     );
-    currentEnrollment.lessonsCompleted = updated.lessonsCompleted;
+   currentEnrollment.lessonsCompleted = lessonNum;
     currentEnrollment.progress         = updated.progress;
     currentEnrollment.status           = updated.status;
     if (updated.status === 'completed') toast('🎉 Course completed! Certificate earned!', 'success');
