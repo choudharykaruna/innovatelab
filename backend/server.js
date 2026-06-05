@@ -6,7 +6,7 @@ const helmet    = require('helmet');
 const rateLimit = require('express-rate-limit');
 const bcrypt    = require('bcryptjs');
 const prisma    = require('./prisma');
-
+const eventsRouter = require('./routes/events');
 const app  = express();
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
@@ -64,7 +64,7 @@ app.use('/api/liveclasses', require('./routes/liveclasses'));
 app.use('/api/discussions', require('./routes/discussion'));
 app.use('/api/reviews',     require('./routes/review'));
 app.use('/api/reset',       require('./routes/resetpassword'));
-
+app.use('/api/events', eventsRouter);
 // ── Health Check ─────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({
