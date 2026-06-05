@@ -182,7 +182,6 @@
 
 /* ── SECTION BACKGROUNDS — ALTERNATING ── */
 #features    { background: white; }
-#how-it-works { background: #ddeef8; }
 #courses     { background: white; }
 #mentors     { background: #ddeef8; }
 #pricing     { background: white; }
@@ -212,21 +211,7 @@
 .feature-title { font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px; }
 .feature-desc { font-size:14px;color:var(--muted);line-height:1.7; }
 
-/* ── HOW IT WORKS ── */
-.how-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;position:relative; }
-.how-grid::before { content:'';position:absolute;top:32px;left:calc(16.67% + 16px);right:calc(16.67% + 16px);height:2px;background:linear-gradient(90deg,#2196f3,#00acc1,#f59e0b);border-radius:1px; }
-.how-card { text-align:center;position:relative; }
-.how-num {
-  width:64px;height:64px;border-radius:50%;
-  background:linear-gradient(135deg,#2196f3,#1565c0);
-  color:white;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;
-  margin:0 auto 20px;
-  box-shadow:0 8px 24px rgba(33,150,243,.35);
-  position:relative;z-index:1;
-}
-.how-title { font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:10px; }
-.how-desc { font-size:14px;color:var(--muted);line-height:1.7; }
+
 
 /* ── COURSES ── */
 .courses-filter { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px; }
@@ -398,40 +383,6 @@
 .review-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-2); transition: all .3s; cursor: pointer; }
 .review-dot.active { background: #2196f3; width: 24px; border-radius: 4px; }
 
-/* ── HOW IT WORKS ── */
-.how-steps-wrap { display: flex; flex-direction: column; gap: 0; max-width: 800px; margin: 0 auto; }
-.how-step-new { display: grid; grid-template-columns: 80px 40px 1fr; gap: 0 24px; align-items: start; }
-.how-step-icon-wrap { display: flex; flex-direction: column; align-items: center; position: relative; }
-.how-step-icon { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 24px rgba(0,0,0,.12); flex-shrink: 0; }
-.how-step-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; color: var(--muted); margin-top: 8px; letter-spacing: .08em; }
-.how-step-connector { width: 2px; background: linear-gradient(to bottom, var(--border-2), transparent); margin: 0 auto; height: 80px; }
-.how-step-content { padding-bottom: 48px; padding-top: 8px; }
-.how-step-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: #2196f3; margin-bottom: 8px; }
-.how-step-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-.how-step-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
-.how-step-features { display: flex; gap: 16px; flex-wrap: wrap; }
-.how-step-feat { font-size: 13px; color: var(--ink); font-weight: 500; display: flex; align-items: center; gap: 4px; }
-
-/* ── HIW NEW STEPS ── */
-.hiw-steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: start; margin-bottom: 32px; }
-.hiw-step { display: flex; align-items: flex-start; gap: 0; opacity: 0; transform: translateX(-60px); }
-.hiw-step.visible { opacity: 1; transform: translateX(0); transition: opacity 0.6s ease, transform 0.6s ease; }
-.hiw-card { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; flex: 1; min-height: 260px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .25s, transform .25s; }
-.hiw-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,.08); transform: translateY(-4px); }
-.hiw-icon-wrap { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
-.hiw-icon { font-size: 26px; }
-.hiw-num { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: .08em; }
-.hiw-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.2; }
-.hiw-desc { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
-.hiw-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-.hiw-chip { padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; background: rgba(33,150,243,.08); color: #2196f3; border: 1px solid rgba(33,150,243,.15); }
-.hiw-arrow { font-size: 20px; color: var(--muted); padding: 0 8px; margin-top: 28px; flex-shrink: 0; }
-.hiw-progress-wrap { padding: 0 0 8px; }
-.hiw-progress-track { height: 4px; background: var(--surface-2); border-radius: 2px; position: relative; }
-.hiw-progress-fill { height: 100%; background: #2196f3; border-radius: 2px; width: 0%; transition: width 2s ease; }
-.hiw-progress-dots { position: absolute; top: 50%; transform: translateY(-50%); left: 0; right: 0; display: flex; justify-content: space-between; }
-.hiw-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-2); border: 2px solid white; transition: background .3s; }
-.hiw-dot.active { background: #2196f3; }
 
 /* ── MENTORS MARQUEE ── */
 .mentors-marquee-outer { overflow: hidden; width: 100%; position: relative; padding: 16px 0; }
@@ -469,8 +420,6 @@
 @media (max-width: 1024px) {
   .features-grid { grid-template-columns: repeat(2, 1fr); }
   .pricing-grid  { grid-template-columns: repeat(2, 1fr); }
-  .hiw-steps-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .hiw-arrow     { display: none !important; }
   .footer-grid   { grid-template-columns: 1fr 1fr; gap: 32px; }
   .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -509,10 +458,6 @@
   .section-sub { font-size: 15px !important; }
   .features-grid { grid-template-columns: 1fr !important; gap: 14px; }
   .feature-card { padding: 20px; }
-  .hiw-steps-row { grid-template-columns: 1fr !important; gap: 16px; }
-  .hiw-arrow { display: none !important; }
-  .hiw-step { opacity: 1 !important; transform: none !important; }
-  .hiw-card { min-height: auto !important; }
   .courses-grid { grid-template-columns: 1fr !important; }
   .courses-filter { gap: 6px; }
   .filter-chip { padding: 6px 12px; font-size: 12px; }
@@ -552,6 +497,9 @@
   .features-grid { grid-template-columns: repeat(3, 1fr); }
   .pricing-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+.flip-wrap-home:hover .flip-inner-home { transform: rotateY(180deg) !important; }
+@keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
 </style>
 </head>
 <body>
@@ -934,7 +882,7 @@
 
     <!-- Drone -->
     <div style="position:absolute;top:-10px;right:20px;z-index:5;animation:dronefloat 4s ease-in-out infinite;font-size:60px;line-height:1;">🚁<br><span style="font-size:32px;display:block;text-align:center;margin-top:-8px;">📦</span></div>
-    @keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+   
 
     <!-- Doodle -->
     <div style="position:absolute;top:4px;right:160px;z-index:4;transform:rotate(-7deg);">
@@ -966,11 +914,7 @@
       </div>
     </div>
 
-    <!-- Flip card CSS -->
-    <style>
-      .flip-wrap-home:hover .flip-inner-home { transform: rotateY(180deg) !important; }
-      @keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
-    </style>
+    
 
     <!-- Dots -->
     <div id="events-dots" style="display:flex;justify-content:center;gap:6px;margin-top:20px;"></div>
@@ -1377,40 +1321,6 @@
 <script src="js/animations.js"></script>
 
 <script>
-// ── How It Works Animation ────────────────────────────
-(function() {
-  const steps = document.querySelectorAll('.hiw-step');
-  const progressFill = document.getElementById('hiw-progress');
-  const dots = document.querySelectorAll('.hiw-dot');
-  if (!steps.length) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const step = entry.target;
-        const index = parseInt(step.id.replace('hiw-', '')) - 1;
-        setTimeout(() => {
-          step.classList.add('visible');
-          const progress = ((index + 1) / steps.length) * 100;
-          if (progressFill) progressFill.style.width = progress + '%';
-          dots.forEach((dot, i) => { dot.classList.toggle('active', i <= index); });
-        }, index * 180);
-      }
-    });
-  }, { threshold: 0.2 });
-  steps.forEach(step => observer.observe(step));
-})();
-
-// ── Review Carousel ───────────────────────────────────
-function scrollReviews(dir) {
-  const carousel = document.getElementById('reviews-carousel');
-  carousel.scrollBy({ left: dir * 344, behavior: 'smooth' });
-}
-document.getElementById('reviews-carousel')?.addEventListener('scroll', function() {
-  const index = Math.round(this.scrollLeft / 344);
-  document.querySelectorAll('.review-dot').forEach((dot, i) => {
-    dot.classList.toggle('active', i === index);
-  });
-});
 
 // ── Mobile Menu ───────────────────────────────────────
 function toggleMobileMenu() {
