@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Course" ADD COLUMN     "duration" TEXT NOT NULL DEFAULT '8 weeks',
+ADD COLUMN     "image" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "modules" INTEGER NOT NULL DEFAULT 10,
+ADD COLUMN     "thumb" TEXT NOT NULL DEFAULT 'purple';

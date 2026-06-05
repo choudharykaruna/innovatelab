@@ -910,6 +910,7 @@ async function addCourse() {
     level:       document.getElementById('c-level').value,
     description: document.getElementById('c-desc').value,
     price:       parseInt(document.getElementById('c-price').value) || 999,
+    image: document.getElementById('c-image')?.value || '',
   };
   if (!body.title) return toast('Title is required', 'error');
   try {

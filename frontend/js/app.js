@@ -207,14 +207,29 @@ function renderCourses(courses) {
       </div>`;
     return;
   }
-  grid.innerHTML = courses.map(c => `
+
+  const thumbColors = {
+    purple: 'linear-gradient(135deg,#667eea,#764ba2)',
+    teal:   'linear-gradient(135deg,#11998e,#38ef7d)',
+    amber:  'linear-gradient(135deg,#f59e0b,#ef4444)',
+    blue:   'linear-gradient(135deg,#2196f3,#00acc1)',
+    green:  'linear-gradient(135deg,#22c55e,#16a34a)',
+    rose:   'linear-gradient(135deg,#f43f5e,#ec4899)',
+  };
+
+  grid.innerHTML = courses.map(c => {
+    const thumbBg = thumbColors[c.thumb] || thumbColors.purple;
+    return `
     <div class="course-card-new" onclick="window.location.href='course.html?id=${c._id || c.id}'">
-      <div class="course-card-thumb course-thumb-${c.thumb}">
-        ${c.emoji}
-        <div class="course-card-level">${c.level}</div>
+      <div class="course-card-thumb" style="background:${thumbBg};position:relative;overflow:hidden;">
+        ${c.image
+          ? `<img src="${c.image}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none'">`
+          : `<span style="font-size:56px;">${c.emoji || '📚'}</span>`
+        }
+        <div class="course-card-level">${c.level || 'Beginner'}</div>
       </div>
       <div class="course-card-body">
-        <span class="course-card-tag">${c.tag}</span>
+        <span class="course-card-tag">${c.tag || ''}</span>
         <div class="course-card-title">${c.title}</div>
         ${c.trainerId ? `
         <div class="course-card-trainer">
@@ -223,14 +238,14 @@ function renderCourses(courses) {
         </div>` : ''}
         <div class="course-card-footer">
           <div class="course-card-meta">
-            <span>📅 ${c.duration}</span>
-            <span>📖 ${c.modules} lessons</span>
+            <span>📅 ${c.duration || 'TBD'}</span>
+            <span>📚 ${c.modules || 0} lessons</span>
           </div>
-          <div class="course-card-price">₹${c.price||999}</div>
+          <div class="course-card-price">₹${c.price || 999}</div>
         </div>
       </div>
     </div>
-  `).join('');
+  `}).join('');
 }
 
 function filterCourses(el, level) {

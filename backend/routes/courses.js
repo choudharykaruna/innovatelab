@@ -203,7 +203,8 @@ router.post('/', auth, adminOnly, async (req, res) => {
   try {
     const {
       title, description, price, emoji,
-      tag, level, thumbnail, trainerId, isPublished
+      tag, level, thumbnail, trainerId, isPublished,
+      image, thumb, duration, modules
     } = req.body;
 
     if (!title) return res.status(400).json({ error: 'Title is required' });
@@ -219,6 +220,10 @@ router.post('/', auth, adminOnly, async (req, res) => {
         thumbnail:   thumbnail   || '',
         trainerId:   trainerId   || '',
         isPublished: isPublished || false,
+        image:       image       || '',
+        thumb:       thumb       || 'purple',
+        duration:    duration    || '8 weeks',
+        modules:     modules     || 10,
       }
     });
 
@@ -227,7 +232,6 @@ router.post('/', auth, adminOnly, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
 // ── ADMIN: UPDATE COURSE ──────────────────────────────
 router.put('/:id', auth, adminOnly, async (req, res) => {
   try {

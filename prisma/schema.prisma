@@ -53,16 +53,19 @@ model Course {
   thumbnail   String   @default("")
   trainerId   String   @default("")
   isPublished Boolean  @default(false)
+  image       String   @default("")
+  thumb       String   @default("purple")
+  duration    String   @default("8 weeks")
+  modules     Int      @default(10)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  enrollments Enrollment[]
-  reviews     Review[]
-  discussions Discussion[]
-  lessons     Lesson[]
-  courseModules CourseModule[]  
+  enrollments   Enrollment[]
+  reviews       Review[]
+  discussions   Discussion[]
+  lessons       Lesson[]
+  courseModules CourseModule[]
 }
-
 model Lesson {
   id        String   @id @default(cuid())
   courseId  String
