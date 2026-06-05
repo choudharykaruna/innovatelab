@@ -191,6 +191,25 @@ model ModuleLesson {
   module CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 }
 
+model Event {
+  id         String   @id @default(cuid())
+  title      String
+  type       String   @default("workshop")
+  emoji      String   @default("🎯")
+  bgColor    String   @default("#0d1117")
+  date       String   @default("")
+  mode       String   @default("Online")
+  location   String   @default("")
+  rating     Float    @default(5.0)
+  reviews    Int      @default(0)
+  registered String   @default("")
+  desc       String   @default("")
+  features   String   @default("")
+  link       String   @default("")
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
 model PasswordReset {
   id        String   @id @default(cuid())
   email     String
