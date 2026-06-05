@@ -311,7 +311,7 @@ async function loadEvents() {
       const btnClass = e.type === 'webinar' ? 'amber' : '';
 
      return `
-  <div style="width:220px;height:320px;flex-shrink:0;perspective:1000px;cursor:pointer;" class="flip-wrap-home">
+  <div style="width:420px;height:320px;flex-shrink:0;perspective:1000px;cursor:pointer;" class="flip-wrap-home">
     <div class="flip-inner-home" style="width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);">
 
       <!-- FRONT — full image cover -->
