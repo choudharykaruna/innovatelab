@@ -391,7 +391,6 @@ let evCur = 0, evAuto;
 function initEventScroll(total) {
   evCur = 0;
   clearInterval(evAuto);
-  evAuto = setInterval(() => evGoTo((evCur + 1) % total), 3200);
 }
 
 function evGoTo(n) {
@@ -411,7 +410,6 @@ function evScroll(dir) {
   const total = document.querySelectorAll('.flip-wrap-home').length;
   evGoTo(((evCur + dir) + total) % total);
   clearInterval(evAuto);
-  evAuto = setInterval(() => evGoTo((evCur + 1) % total), 3200);
 }
 
 
