@@ -135,21 +135,82 @@
     <!-- ═══════ STUDENT TABS ═══════ -->
 
     <!-- Student Overview -->
-    <div class="dash-tab" id="tab-s-overview">
-      <div class="dash-page-title">Welcome back 👋</div>
-      <div class="dash-page-sub" id="s-welcome-sub">Loading your progress...</div>
-      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);" id="s-stats"></div>
-      <div class="content-grid" style="margin-top:20px;">
-        <div class="card">
-          <div class="card-title">My Courses</div>
-          <div id="s-courses-list"><div class="loading-state"><div class="spinner"></div></div></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Announcements</div>
-          <div id="s-announcements"><div class="loading-state"><div class="spinner"></div></div></div>
-        </div>
+<div class="dash-tab" id="tab-s-overview">
+
+  <!-- Greeting -->
+  <div style="margin-bottom:20px;">
+    <div id="s-greeting" style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:4px;">Good Morning! 👋</div>
+    <div id="s-greeting-sub" style="font-size:13px;color:var(--muted);">Loading your progress...</div>
+  </div>
+
+  <!-- Stats Row -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;" id="s-stats-row">
+    <div class="s-stat-card"><div class="s-stat-icon" style="background:#eff6ff;">📚</div><div><div class="s-stat-num" id="ss-active">0</div><div class="s-stat-lbl">Active Courses</div><div class="s-stat-lnk" onclick="showTab('s-courses')">View all</div></div></div>
+    <div class="s-stat-card"><div class="s-stat-icon" style="background:#f0fdf4;">✅</div><div><div class="s-stat-num" id="ss-completed">0</div><div class="s-stat-lbl">Completed</div><div class="s-stat-lnk" onclick="showTab('s-courses')">View all</div></div></div>
+    <div class="s-stat-card"><div class="s-stat-icon" style="background:#fffbeb;">🏆</div><div><div class="s-stat-num" id="ss-certs">0</div><div class="s-stat-lbl">Certificates</div><div class="s-stat-lnk" onclick="showTab('s-certificates')">View all</div></div></div>
+    <div class="s-stat-card"><div class="s-stat-icon" style="background:#fdf4ff;">🔴</div><div><div class="s-stat-num" id="ss-live">0</div><div class="s-stat-lbl">Live Classes</div><div class="s-stat-lnk" onclick="showTab('s-liveclasses')">View all</div></div></div>
+    <div class="s-stat-card"><div class="s-stat-icon" style="background:#f0fdf4;">📈</div><div><div class="s-stat-num" id="ss-progress">0%</div><div class="s-stat-lbl">Overall Progress</div><div class="s-stat-lnk">View progress</div></div></div>
+  </div>
+
+  <!-- Row 1: Continue Learning + Upcoming -->
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px;">
+
+    <!-- Continue Learning -->
+    <div class="s-card">
+      <div class="s-card-hd"><div class="s-card-title">Continue Learning</div></div>
+      <div id="s-continue-learning">
+        <div class="loading-state"><div class="spinner"></div></div>
       </div>
     </div>
+
+    <!-- Upcoming Live Classes -->
+    <div class="s-card">
+      <div class="s-card-hd"><div class="s-card-title">Upcoming</div><span class="s-va" onclick="showTab('s-liveclasses')">View all</span></div>
+      <div id="s-upcoming-list">
+        <div class="loading-state"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Row 2: Activity + Progress + Announcements -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+
+    <!-- Recent Activity -->
+    <div class="s-card">
+      <div class="s-card-hd"><div class="s-card-title">Recent Activity</div></div>
+      <div id="s-activity-list">
+        <div class="loading-state"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Course Progress -->
+    <div class="s-card">
+      <div class="s-card-hd"><div class="s-card-title">Course Progress</div><span class="s-va" onclick="showTab('s-courses')">View all</span></div>
+      <div id="s-progress-list">
+        <div class="loading-state"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Announcements -->
+    <div class="s-card">
+      <div class="s-card-hd"><div class="s-card-title">Announcements</div></div>
+      <div id="s-ann-list">
+        <div class="loading-state"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Row 3: Recommended Courses -->
+  <div class="s-card">
+    <div class="s-card-hd"><div class="s-card-title">Recommended for You</div><span class="s-va" onclick="showTab('s-courses')">View all</span></div>
+    <div id="s-recommended" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+      <div class="loading-state"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+</div>
 
     <!-- Student Courses -->
     <div class="dash-tab" id="tab-s-courses" style="display:none;">

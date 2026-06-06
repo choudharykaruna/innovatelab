@@ -49,65 +49,166 @@ async function loadStudentDashboard() {
   const user = getUser();
   showTab('s-overview');
 
+  // Greeting
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+  document.getElementById('s-greeting').textContent = `${greeting}, ${user.name.split(' ')[0]}! 👋`;
+
   try {
-    const enrollments = await api('GET', '/admin/my-enrollments');
-    const completed   = enrollments.filter(e => e.status === 'completed').length;
-    const active      = enrollments.filter(e => e.status === 'active').length;
+    // Fetch all data in parallel
+    const [enrollments, courses, liveClasses, announcements] = await Promise.all([
+      api('GET', '/admin/my-enrollments'),
+      api('GET', '/courses'),
+      api('GET', '/liveclasses'),
+      api('GET', '/admin/announcements'),
+    ]);
 
-    // Welcome subtitle
-    document.getElementById('s-welcome-sub').textContent =
-      `You have ${active} active course${active !== 1 ? 's' : ''} and ${completed} completed.`;
+    const completed = enrollments.filter(e => e.status === 'completed');
+    const active    = enrollments.filter(e => e.status === 'active');
+    const avgProgress = enrollments.length
+      ? Math.round(enrollments.reduce((a, e) => a + (e.progress || 0), 0) / enrollments.length)
+      : 0;
 
-    // Stats
-    document.getElementById('s-stats').innerHTML = `
-      <div class="stat-card">
-        <div class="stat-card-icon" style="background:var(--accent-glow)">📚</div>
-        <div class="stat-card-num">${enrollments.length}</div>
-        <div class="stat-card-label">Enrolled Courses</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-icon" style="background:var(--teal-dim)">✅</div>
-        <div class="stat-card-num">${completed}</div>
-        <div class="stat-card-label">Completed</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-icon" style="background:var(--amber-dim)">🏆</div>
-        <div class="stat-card-num">${completed}</div>
-        <div class="stat-card-label">Certificates</div>
-      </div>
-    `;
+    // ── Stats ──────────────────────────────────────
+    document.getElementById('ss-active').textContent    = active.length;
+    document.getElementById('ss-completed').textContent = completed.length;
+    document.getElementById('ss-certs').textContent     = completed.length;
+    document.getElementById('ss-live').textContent      = liveClasses.filter(c => c.status !== 'completed' && c.status !== 'cancelled').length;
+    document.getElementById('ss-progress').textContent  = avgProgress + '%';
+    document.getElementById('s-greeting-sub').textContent = `You have ${active.length} active course${active.length !== 1 ? 's' : ''} and ${completed.length} completed.`;
 
-    // Courses list in overview
-    if (!enrollments.length) {
-      document.getElementById('s-courses-list').innerHTML =
-        `<div class="empty-state"><div class="empty-state-icon">📚</div><div class="empty-state-text">No courses yet. <a onclick="showTab('s-courses')" style="color:var(--accent);cursor:pointer;">Browse courses</a></div></div>`;
+    // ── Continue Learning ──────────────────────────
+    const clEl = document.getElementById('s-continue-learning');
+    const lastActive = active[0] || enrollments[0];
+    if (!lastActive) {
+      clEl.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📚</div><div class="empty-state-text">No courses yet. <span onclick="showTab('s-courses')" style="color:var(--accent);cursor:pointer;">Browse courses</span></div></div>`;
     } else {
-      document.getElementById('s-courses-list').innerHTML = enrollments.slice(0,3).map(e => `
-        <div class="enrolled-course-card">
-          <div class="enrolled-course-emoji">${e.courseId?.emoji || '📚'}</div>
-          <div class="enrolled-course-info">
-            <div class="enrolled-course-name">${e.courseId?.title || 'Course'}</div>
-            <div class="enrolled-course-meta">${e.courseId?.tag || ''} · ${e.courseId?.level || ''}</div>
-            <div class="progress-wrap">
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${e.progress}%"></div></div>
-              <span class="progress-label">${e.progress}%</span>
+      const c = lastActive.courseId;
+      const thumbColors = { purple:'linear-gradient(135deg,#667eea,#764ba2)', teal:'linear-gradient(135deg,#11998e,#38ef7d)', amber:'linear-gradient(135deg,#f59e0b,#ef4444)', blue:'linear-gradient(135deg,#2196f3,#00acc1)', green:'linear-gradient(135deg,#22c55e,#16a34a)', rose:'linear-gradient(135deg,#f43f5e,#ec4899)' };
+      const bg = thumbColors[c?.thumb] || thumbColors.blue;
+      const totalLessons = c?.modules || 10;
+      const doneLessons  = lastActive.lessonsCompleted || 0;
+      clEl.innerHTML = `
+        <div class="s-cl-wrap">
+          <div class="s-cl-thumb" style="background:${bg};">
+            ${c?.image ? `<img src="${c.image}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">` : `<span style="font-size:28px;">${c?.emoji || '📚'}</span>`}
+          </div>
+          <div style="flex:1;">
+            <div class="s-cl-name">${c?.title || 'Course'}</div>
+            <div class="s-cl-lesson">Lesson ${doneLessons} of ${totalLessons}</div>
+            <div class="s-pb-wrap">
+              <div class="s-pb-bg"><div class="s-pb-fill" style="width:${lastActive.progress || 0}%"></div></div>
+              <span class="s-pb-pct">${lastActive.progress || 0}%</span>
+            </div>
+            <div class="s-cl-desc">${c?.description?.slice(0, 80) || 'Continue where you left off.'}...</div>
+            <div class="s-cl-btns">
+              <button class="s-btn-p" onclick="window.location.href='course.html?id=${c?._id || c?.id}'">Continue Learning</button>
+              <button class="s-btn-g" onclick="window.location.href='course.html?id=${c?._id || c?.id}'">Go to Course</button>
             </div>
           </div>
-          <span class="badge ${e.status === 'completed' ? 'badge-green' : 'badge-purple'}">${e.status}</span>
-        </div>
-      `).join('');
+        </div>`;
     }
 
-    // Load announcements
-    loadAnnouncements('s-announcements');
+    // ── Upcoming Live Classes ──────────────────────
+    const upEl = document.getElementById('s-upcoming-list');
+    const upcoming = liveClasses.filter(c => c.status !== 'completed' && c.status !== 'cancelled').slice(0, 4);
+    if (!upcoming.length) {
+      upEl.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No upcoming classes</div>`;
+    } else {
+      upEl.innerHTML = upcoming.map(cls => {
+        const d = new Date(cls.date);
+        const dateStr = d.toLocaleDateString('en-IN', { day:'numeric', month:'short' });
+        const timeStr = d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+        const isLive  = cls.status === 'live';
+        return `
+          <div class="s-up-item">
+            <div class="s-up-ico" style="background:${isLive ? 'var(--rose-dim)' : 'var(--accent-glow)'};">${isLive ? '🔴' : '📅'}</div>
+            <div>
+              <div class="s-up-name">${cls.title}</div>
+              <div class="s-up-sub">${cls.courseId?.title || 'Live Session'}</div>
+            </div>
+            <div class="s-up-date">${isLive ? '<span style="color:var(--rose);font-weight:700;">LIVE</span>' : dateStr}<br>${timeStr}</div>
+          </div>`;
+      }).join('');
+    }
 
-    // Load enrolled courses tab
+    // ── Recent Activity ────────────────────────────
+    const actEl = document.getElementById('s-activity-list');
+    const activities = [];
+    enrollments.slice(0, 3).forEach(e => {
+      if (e.status === 'completed') activities.push({ icon: '🏆', bg: '#d1fae5', text: `Completed "${e.courseId?.title || 'Course'}"`, time: 'Recently' });
+      else activities.push({ icon: '📚', bg: '#dbeafe', text: `Enrolled in "${e.courseId?.title || 'Course'}"`, time: 'Recently' });
+    });
+    liveClasses.filter(c => c.status === 'completed').slice(0, 2).forEach(c => {
+      activities.push({ icon: '🔴', bg: '#fce7f3', text: `Attended "${c.title}"`, time: 'Recently' });
+    });
+    if (!activities.length) {
+      actEl.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No activity yet</div>`;
+    } else {
+      actEl.innerHTML = activities.slice(0, 5).map(a => `
+        <div class="s-act-item">
+          <div class="s-act-dot" style="background:${a.bg};">${a.icon}</div>
+          <div class="s-act-text">${a.text}</div>
+          <div class="s-act-time">${a.time}</div>
+        </div>`).join('');
+    }
+
+    // ── Course Progress ────────────────────────────
+    const prEl = document.getElementById('s-progress-list');
+    if (!enrollments.length) {
+      prEl.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No courses yet</div>`;
+    } else {
+      prEl.innerHTML = enrollments.slice(0, 5).map(e => `
+        <div class="s-pr-item">
+          <div class="s-pr-row">
+            <span class="s-pr-name">${e.courseId?.title || 'Course'}</span>
+            <span class="s-pr-pct">${e.progress || 0}%</span>
+          </div>
+          <div class="s-pr-bg"><div class="s-pr-fill" style="width:${e.progress || 0}%"></div></div>
+        </div>`).join('');
+    }
+
+    // ── Announcements ──────────────────────────────
+    const annEl = document.getElementById('s-ann-list');
+    if (!announcements.length) {
+      annEl.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No announcements</div>`;
+    } else {
+      annEl.innerHTML = announcements.slice(0, 4).map(a => `
+        <div class="s-ann-item">
+          <div class="s-ann-ico">📢</div>
+          <div class="s-ann-text">${a.title}</div>
+          <div class="s-ann-time">${new Date(a.createdAt).toLocaleDateString()}</div>
+        </div>`).join('');
+    }
+
+    // ── Recommended Courses ────────────────────────
+    const recEl = document.getElementById('s-recommended');
+    const enrolledIds = enrollments.map(e => e.courseId?._id || e.courseId?.id || e.courseId);
+    const notEnrolled = courses.filter(c => !enrolledIds.includes(c._id || c.id)).slice(0, 4);
+    const thumbColors = { purple:'linear-gradient(135deg,#667eea,#764ba2)', teal:'linear-gradient(135deg,#11998e,#38ef7d)', amber:'linear-gradient(135deg,#f59e0b,#ef4444)', blue:'linear-gradient(135deg,#2196f3,#00acc1)', green:'linear-gradient(135deg,#22c55e,#16a34a)', rose:'linear-gradient(135deg,#f43f5e,#ec4899)' };
+    if (!notEnrolled.length) {
+      recEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:20px;grid-column:span 4;">You are enrolled in all available courses! 🎉</div>`;
+    } else {
+      recEl.innerHTML = notEnrolled.map(c => {
+        const bg = thumbColors[c.thumb] || thumbColors.blue;
+        const levelColor = c.level === 'Beginner' ? 'background:#f0fdf4;color:#15803d;' : c.level === 'Advanced' ? 'background:#fef2f2;color:#dc2626;' : 'background:#fff7ed;color:#c2410c;';
+        return `
+          <div class="s-rec-card" onclick="window.location.href='course.html?id=${c._id || c.id}'">
+            <div class="s-rec-thumb" style="background:${bg};">
+              ${c.image ? `<img src="${c.image}" style="width:100%;height:100%;object-fit:cover;">` : `<span>${c.emoji || '📚'}</span>`}
+            </div>
+            <div class="s-rec-body">
+              <div class="s-rec-name">${c.title}</div>
+              <span class="s-rec-level" style="${levelColor}">${c.level || 'Beginner'}</span>
+              <div class="s-rec-rating">★ ${c.rating || '5.0'}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Load other tabs data
     loadStudentCourses(enrollments);
-
-    // Load device info
     loadStudentDevices();
-
-    // Load certificates
     loadStudentCertificates(enrollments);
     loadStudentLiveClasses();
 
