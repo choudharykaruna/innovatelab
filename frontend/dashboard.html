@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/dashboard.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -151,6 +152,19 @@
     <div class="s-stat-card"><div class="s-stat-icon" style="background:#fdf4ff;">🔴</div><div><div class="s-stat-num" id="ss-live">0</div><div class="s-stat-lbl">Live Classes</div><div class="s-stat-lnk" onclick="showTab('s-liveclasses')">View all</div></div></div>
     <div class="s-stat-card"><div class="s-stat-icon" style="background:#f0fdf4;">📈</div><div><div class="s-stat-num" id="ss-progress">0%</div><div class="s-stat-lbl">Overall Progress</div><div class="s-stat-lnk">View progress</div></div></div>
   </div>
+
+  <!-- Hourly Activity Chart -->
+<div class="s-card" style="margin-bottom:12px;">
+  <div class="s-card-hd">
+    <div class="s-card-title">Hourly Activity (Today)</div>
+    <div id="s-activity-meta" style="font-size:11px;color:var(--muted);"></div>
+  </div>
+  <canvas id="hourly-chart" height="80"></canvas>
+  <div style="display:flex;justify-content:space-between;margin-top:8px;">
+    <div style="font-size:11px;color:var(--muted);">Most active: <span id="s-most-active" style="color:var(--accent);font-weight:600;">--</span></div>
+    <div style="font-size:11px;color:var(--muted);">Total Time: <span id="s-total-time" style="color:var(--accent);font-weight:600;">--</span></div>
+  </div>
+</div>
 
   <!-- Row 1: Continue Learning + Upcoming -->
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px;">

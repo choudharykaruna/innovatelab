@@ -46,6 +46,8 @@ function closeModal(id) { document.getElementById(id).classList.remove('open'); 
 //  STUDENT DASHBOARD
 // ══════════════════════════════════════════════════════
 async function loadStudentDashboard() {
+  // Log activity
+api('POST', '/activity/log', { action: 'dashboard_opened', meta: '' }).catch(() => {});
   const user = getUser();
   showTab('s-overview');
 
@@ -76,6 +78,9 @@ async function loadStudentDashboard() {
     document.getElementById('ss-live').textContent      = liveClasses.filter(c => c.status !== 'completed' && c.status !== 'cancelled').length;
     document.getElementById('ss-progress').textContent  = avgProgress + '%';
     document.getElementById('s-greeting-sub').textContent = `You have ${active.length} active course${active.length !== 1 ? 's' : ''} and ${completed.length} completed.`;
+
+    // Load hourly activity chart
+loadHourlyActivity();
 
     // ── Continue Learning ──────────────────────────
     const clEl = document.getElementById('s-continue-learning');
@@ -299,6 +304,7 @@ async function enrollCourse(courseId, courseName, price) {
             courseId:            courseId,
           });
           toast('Payment successful! Course unlocked 🎉', 'success');
+          api('POST', '/activity/log', { action: 'course_enrolled', meta: courseId }).catch(() => {});
           loadStudentDashboard();
         } catch (err) {
           toast('Payment verification failed: ' + err.message, 'error');
@@ -1810,5 +1816,90 @@ async function toggleEvent(id, isActive) {
     loadAdminEvents();
   } catch (err) {
     toast(err.message, 'error');
+  }
+}
+
+// ── HOURLY ACTIVITY CHART ─────────────────────────────
+let hourlyChartInstance = null;
+
+async function loadHourlyActivity() {
+  try {
+    const data = await api('GET', '/activity/today');
+
+    // Update meta
+    document.getElementById('s-most-active').textContent = data.mostActive;
+    document.getElementById('s-total-time').textContent  = data.totalTime;
+
+    // Labels — 12AM to 11PM
+    const labels = [];
+    for (let i = 0; i < 24; i++) {
+      if (i === 0)       labels.push('12AM');
+      else if (i < 12)   labels.push(i + 'AM');
+      else if (i === 12) labels.push('12PM');
+      else               labels.push((i - 12) + 'PM');
+    }
+
+    // Show only every 3rd label
+    const displayLabels = labels.map((l, i) => i % 3 === 0 ? l : '');
+
+    const canvas = document.getElementById('hourly-chart');
+    if (!canvas) return;
+
+    // Destroy existing chart
+    if (hourlyChartInstance) {
+      hourlyChartInstance.destroy();
+      hourlyChartInstance = null;
+    }
+
+    hourlyChartInstance = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: displayLabels,
+        datasets: [{
+          data:            data.hours,
+          borderColor:     '#2196f3',
+          backgroundColor: 'rgba(33,150,243,.08)',
+          borderWidth:     2,
+          pointRadius:     3,
+          pointBackgroundColor: '#2196f3',
+          pointBorderColor:     'white',
+          pointBorderWidth:     1.5,
+          tension:         0.4,
+          fill:            true,
+        }]
+      },
+      options: {
+        responsive:          true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => labels[items[0].dataIndex],
+              label: (item)  => `${item.raw} actions`,
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid:  { display: false },
+            ticks: { font: { size: 9 }, color: '#94a3b8' },
+          },
+          y: {
+            beginAtZero: true,
+            grid:  { color: 'rgba(0,0,0,.04)' },
+            ticks: {
+              font:      { size: 9 },
+              color:     '#94a3b8',
+              stepSize:  1,
+              precision: 0,
+            },
+          }
+        }
+      }
+    });
+
+  } catch (err) {
+    console.error('Activity chart error:', err);
   }
 }
