@@ -474,6 +474,11 @@
 
 .flip-wrap-home:hover .flip-inner-home { transform: rotateY(180deg) !important; }
 @keyframes dronefloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+
+@keyframes techscroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 </style>
 </head>
 <body>
@@ -780,32 +785,140 @@
   </div>
 
 </section>
-<!-- ══════════════════ SCHOOL MARQUEE ══════════════════ -->
-<div class="marquee-section">
-  <div class="marquee-track" id="marquee-track">
-    <div class="marquee-item"><div class="marquee-dot"></div>DPS Jaipur</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Greenwood Academy</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Kendriya Vidyalaya</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>St. Xavier's School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Delhi Public School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Ryan International</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Amity International</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>The Heritage School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Apeejay School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>VIBGYOR High</div>
-    <!-- Duplicate for seamless loop -->
-    <div class="marquee-item"><div class="marquee-dot"></div>DPS Jaipur</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Greenwood Academy</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Kendriya Vidyalaya</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>St. Xavier's School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Delhi Public School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Ryan International</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Amity International</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>The Heritage School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Apeejay School</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>VIBGYOR High</div>
+
+<!-- ══════════════════ TECH STACK ══════════════════ -->
+<div style="background:#060b18;padding:28px 0;overflow:hidden;position:relative;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);">
+
+  <!-- Fade edges -->
+  <div style="position:absolute;top:0;left:0;bottom:0;width:120px;background:linear-gradient(to right,#060b18,transparent);z-index:2;pointer-events:none;"></div>
+  <div style="position:absolute;top:0;right:0;bottom:0;width:120px;background:linear-gradient(to left,#060b18,transparent);z-index:2;pointer-events:none;"></div>
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;">
+    <div style="flex:1;max-width:140px;height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.15));"></div>
+    <span style="font-size:10px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;">✦ OUR TECH STACK ✦</span>
+    <div style="flex:1;max-width:140px;height:1px;background:linear-gradient(to left,transparent,rgba(255,255,255,.15));"></div>
+  </div>
+
+  <!-- Track -->
+  <div style="display:flex;gap:0;animation:techscroll 28s linear infinite;width:max-content;" id="tech-track" onmouseover="this.style.animationPlayState='paused'" onmouseout="this.style.animationPlayState='running'">
+
+    <!-- SET 1 -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;" class="tech-item-hover">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" style="width:44px;height:44px;filter:brightness(0.9);">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Arduino</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Raspberry Pi</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Python</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">TensorFlow</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">OpenCV</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Firebase</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">C++</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Linux</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">VS Code</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" style="width:44px;height:44px;filter:invert(1);">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">GitHub</div>
+    </div>
+
+    <!-- SET 2 — duplicate for seamless loop -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Arduino</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Raspberry Pi</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Python</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">TensorFlow</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">OpenCV</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Firebase</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">C++</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">Linux</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" style="width:44px;height:44px;">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">VS Code</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 44px;position:relative;">
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:44px;background:linear-gradient(to bottom,transparent,rgba(99,102,241,.4),transparent);"></div>
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" style="width:44px;height:44px;filter:invert(1);">
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);">GitHub</div>
+    </div>
+
   </div>
 </div>
+
 
 <!-- ══════════════════ FEATURES ══════════════════ -->
 <section class="landing-section" id="features">
