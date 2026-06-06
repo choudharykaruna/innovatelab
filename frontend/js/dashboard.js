@@ -3,7 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const user = getUser();
   if (!user) return window.location.href = 'index.html';
 
-  document.getElementById('nav-username').textContent = 'Hi, ' + user.name.split(' ')[0];
+  document.getElementById('nav-username').textContent = user.name.split(' ')[0];
+
+  // Set avatar and role in new nav
+  const navAv = document.getElementById('nav-av');
+  const navRole = document.getElementById('nav-user-role');
+  if (navAv) {
+    navAv.textContent = user.name.slice(0,2).toUpperCase();
+    navAv.style.background = user.avatarColor || '#2196f3';
+  }
+  if (navRole) navRole.textContent = user.role.charAt(0) + user.role.slice(1).toLowerCase();
 
   // Show correct sidebar nav
   if (user.role === 'STUDENT') {
@@ -19,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadAdminDashboard();
   }
 });
-
 // ── TAB SWITCHING ─────────────────────────────────────
 function showTab(tabId) {
   document.querySelectorAll('.dash-tab').forEach(t => t.style.display = 'none');

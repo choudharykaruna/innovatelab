@@ -885,3 +885,26 @@
   }
 
 }
+
+/* ── COLLAPSIBLE SIDEBAR ── */
+.dash-sidebar.collapsed {
+  width: 60px !important;
+  padding: 24px 6px !important;
+}
+.dash-sidebar.collapsed .dash-nav-group-label,
+.dash-sidebar.collapsed .nav-text,
+.dash-sidebar.collapsed .s-nav-label,
+.dash-sidebar.collapsed .dash-logo {
+  display: none !important;
+}
+.dash-sidebar.collapsed .dash-nav-item {
+  justify-content: center !important;
+  padding: 10px 6px !important;
+}
+.dash-sidebar.collapsed .nav-icon {
+  font-size: 18px !important;
+  margin: 0 !important;
+}
+.dash-sidebar {
+  transition: width .3s cubic-bezier(.4,0,.2,1), padding .3s;
+}
