@@ -343,7 +343,6 @@ async function loadEvents() {
           <div style="font-size:10px;color:white;margin-bottom:4px;">⭐ <strong>${e.rating}</strong> (${e.reviews}) 🔥</div>
           ${regText}
         </div>
-        <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);text-align:center;padding:5px;font-size:8px;color:rgba(255,255,255,.4);">🔄 Hover to see details</div>
       </div>
 
       <!-- BACK -->
