@@ -5,7 +5,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('nav-username').textContent = user.name.split(' ')[0];
 
-  
+  const navAv = document.getElementById('nav-av');
+if (navAv) {
+  navAv.textContent = user.name.slice(0,2).toUpperCase();
+  navAv.style.background = user.avatarColor || '#2196f3';
+}
+const ddName = document.getElementById('dd-name');
+const ddRole = document.getElementById('dd-role');
+if (ddName) ddName.textContent = user.name;
+if (ddRole) ddRole.textContent = user.role.charAt(0) + user.role.slice(1).toLowerCase();
+// Hide profile option for non-students
+const ddProfileBtn = document.getElementById('dd-profile-btn');
+if (ddProfileBtn) {
+  ddProfileBtn.style.display = user.role === 'STUDENT' ? 'flex' : 'none';
+}
 
   // Show correct sidebar nav
   if (user.role === 'STUDENT') {
@@ -1903,4 +1916,113 @@ async function loadHourlyActivity() {
   } catch (err) {
     console.error('Activity chart error:', err);
   }
+}
+
+// ══════════════════════════════════════════════════════
+//  STUDENT PROFILE
+// ══════════════════════════════════════════════════════
+
+function toggleProfileDropdown() {
+  const dd = document.getElementById('nav-dropdown');
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('nav-profile-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    const dd = document.getElementById('nav-dropdown');
+    if (dd) dd.style.display = 'none';
+  }
+});
+
+function showStudentProfile() {
+  showTab('s-profile');
+  loadStudentProfile();
+}
+
+async function loadStudentProfile() {
+  const user = getUser();
+
+  // Fill nav avatar
+  const navAv = document.getElementById('nav-av');
+  if (navAv) {
+    navAv.textContent = user.name.slice(0,2).toUpperCase();
+    navAv.style.background = user.avatarColor || '#2196f3';
+  }
+  document.getElementById('dd-name').textContent = user.name;
+  document.getElementById('dd-role').textContent = user.role.charAt(0) + user.role.slice(1).toLowerCase();
+
+  // Fill form
+  document.getElementById('sp-name').value  = user.name || '';
+  document.getElementById('sp-email').value = user.email || '';
+  document.getElementById('sp-phone').value = user.phone || '';
+  document.getElementById('sp-grade').value = user.grade || '';
+  document.getElementById('sp-school').value = user.school || '';
+  document.getElementById('sp-dob').value   = user.dateOfBirth || '';
+  document.getElementById('sp-display-name').textContent = user.name;
+  document.getElementById('sp-display-email').textContent = user.email;
+  document.getElementById('sp-photo').textContent = user.name.slice(0,2).toUpperCase();
+  document.getElementById('sp-photo').style.background = user.avatarColor || '#2196f3';
+
+  // Stats
+  try {
+    const enrollments = await api('GET', '/admin/my-enrollments');
+    const completed = enrollments.filter(e => e.status === 'completed');
+    document.getElementById('spp-enrolled').textContent  = enrollments.length;
+    document.getElementById('spp-completed').textContent = completed.length;
+    document.getElementById('spp-certs').textContent     = completed.length;
+  } catch {}
+}
+
+async function saveStudentProfile() {
+  const name     = document.getElementById('sp-name').value.trim();
+  const phone    = document.getElementById('sp-phone').value.trim();
+  const grade    = document.getElementById('sp-grade').value.trim();
+  const school   = document.getElementById('sp-school').value.trim();
+  const dob      = document.getElementById('sp-dob').value;
+  const newPass  = document.getElementById('sp-newpass').value;
+  const confPass = document.getElementById('sp-confpass').value;
+
+  if (!name) return toast('Name is required', 'error');
+  if (newPass && newPass !== confPass) return toast('Passwords do not match', 'error');
+  if (newPass && newPass.length < 8) return toast('Password must be at least 8 characters', 'error');
+
+  try {
+    const body = { name, phone, grade, school, dateOfBirth: dob };
+    if (newPass) body.newPassword = newPass;
+
+    await api('PATCH', '/admin/profile', body);
+
+    // Update localStorage
+    const user = getUser();
+    Object.assign(user, { name, phone, grade, school });
+    localStorage.setItem('user', JSON.stringify(user));
+
+    // Update nav
+    document.getElementById('nav-username').textContent = name.split(' ')[0];
+    document.getElementById('nav-av').textContent = name.slice(0,2).toUpperCase();
+    document.getElementById('dd-name').textContent = name;
+    document.getElementById('sp-display-name').textContent = name;
+    document.getElementById('sp-photo').textContent = name.slice(0,2).toUpperCase();
+
+    // Clear password fields
+    document.getElementById('sp-newpass').value  = '';
+    document.getElementById('sp-confpass').value = '';
+
+    toast('Profile saved! ✅', 'success');
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+function previewStudentPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const photo = document.getElementById('sp-photo');
+    photo.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;">`;
+  };
+  reader.readAsDataURL(file);
 }
