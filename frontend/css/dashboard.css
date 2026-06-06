@@ -3,18 +3,17 @@
   display: grid;
   grid-template-columns: 240px 1fr;
   min-height: 100vh;
-  padding-top: 64px;
+  padding-top: 56px;
 }
 
 .dash-sidebar {
   background: var(--ink);
   padding: 24px 12px;
   position: sticky;
-  top: 64px;
-  height: calc(100vh - 64px);
+  top: 56px;
+  height: calc(100vh - 56px);
   overflow-y: auto;
 }
-
 
 .dash-nav-group { margin-bottom: 24px; }
 
