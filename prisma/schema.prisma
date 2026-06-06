@@ -34,6 +34,7 @@ model User {
   reviews        Review[]
   discussions    Discussion[]
   deviceRequests DeviceRequest[]
+  activityLogs ActivityLog[]
 }
 
 enum Role {
@@ -220,4 +221,14 @@ model PasswordReset {
   token     String   @unique
   expiresAt DateTime
   createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String   @default("")
+  meta      String   @default("")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

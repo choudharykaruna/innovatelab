@@ -8,6 +8,7 @@ const bcrypt    = require('bcryptjs');
 const prisma    = require('./prisma');
 const eventsRouter = require('./routes/events');
 const app  = express();
+const activityRouter = require('./routes/activity');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
@@ -65,6 +66,7 @@ app.use('/api/discussions', require('./routes/discussion'));
 app.use('/api/reviews',     require('./routes/review'));
 app.use('/api/reset',       require('./routes/resetpassword'));
 app.use('/api/events', eventsRouter);
+app.use('/api/activity', activityRouter);
 // ── Health Check ─────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({
