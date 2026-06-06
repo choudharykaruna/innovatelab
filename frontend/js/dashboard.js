@@ -5,14 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('nav-username').textContent = user.name.split(' ')[0];
 
-  // Set avatar and role in new nav
-  const navAv = document.getElementById('nav-av');
-  const navRole = document.getElementById('nav-user-role');
-  if (navAv) {
-    navAv.textContent = user.name.slice(0,2).toUpperCase();
-    navAv.style.background = user.avatarColor || '#2196f3';
-  }
-  if (navRole) navRole.textContent = user.role.charAt(0) + user.role.slice(1).toLowerCase();
+  
 
   // Show correct sidebar nav
   if (user.role === 'STUDENT') {
@@ -777,7 +770,7 @@ async function saveProfile() {
     localStorage.setItem('user', JSON.stringify(user));
 
     toast('Profile saved successfully! ✅', 'success');
-    document.getElementById('nav-username').textContent = 'Hi, ' + body.name.split(' ')[0];
+    document.getElementById('nav-username').textContent = body.name.split(' ')[0];
 
   } catch (err) {
     toast(err.message, 'error');

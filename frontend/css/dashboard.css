@@ -48,7 +48,7 @@
 .dash-main {
   background: var(--surface);
   padding: 32px;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 56px);
 }
 
 .dash-page-title {
@@ -906,4 +906,28 @@
 }
 .dash-sidebar {
   transition: width .3s cubic-bezier(.4,0,.2,1), padding .3s;
+}
+/* ── WHITE SIDEBAR FOR STUDENT ── */
+#student-nav ~ * { color: var(--ink); }
+
+.dash-sidebar:has(#student-nav[style*="block"]) {
+  background: white !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+/* Override nav item colors when sidebar is white */
+#student-nav .dash-nav-item {
+  color: #64748b !important;
+}
+#student-nav .dash-nav-item:hover {
+  background: #f8fafc !important;
+  color: #0a0a0f !important;
+}
+#student-nav .dash-nav-item.active {
+  background: #eff6ff !important;
+  color: #2196f3 !important;
+  border-left: 3px solid #2196f3;
+}
+#student-nav .dash-nav-group-label {
+  color: #94a3b8 !important;
 }

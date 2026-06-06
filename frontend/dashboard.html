@@ -16,35 +16,26 @@
 <body>
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleDashboardSidebar()"></div>
 <!-- NAV -->
-<nav id="main-nav" style="display:flex;align-items:center;padding:0 20px;height:56px;background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;">
-
-  <!-- Hamburger -->
-  <button id="sidebar-toggle-btn" onclick="toggleNewSidebar()" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;margin-right:12px;flex-shrink:0;transition:background .15s;" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">☰</button>
-
-  <!-- Logo -->
-  <a class="nav-logo" href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" style="width:28px;height:28px;border-radius:6px;">
-    <span style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--ink);">InnovateLab</span>
+<nav id="main-nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-dot"></div>InnovateLab
   </a>
-
-  <!-- Right side -->
-  <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
-    <div style="position:relative;">
-      <button style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">🔔</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);cursor:pointer;">
-      <div id="nav-av" style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:white;">U</div>
-      <div>
-        <div id="nav-username" style="font-size:12px;font-weight:600;color:var(--ink);line-height:1.2;"></div>
-        <div id="nav-user-role" style="font-size:10px;color:var(--muted);">Student</div>
-      </div>
-      <span style="font-size:10px;color:var(--muted);">▾</span>
-    </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span id="nav-username" style="font-size:14px;color:var(--muted);"></span>
     <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
-
-    <!-- Mobile hamburger (legacy) -->
-    <button id="dashboard-menu-btn" onclick="toggleDashboardSidebar()" style="display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:18px;color:var(--ink);">☰</button>
   </div>
+  <button id="dashboard-menu-btn" onclick="toggleDashboardSidebar()" style="
+    display:none;
+    background:none;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:18px;
+    color:var(--ink);
+    align-items:center;
+    justify-content:center;
+  ">☰</button>
 </nav>
 <!-- DASHBOARD LAYOUT -->
 <div class="dash-wrap">
@@ -52,24 +43,40 @@
   <!-- SIDEBAR -->
   <aside class="dash-sidebar" id="sidebar">
 
-  <!-- STUDENT NAV -->
+ <!-- STUDENT NAV -->
 <div id="student-nav" style="display:none;">
   <div class="dash-nav-group">
-    <div class="dash-nav-group-label s-nav-label">Student</div>
     <div class="dash-nav-item active" onclick="showTab('s-overview')">
-      <span class="nav-icon">🏠</span><span class="nav-text"> Overview</span>
+      <span class="nav-icon">🏠</span><span class="nav-text">Dashboard</span>
     </div>
     <div class="dash-nav-item" onclick="showTab('s-courses')">
-      <span class="nav-icon">📚</span><span class="nav-text"> My Courses</span>
+      <span class="nav-icon">📚</span><span class="nav-text">My Courses</span>
     </div>
     <div class="dash-nav-item" onclick="showTab('s-liveclasses')">
-      <span class="nav-icon">🔴</span><span class="nav-text"> Live Classes</span>
+      <span class="nav-icon">🔴</span><span class="nav-text">Live Classes</span>
     </div>
     <div class="dash-nav-item" onclick="showTab('s-device')">
-      <span class="nav-icon">🔧</span><span class="nav-text"> My Device</span>
+      <span class="nav-icon">🔧</span><span class="nav-text">My Device</span>
     </div>
     <div class="dash-nav-item" onclick="showTab('s-certificates')">
-      <span class="nav-icon">🏆</span><span class="nav-text"> Certificates</span>
+      <span class="nav-icon">🏆</span><span class="nav-text">Certificates</span>
+    </div>
+  </div>
+
+  <!-- Current Plan -->
+  <div style="margin:16px 10px 0;background:#f0f8ff;border:1px solid #d0e8f8;border-radius:10px;padding:14px;">
+    <div style="font-size:11px;color:#64748b;margin-bottom:2px;">Your Current Plan</div>
+    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#2196f3;margin-bottom:2px;">IoT Explorer</div>
+    <div style="font-size:11px;color:#64748b;margin-bottom:10px;">Valid till 25 Dec 2025</div>
+    <button style="width:100%;padding:7px;background:white;border:1.5px solid #2196f3;border-radius:7px;font-size:12px;font-weight:600;color:#2196f3;cursor:pointer;">Upgrade Plan 🚀</button>
+  </div>
+
+  <!-- Need Help -->
+  <div style="margin:16px 10px 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;cursor:pointer;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='none'">
+    <span style="font-size:20px;">🎧</span>
+    <div>
+      <div style="font-size:12px;font-weight:600;color:#0a0a0f;">Need Help?</div>
+      <div style="font-size:11px;color:#2196f3;font-weight:500;">Contact Support</div>
     </div>
   </div>
 </div>
@@ -932,11 +939,6 @@ function toggleDashboardSidebar() {
   sidebar.classList.toggle('open', !isOpen);
   if (overlay) overlay.classList.toggle('open', !isOpen);
   document.body.style.overflow = isOpen ? '' : 'hidden';
-}
-function toggleNewSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  if (!sidebar) return;
-  sidebar.classList.toggle('collapsed');
 }
 </script>
 </body>
