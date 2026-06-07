@@ -193,10 +193,9 @@ function playLessonByIndex(index) {
 
   // Set active index FIRST before anything else
   activeLessonIndex = index;
+  const lesson = lessons[index];
   // Log activity
 api('POST', '/activity/log', { action: 'lesson_played', meta: lesson.title }).catch(() => {});
-  const lesson = lessons[index];
-
   console.log('Playing lesson index:', index, '| Title:', lesson.title);
 
   // Update placeholder title
@@ -231,16 +230,23 @@ api('POST', '/activity/log', { action: 'lesson_played', meta: lesson.title }).ca
   }
 
   // Update nav bar
-  const navBar   = document.getElementById('lesson-nav-bar');
-  const navTitle = document.getElementById('lesson-nav-title');
-  if (navBar) {
-    navBar.style.display = 'flex';
-    navTitle.textContent = `Lesson ${index + 1} of ${lessons.length}`;
-  }
-
-  // Mark complete
+  // Update nav bar
+const navBar   = document.getElementById('lesson-nav-bar');
+const navTitle = document.getElementById('lesson-nav-title');
+const markBtn  = document.getElementById('mark-complete-btn');
+if (navBar) {
+  navBar.style.display = 'flex';
+  navTitle.textContent = `Lesson ${index + 1} of ${lessons.length}`;
+}
+if (markBtn) {
   const done = currentEnrollment?.lessonsCompleted || 0;
-  if (index >= done) markComplete(index + 1);
+  markBtn.style.display    = 'inline-block';
+  markBtn.disabled         = index < done;
+  markBtn.textContent      = index < done ? '✓ Completed' : '✓ Mark as Complete';
+  markBtn.style.background = index < done ? '#22c55e' : '#f0fdf4';
+  markBtn.style.color      = index < done ? 'white' : '#15803d';
+  markBtn.style.borderColor= index < done ? '#22c55e' : '#22c55e';
+}
 
   // Re-render sidebar AFTER activeLessonIndex is set
   renderSidebar();
@@ -255,10 +261,10 @@ async function markComplete(lessonNum) {
     const totalLessons = lessons.length || 1;
     const progressValue = Math.min(Math.round((lessonNum / totalLessons) * 100), 100);
 
-    const updated = await apiFetch('PATCH',
-      `/courses/${(currentCourse._id || currentCourse.id)}/progress`,
-      { progress: progressValue }
-    );
+   const updated = await apiFetch('PATCH',
+  `/courses/${(currentCourse._id || currentCourse.id)}/progress`,
+  { progress: progressValue, lessonsCompleted: lessonNum }
+);
    currentEnrollment.lessonsCompleted = lessonNum;
     currentEnrollment.progress         = updated.progress;
     currentEnrollment.status           = updated.status;
@@ -554,3 +560,63 @@ function handleLessonClick(idx) {
 }
 
 
+// ── MARK LESSON COMPLETE ──────────────────────────────
+async function markLessonComplete() {
+  const btn = document.getElementById('mark-complete-btn');
+  if (!btn || !currentEnrollment) return;
+
+  const lessons  = getAllLessons();
+  const lessonNum = activeLessonIndex + 1;
+  const done     = currentEnrollment.lessonsCompleted || 0;
+
+  // Already marked
+  if (activeLessonIndex < done) {
+    toast('Lesson already completed ✓', 'default');
+    return;
+  }
+
+  btn.textContent = 'Saving...';
+  btn.disabled    = true;
+
+  try {
+    const totalLessons  = lessons.length || 1;
+    const progressValue = Math.min(Math.round((lessonNum / totalLessons) * 100), 100);
+
+    const updated = await apiFetch('PATCH',
+      `/courses/${currentCourse._id || currentCourse.id}/progress`,
+      { progress: progressValue, lessonsCompleted: lessonNum }
+    );
+
+    currentEnrollment.lessonsCompleted = lessonNum;
+    currentEnrollment.progress         = updated.progress;
+    currentEnrollment.status           = updated.status;
+
+    // Update button to done state
+    btn.textContent         = '✓ Completed';
+    btn.style.background    = '#22c55e';
+    btn.style.color         = 'white';
+    btn.style.borderColor   = '#22c55e';
+    btn.disabled            = true;
+
+    toast('Lesson marked complete! ✅', 'success');
+
+    if (updated.status === 'completed') {
+      toast('🎉 Course completed! Certificate earned!', 'success');
+    }
+
+    // Re-render sidebar to show checkmark
+    renderSidebar();
+
+    // Auto go to next lesson after 1.5s
+    setTimeout(() => {
+      if (activeLessonIndex < lessons.length - 1) {
+        nextLesson();
+      }
+    }, 1500);
+
+  } catch (err) {
+    toast(err.message, 'error');
+    btn.textContent = '✓ Mark as Complete';
+    btn.disabled    = false;
+  }
+}
