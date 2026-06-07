@@ -16,7 +16,8 @@
 <meta property="og:image" content="https://learn.kulfiwala.in/public/footer-bg.webp">
 <meta property="og:url" content="https://learn.kulfiwala.in">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=Rubik+Maze&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=Rubik+Maze&family=Caveat:wght@600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=Rubik+Maze&family=Caveat:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ── CSS VARIABLES — BLUE THEME ── */
 :root {
@@ -412,7 +413,7 @@
   #nav-user { display: none !important; }
   #mobile-menu-btn { border-color: rgba(0,0,0,0.2) !important; color: #0a0a0f !important; }
   #invent-text { top: 100px !important; font-size: 44px !important; letter-spacing: 2px !important; left: 50% !important; transform: translateX(-50%) !important; opacity: 0.25 !important; z-index: 1 !important; white-space: nowrap !important; }
-  #hero-robot { position: absolute !important; width: 205% !important; right: -200px !important; bottom: 60px !important; opacity: 1 !important; z-index: 5 !important; display: block !important; transform: none !important; }
+  #hero-robot { position: absolute !important; width: 205% !important; right: -200px !important; bottom: 60px !important; opacity: 1 !important; z-index: 5 !important; display: block !important; transform: none !important; height: auto !important; aspect-ratio: 7/6 !important; }
   #svg-robot { display: none !important; }
   section > div[style*="max-width:360px"], section > div[style*="padding:120px 48px"] { padding: 120px 24px 160px !important; max-width: 55% !important; min-width: 200px !important; position: relative !important; z-index: 6 !important; }
   section > div[style*="max-width:360px"] h1 { font-size: clamp(26px, 7vw, 40px) !important; }
@@ -479,6 +480,12 @@
 @keyframes techscroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+@media (max-width: 768px) {
+  #hero-robot {
+    width: 100% !important;
+    max-width: 340px !important;
+  }
 }
 </style>
 </head>
@@ -1314,7 +1321,7 @@
     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/instagram/instagram-original.svg" alt="Instagram" style="width:18px;height:18px;border-radius:3px;">
   </a>
   <a href="https://youtube.com" target="_blank" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.borderColor='#ff0000'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="youtube" style="width:20px;height:14px;">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/youtube/youtube-original.svg" alt="YouTube" style="width:20px;height:14px;">
   </a>
   <a href="https://linkedin.com" target="_blank" style="width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.borderColor='#0077b5'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="linkedin" style="width:18px;height:18px;">
@@ -1398,6 +1405,8 @@
 </footer>
 
 <div id="toast-container"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="js/app.js"></script>
 <script src="js/animations.js"></script>
 
@@ -1575,7 +1584,5 @@ function toggleMobileMenu() {
   waitForGSAP();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </body>
 </html>
