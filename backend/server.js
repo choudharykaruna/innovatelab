@@ -91,6 +91,8 @@ app.use(express.static(path.join(__dirname, '../frontend'), {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma',        'no-cache');
       res.setHeader('Expires',       '0');
+    } else if (filePath.match(/\.(js|css|webp|jpg|png|svg|woff2)$/)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800');
     }
   }
 }));
