@@ -486,13 +486,13 @@
 <body>
 <!-- NAV -->
 <nav id="main-nav">
-  <a class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <a class="nav-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
     <div class="nav-logo-dot"></div>InnovateLab
   </a>
   <ul class="nav-links">
-    <li><a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a></li>
-    <li><a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Courses</a></li>
-    <li><a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'})">Mentors</a></li>
+    <li><a href="#features" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});return false;">Features</a></li>
+<li><a href="#courses" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});return false;">Courses</a></li>
+<li><a href="#mentors" onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});return false;">Mentors</a></li>
   </ul>
   <div id="nav-guest" style="display:flex;gap:10px;">
     <button class="btn btn-ghost" onclick="openModal('login-modal')">Sign In</button>
@@ -511,9 +511,9 @@
   <button onclick="toggleMobileMenu()" style="position:absolute;top:20px;right:24px;background:none;border:none;color:white;font-size:44px;cursor:pointer;line-height:1;">×</button>
   <div id="mobile-menu-user" style="display:none;position:absolute;top:28px;left:24px;flex-direction:column;gap:6px;"></div>
   <div style="position:absolute;top:100px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;">
-    <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Features</a>
-    <a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Courses</a>
-    <a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Mentors</a>
+    <a href="#features" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});toggleMobileMenu();return false;" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Features</a>
+    <a href="#courses" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});toggleMobileMenu();return false;" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Courses</a>
+    <a href="#mentors" onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});toggleMobileMenu();return false;" style="padding:12px;text-decoration:none;font-family:'Syne',sans-serif;font-size:32px;font-weight:700;color:#818181;display:block;transition:0.3s;cursor:pointer;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#818181'">Mentors</a>
     <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px;width:220px;">
       <button id="mobile-dashboard-btn" onclick="window.location.href='dashboard.html'" style="display:none;padding:14px;background:#2196f3;color:white;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;">📊 Dashboard</button>
       <button id="mobile-signout-btn" onclick="localStorage.clear();window.location.reload()" style="display:none;padding:12px;background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);border-radius:12px;font-family:'Syne',sans-serif;font-size:15px;cursor:pointer;">Sign Out</button>
@@ -543,7 +543,7 @@
     <div id="login-error" class="form-error"></div>
     <button class="btn btn-accent" style="width:100%;padding:13px;margin-top:8px;font-size:15px;" onclick="handleLogin()">Sign In →</button>
     <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
-      No account? <a onclick="switchModal('login-modal','register-modal')" style="color:var(--accent);cursor:pointer;font-weight:600;">Register here</a>
+      No account? <a href="#" onclick="switchModal('login-modal','register-modal');return false;" style="color:var(--accent);cursor:pointer;font-weight:600;">Register here</a>
     </div>
   </div>
 </div>
@@ -579,7 +579,7 @@
     <div id="reg-error" class="form-error"></div>
     <button class="btn btn-accent" style="width:100%;padding:13px;margin-top:8px;font-size:15px;" onclick="handleRegister()">Create Account →</button>
     <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
-      Have account? <a onclick="switchModal('register-modal','login-modal')" style="color:var(--accent);cursor:pointer;font-weight:600;">Sign in</a>
+      Have account? <a href="#" onclick="switchModal('register-modal','login-modal');return false;" style="color:var(--accent);cursor:pointer;font-weight:600;">Sign in</a>
     </div>
   </div>
 </div>
@@ -1332,12 +1332,12 @@
     <div>
       <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:white;padding-bottom:8px;border-bottom:1.5px solid #2196f3;display:inline-block;margin-bottom:14px;">Platform</div>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
-        <li><a onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Courses</a></li>
-        <li><a onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'})" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Mentors</a></li>
+        <li><a href="#courses" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'});return false;" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Courses</a></li>
+        <li><a href="#mentors" onclick="document.getElementById('mentors').scrollIntoView({behavior:'smooth'});return false;" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Mentors</a></li>
         <li><a style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Labs</a></li>
         <li><a style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Projects</a></li>
-        <li><a onclick="gotoDashboard()" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Dashboard</a></li>
-        <li><a onclick="openModal('register-modal')" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Get Started</a></li>
+        <li><a href="dashboard.html" onclick="gotoDashboard();return false;" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Dashboard</a></li>
+        <li><a href="#" onclick="openModal('register-modal');return false;" style="font-size:13px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Get Started</a></li>
       </ul>
     </div>
 

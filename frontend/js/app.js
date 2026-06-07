@@ -223,7 +223,7 @@ function renderCourses(courses) {
     <div class="course-card-new" onclick="window.location.href='course.html?id=${c._id || c.id}'">
       <div class="course-card-thumb" style="background:${thumbBg};position:relative;overflow:hidden;">
         ${c.image
-          ? `<img src="${c.image}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none'">`
+          ? `<img src="${c.image}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none'">`
           : `<span style="font-size:56px;">${c.emoji || '📚'}</span>`
         }
         <div class="course-card-level">${c.level || 'Beginner'}</div>
@@ -332,7 +332,7 @@ async function loadEvents() {
       <!-- FRONT — full image cover -->
       <div style="position:absolute;width:100%;height:100%;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#0d1117;">
         ${e.image
-          ? `<img src="${e.image}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'">`
+          ? `<img src="${e.image}" alt="${e.title}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'">`
           : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;background:${e.bgColor};">${e.emoji}</div>`
         }
         <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.85) 40%, rgba(0,0,0,.1) 100%);"></div>
