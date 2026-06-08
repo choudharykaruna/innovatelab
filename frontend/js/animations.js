@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  if (typeof gsap === 'undefined') return;
-  gsap.registerPlugin(ScrollTrigger);
+   function initAnimations() {
+    if (typeof gsap === 'undefined') { setTimeout(initAnimations, 100); return; }
+    gsap.registerPlugin(ScrollTrigger);
 
   // ── PAGE LOAD ─────────────────────────────────────
-  gsap.from('body', { opacity: 0, duration: 0.5, ease: 'power1.out', clearProps: 'all' });
   gsap.from('nav',  { y: -80, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
 
   // ── HERO ─────────────────────────────────────────
@@ -181,4 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 5000);
 
+}
+ if ('requestIdleCallback' in window) {
+    requestIdleCallback(initAnimations, { timeout: 2000 });
+  } else {
+    setTimeout(initAnimations, 200);
+  }
 });
