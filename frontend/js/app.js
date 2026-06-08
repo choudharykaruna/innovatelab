@@ -452,7 +452,10 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
   updateNav();
   loadCourses();
-  loadMentors();
   loadStats();
-  loadEvents();
+  // Delay non-critical loads
+  setTimeout(() => {
+    loadMentors();
+    loadEvents();
+  }, 800);
 });

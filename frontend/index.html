@@ -405,6 +405,7 @@
 }
 
 @media (max-width: 768px) {
+#cta-path { display: none !important; }
   #mobile-menu-btn { display: block !important; }
   nav#main-nav { padding: 14px 20px !important; background: rgba(184,212,232,0.95) !important; backdrop-filter: blur(10px) !important; }
   .nav-links { display: none !important; }
@@ -633,6 +634,8 @@
   z-index:5;
   pointer-events:none;
 ">
+  <picture>
+  <source media="(max-width: 768px)" srcset="public/robot-mobile.webp" width="340" height="292">
   <img
     src="public/robot.webp"
     alt="Arduino Robot"
@@ -642,6 +645,7 @@
     style="width:130%;height:auto;object-fit:contain;transform:translateX(-250px) translateY(50px);filter:drop-shadow(0 20px 40px rgba(0,0,0,0.15));"
     onerror="this.style.display='none'"
   />
+</picture>
 </div>
     <!-- Fallback SVG robot if no image -->
     <svg id="svg-robot" viewBox="0 0 500 600" style="width:100%;height:auto;display:none;">
