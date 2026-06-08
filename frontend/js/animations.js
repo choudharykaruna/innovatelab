@@ -182,9 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 5000);
 
 }
- if ('requestIdleCallback' in window) {
-    requestIdleCallback(initAnimations, { timeout: 2000 });
-  } else {
-    setTimeout(initAnimations, 200);
-  }
+ setTimeout(initAnimations, 100);
+  
 });
