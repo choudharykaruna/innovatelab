@@ -458,4 +458,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadMentors();
     loadEvents();
   }, 800);
+  // Keep Render backend warm
+  setInterval(() => {
+    fetch('https://innovatelab.onrender.com/api/health').catch(() => {});
+  }, 14 * 60 * 1000);
 });
