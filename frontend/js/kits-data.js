@@ -54,10 +54,58 @@ const KITS = {
       {
         title: 'Module 1 — Electronics basics',
         lessons: [
-          { type: 'concept', title: 'What is a circuit?' },
-          { type: 'demo', title: 'Wiring your first LED' },
-          { type: 'guided', title: 'Build: Traffic light circuit' },
-          { type: 'quiz', title: 'Circuits quiz' },
+          {
+            type: 'concept', title: 'What is a circuit?',
+            content: {
+              body: [
+                "A circuit is just a loop that electricity can flow around. For current to flow, the loop has to be complete — no gaps.",
+                "Every circuit needs three things: a power source (like a battery), a path for current to flow (wires), and something that uses the electricity (like an LED).",
+                "If any part of the loop is broken — a missing wire, a switch turned off — the circuit is 'open' and nothing happens. When the loop is complete, the circuit is 'closed' and current flows."
+              ]
+            }
+          },
+          {
+            type: 'demo', title: 'Wiring your first LED',
+            content: {
+              videoUrl: '',
+              body: "Watch how to connect an LED to your breadboard correctly. Pay attention to the longer leg (positive) and the resistor — it protects the LED from too much current."
+            }
+          },
+          {
+            type: 'guided', title: 'Build: Traffic light circuit',
+            content: {
+              steps: [
+                "Place a red, yellow and green LED on your breadboard, spaced a few rows apart.",
+                "Connect the longer leg (positive) of each LED to its own row.",
+                "Add a 220-ohm resistor in series with each LED's shorter leg, connecting to the ground rail.",
+                "Connect the ground rail to the Arduino's GND pin.",
+                "Connect each resistor's other end to digital pins 8, 9 and 10 on the Arduino.",
+                "Upload code that turns each LED on for a few seconds in sequence: red → yellow → green."
+              ]
+            }
+          },
+          {
+            type: 'quiz', title: 'Circuits quiz',
+            content: {
+              questions: [
+                {
+                  q: "What happens if a circuit has a gap in it?",
+                  options: ["Current flows faster", "Nothing happens — the circuit is open", "The LED gets brighter", "The battery charges"],
+                  answer: 1
+                },
+                {
+                  q: "Why do we add a resistor in series with an LED?",
+                  options: ["To make it brighter", "To change its color", "To protect it from too much current", "It's optional and does nothing"],
+                  answer: 2
+                },
+                {
+                  q: "Which leg of an LED is the positive (longer) one?",
+                  options: ["Anode", "Cathode", "Neither — both are the same", "It depends on the color"],
+                  answer: 0
+                }
+              ]
+            }
+          },
         ],
       },
       {

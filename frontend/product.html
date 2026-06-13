@@ -77,7 +77,8 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
 .tutorial-module{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;}
 .tutorial-module h3{font-size:16px;margin:0 0 14px;}
 .tutorial-lessons{display:flex;flex-wrap:wrap;gap:10px;}
-.tutorial-lesson{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-2);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:600;}
+.tutorial-lesson{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-2);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;transition:.15s;}
+.tutorial-lesson:hover{background:#fff;border-color:var(--accent);box-shadow:0 4px 12px rgba(33,150,243,.1);}
 .tutorial-lesson .type{font-size:11px;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;background:#fff;border-radius:100px;padding:3px 9px;}
 .tutorial-unlock{text-align:center;margin-top:28px;font-size:14px;color:var(--muted);}
 .tutorial-unlock b{color:var(--accent-2);}
@@ -344,16 +345,16 @@ function renderKit(id) {
   // Build & Learn tutorial modules
   const tutorialEl = document.getElementById('tutorial-modules');
   if (kit.tutorial && kit.tutorial.length) {
-    tutorialEl.innerHTML = kit.tutorial.map(mod => `
+    tutorialEl.innerHTML = kit.tutorial.map((mod, mi) => `
       <div class="tutorial-module">
         <h3>${mod.title}</h3>
         <div class="tutorial-lessons">
-          ${mod.lessons.map(lesson => `
-            <div class="tutorial-lesson">
+          ${mod.lessons.map((lesson, li) => `
+            <a class="tutorial-lesson" href="lesson.html?kit=${id}&module=${mi}&lesson=${li}">
               <span>${LESSON_TYPE_ICON[lesson.type] || '•'}</span>
               ${lesson.title}
               <span class="type">${LESSON_TYPE_LABEL[lesson.type] || lesson.type}</span>
-            </div>
+            </a>
           `).join('')}
         </div>
       </div>
