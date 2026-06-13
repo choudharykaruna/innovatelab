@@ -9,6 +9,23 @@ const CATEGORIES = [
   { id: 'innovator', label: 'Innovator Tier', icon: '🧠' },
 ];
 
+// Lesson types used inside each kit's built-in tutorial:
+// concept | demo | guided | challenge | quiz
+const LESSON_TYPE_ICON = {
+  concept:   '📖',
+  demo:      '🎥',
+  guided:    '🔨',
+  challenge: '💪',
+  quiz:      '✅',
+};
+const LESSON_TYPE_LABEL = {
+  concept:   'Concept',
+  demo:      'Demo video',
+  guided:    'Guided build',
+  challenge: 'Challenge build',
+  quiz:      'Quiz',
+};
+
 const KITS = {
   explorer: {
     category: 'explorer',
@@ -33,6 +50,37 @@ const KITS = {
       { icon: '💻', title: 'Learn to code', desc: 'Start with simple Arduino code and build up to your own custom programs.' },
     ],
     boxItems: ['Arduino Uno', 'Breadboard', 'LEDs & resistors', 'Jumper wires', 'Buzzer', 'Sensors pack'],
+    tutorial: [
+      {
+        title: 'Module 1 — Electronics basics',
+        lessons: [
+          { type: 'concept', title: 'What is a circuit?' },
+          { type: 'demo', title: 'Wiring your first LED' },
+          { type: 'guided', title: 'Build: Traffic light circuit' },
+          { type: 'quiz', title: 'Circuits quiz' },
+        ],
+      },
+      {
+        title: 'Module 2 — Your first Arduino program',
+        lessons: [
+          { type: 'concept', title: 'What is a microcontroller?' },
+          { type: 'demo', title: 'Uploading code with Arduino IDE' },
+          { type: 'guided', title: 'Build: Blinking name badge' },
+          { type: 'challenge', title: 'Make the badge respond to a button' },
+          { type: 'quiz', title: 'Arduino basics quiz' },
+        ],
+      },
+      {
+        title: 'Module 3 — Sensors & final project',
+        lessons: [
+          { type: 'concept', title: 'How sensors read the world' },
+          { type: 'demo', title: 'Reading temperature & light values' },
+          { type: 'guided', title: 'Build: Smart room (auto light + buzzer)' },
+          { type: 'challenge', title: 'Add your own sensor to the build' },
+          { type: 'quiz', title: 'Final project quiz' },
+        ],
+      },
+    ],
   },
   builder: {
     category: 'builder',
@@ -57,6 +105,37 @@ const KITS = {
       { icon: '📊', title: 'Live dashboard', desc: 'View your sensor data in real time on your phone or laptop.' },
     ],
     boxItems: ['ESP32 board', 'DHT11 sensor', 'Soil moisture sensor', 'DC motors + chassis', 'Relay module', 'OLED display'],
+    tutorial: [
+      {
+        title: 'Module 1 — Getting started with ESP32',
+        lessons: [
+          { type: 'concept', title: 'ESP32 vs Arduino' },
+          { type: 'demo', title: 'Connecting ESP32 to WiFi' },
+          { type: 'guided', title: 'Build: Send sensor data online' },
+          { type: 'quiz', title: 'ESP32 basics quiz' },
+        ],
+      },
+      {
+        title: 'Module 2 — Build your robot',
+        lessons: [
+          { type: 'concept', title: 'How motors and chassis work together' },
+          { type: 'demo', title: 'Assembling the 2WD chassis' },
+          { type: 'guided', title: 'Build: Remote-controlled robot' },
+          { type: 'challenge', title: 'Make the robot avoid obstacles' },
+          { type: 'quiz', title: 'Robotics quiz' },
+        ],
+      },
+      {
+        title: 'Module 3 — Smart automation & final project',
+        lessons: [
+          { type: 'concept', title: 'Relays and automation logic' },
+          { type: 'demo', title: 'Building a live dashboard' },
+          { type: 'guided', title: 'Build: Smart plant watering system' },
+          { type: 'challenge', title: 'Add a notification when soil is dry' },
+          { type: 'quiz', title: 'Final project quiz' },
+        ],
+      },
+    ],
   },
   innovator: {
     category: 'innovator',
@@ -81,5 +160,36 @@ const KITS = {
       { icon: '🚗', title: 'Autonomous robot', desc: 'Combine AI and robotics to build a maze-solving, obstacle-avoiding bot.' },
     ],
     boxItems: ['Raspberry Pi 4', 'AI camera module', '4WD chassis', 'Ultrasonic sensor', 'Gyro sensor', 'Battery pack'],
+    tutorial: [
+      {
+        title: 'Module 1 — AI & computer vision basics',
+        lessons: [
+          { type: 'concept', title: 'How machines learn' },
+          { type: 'demo', title: 'Training your first image classifier' },
+          { type: 'guided', title: 'Build: Fruit detector app' },
+          { type: 'quiz', title: 'AI basics quiz' },
+        ],
+      },
+      {
+        title: 'Module 2 — Vision on the robot',
+        lessons: [
+          { type: 'concept', title: 'OpenCV and face detection' },
+          { type: 'demo', title: 'Connecting the AI camera module' },
+          { type: 'guided', title: 'Build: Smart attendance system' },
+          { type: 'challenge', title: 'Count objects in real time' },
+          { type: 'quiz', title: 'Computer vision quiz' },
+        ],
+      },
+      {
+        title: 'Module 3 — Autonomous robot & capstone',
+        lessons: [
+          { type: 'concept', title: 'Path planning & obstacle avoidance' },
+          { type: 'demo', title: 'Assembling the 4WD chassis' },
+          { type: 'guided', title: 'Build: Maze-solving robot' },
+          { type: 'challenge', title: 'Capstone — your own AI robot idea' },
+          { type: 'quiz', title: 'Final project quiz' },
+        ],
+      },
+    ],
   }
 };

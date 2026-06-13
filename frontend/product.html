@@ -67,6 +67,21 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
 .box-item-img{width:100%;aspect-ratio:1;border-radius:12px;background:var(--surface);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:8px;}
 .box-item-name{font-size:12px;color:var(--muted);font-weight:500;}
 
+/* BUILD & LEARN TUTORIAL */
+.tutorial{padding:64px 0;background:var(--surface-2);}
+.tutorial-head{text-align:center;margin-bottom:40px;}
+.tutorial-eyebrow{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+.tutorial-head h2{font-size:clamp(26px,3vw,38px);margin:0 0 8px;}
+.tutorial-head p{font-size:15px;color:var(--muted);margin:0 auto;max-width:520px;}
+.tutorial-modules{display:flex;flex-direction:column;gap:16px;}
+.tutorial-module{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;}
+.tutorial-module h3{font-size:16px;margin:0 0 14px;}
+.tutorial-lessons{display:flex;flex-wrap:wrap;gap:10px;}
+.tutorial-lesson{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-2);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:600;}
+.tutorial-lesson .type{font-size:11px;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;background:#fff;border-radius:100px;padding:3px 9px;}
+.tutorial-unlock{text-align:center;margin-top:28px;font-size:14px;color:var(--muted);}
+.tutorial-unlock b{color:var(--accent-2);}
+
 /* EXPLORE SECTION */
 .explore{padding:64px 0;}
 .explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
@@ -135,7 +150,6 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
 </style>
 </head>
 <body>
-
 <!-- NAV (simplified, reuse site nav classes if present) -->
 <nav style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border);">
   <a href="index.html" style="display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--ink);text-decoration:none;">
@@ -185,6 +199,19 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
       </div>
       <div class="box-right" id="box-items"></div>
     </div>
+  </div>
+</section>
+
+<!-- BUILD & LEARN TUTORIAL -->
+<section class="tutorial">
+  <div class="wrap">
+    <div class="tutorial-head">
+      <div class="tutorial-eyebrow">Included with this kit</div>
+      <h2>Build & learn tutorial</h2>
+      <p>This kit comes with its own step-by-step course — how it's built, how it works, and how to make it yours.</p>
+    </div>
+    <div class="tutorial-modules" id="tutorial-modules"></div>
+    <div class="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
   </div>
 </section>
 
@@ -280,8 +307,7 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
 
 <script src="js/kits-data.js"></script>
 <script>
-// KITS and CATEGORIES now come from js/kits-data.js (shared with kits.html)
-
+// KITS, CATEGORIES, LESSON_TYPE_ICON, LESSON_TYPE_LABEL come from js/kits-data.js
 function renderKit(id) {
   const kit = KITS[id] || KITS.explorer;
 
@@ -315,7 +341,28 @@ function renderKit(id) {
     `<div class="box-item"><div class="box-item-img">📦</div><div class="box-item-name">${item}</div></div>`
   ).join('');
 
-  // Hero / box / explore images — fallback to emoji placeholder if no image url
+  // Build & Learn tutorial modules
+  const tutorialEl = document.getElementById('tutorial-modules');
+  if (kit.tutorial && kit.tutorial.length) {
+    tutorialEl.innerHTML = kit.tutorial.map(mod => `
+      <div class="tutorial-module">
+        <h3>${mod.title}</h3>
+        <div class="tutorial-lessons">
+          ${mod.lessons.map(lesson => `
+            <div class="tutorial-lesson">
+              <span>${LESSON_TYPE_ICON[lesson.type] || '•'}</span>
+              ${lesson.title}
+              <span class="type">${LESSON_TYPE_LABEL[lesson.type] || lesson.type}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  } else {
+    tutorialEl.innerHTML = `<div class="tutorial-module"><p style="margin:0;color:var(--muted);font-size:14px;">Tutorial content coming soon for this kit.</p></div>`;
+  }
+
+  // Hero image — fallback to hidden if no image url
   const heroImg = document.getElementById('kit-hero-img');
   if (kit.image) { heroImg.src = kit.image; }
   else { heroImg.style.display = 'none'; }
@@ -340,6 +387,5 @@ function renderKit(id) {
 const params = new URLSearchParams(window.location.search);
 renderKit(params.get('id') || 'explorer');
 </script>
-
 </body>
 </html>
