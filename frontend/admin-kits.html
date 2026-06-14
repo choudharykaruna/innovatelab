@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Manager — InnovateLab Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<style>
+:root{
+  --accent:#2196f3; --accent-2:#1565c0; --accent-glow:rgba(33,150,243,.12);
+  --ink:#0a0a0f; --muted:#64748b; --border:#e8f4fd; --border-2:#d0e8f8;
+  --surface:#f0f8ff; --surface-2:#f6f9fc; --green:#22c55e; --red:#ef4444;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#f8fafc;}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;}
+.topbar-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.topbar-back{font-size:13px;color:var(--muted);text-decoration:none;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 61px);}
+
+/* KIT LIST (left panel) */
+.kit-list{border-right:1px solid var(--border);background:#fff;overflow-y:auto;display:flex;flex-direction:column;}
+.kit-list-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.kit-list-head h3{margin:0;font-size:15px;}
+.btn-new{padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-new:hover{background:var(--accent-2);}
+.kit-item{display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;border-bottom:1px solid var(--border);transition:.15s;}
+.kit-item:hover{background:var(--surface-2);}
+.kit-item.active{background:var(--surface);border-left:3px solid var(--accent);}
+.kit-icon{width:40px;height:40px;border-radius:12px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.kit-item-info h4{margin:0 0 2px;font-size:14px;}
+.kit-item-info span{font-size:12px;color:var(--muted);}
+.kit-badge{margin-left:auto;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:700;}
+.kit-badge.published{background:rgba(34,197,94,.12);color:#16a34a;}
+.kit-badge.draft{background:rgba(100,116,139,.1);color:var(--muted);}
+.kit-empty{padding:32px 20px;text-align:center;color:var(--muted);font-size:14px;}
+
+/* EDITOR (right panel) */
+.editor{overflow-y:auto;padding:28px 32px;}
+.editor-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:var(--muted);}
+.editor-placeholder .icon{font-size:48px;}
+.editor-placeholder p{font-size:14px;margin:0;}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:24px;}
+.tab{padding:10px 20px;font-size:14px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:13px;font-weight:700;color:var(--ink);}
+.form-input,.form-select,.form-textarea{padding:10px 14px;border:1px solid var(--border-2);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;width:100%;}
+.form-textarea{min-height:80px;resize:vertical;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--accent);}
+.toggle-row{display:flex;align-items:center;gap:10px;font-size:14px;}
+.toggle{width:40px;height:22px;border-radius:100px;border:none;cursor:pointer;position:relative;transition:.2s;background:#d0e8f8;}
+.toggle.on{background:var(--accent);}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;}
+.toggle.on::after{left:21px;}
+
+/* SAVE / DELETE BUTTONS */
+.action-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;}
+.btn-save{padding:10px 24px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-save:hover{background:var(--accent-2);}
+.btn-delete{padding:10px 20px;background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-delete:hover{background:rgba(239,68,68,.06);}
+.btn-ghost{padding:10px 20px;background:#fff;color:var(--muted);border:1.5px solid var(--border-2);border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-ghost:hover{background:var(--surface-2);}
+
+/* MODULE / LESSON BUILDER */
+.module-block{background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden;}
+.module-head{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;border-bottom:1px solid var(--border);}
+.module-head h4{margin:0;font-size:14px;flex:1;}
+.module-toggle{font-size:18px;color:var(--muted);transition:.2s;}
+.module-body{padding:16px 18px;display:none;}
+.module-body.open{display:block;}
+.lesson-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface-2);}
+.lesson-type-pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:#fff;border:1px solid var(--border-2);color:var(--accent-2);}
+.lesson-title-text{flex:1;font-size:13px;font-weight:600;}
+.btn-sm{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--border-2);background:#fff;font-family:'Syne',sans-serif;}
+.btn-sm.danger{color:var(--red);border-color:var(--red);}
+.btn-sm.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
+.add-module-btn{width:100%;padding:12px;border:1.5px dashed var(--border-2);border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;font-family:'Syne',sans-serif;margin-top:8px;}
+.add-module-btn:hover{background:var(--surface);}
+
+/* LESSON EDITOR MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.15);}
+.modal h3{margin:0 0 20px;font-size:20px;}
+.modal-close{float:right;background:var(--surface-2);border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px;color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;color:#fff;z-index:999;transform:translateY(80px);opacity:0;transition:.3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{background:var(--green);}
+.toast.error{background:var(--red);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .kit-list{height:auto;max-height:300px;}
+  .editor{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-title">🧰 Kit Manager</div>
+  <a href="admin.html" class="topbar-back">← Back to dashboard</a>
+</div>
+
+<div class="layout">
+  <!-- KIT LIST -->
+  <div class="kit-list">
+    <div class="kit-list-head">
+      <h3>All kits</h3>
+      <button class="btn-new" onclick="newKit()">+ New kit</button>
+    </div>
+    <div id="kit-list-body">
+      <div class="kit-empty">Loading kits…</div>
+    </div>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="editor" id="editor">
+    <div class="editor-placeholder">
+      <div class="icon">🔧</div>
+      <p>Select a kit to edit, or click <b>+ New kit</b></p>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON EDITOR MODAL -->
+<div class="modal-overlay" id="lesson-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLessonModal()">✕</button>
+    <h3 id="lesson-modal-title">Add lesson</h3>
+    <div class="form-group">
+      <label class="form-label">Lesson title *</label>
+      <input class="form-input" id="les-title" placeholder="e.g. What is a circuit?">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Lesson type *</label>
+      <select class="form-select" id="les-type" onchange="renderContentFields()">
+        <option value="concept">📖 Concept</option>
+        <option value="demo">🎥 Demo video</option>
+        <option value="guided">🔨 Guided build</option>
+        <option value="challenge">💪 Challenge build</option>
+        <option value="quiz">✅ Quiz</option>
+      </select>
+    </div>
+    <div id="les-content-fields"></div>
+    <div class="action-row">
+      <button class="btn-save" onclick="saveLesson()">Save lesson</button>
+      <button class="btn-ghost" onclick="closeLessonModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:4000/api'
+  : 'https://innovatelab.onrender.com/api';
+
+let token = localStorage.getItem('token') || '';
+let kits = [];
+let activeKit = null;
+let activeModuleId = null;
+let activeLessonId = null; // null = create mode
+
+// ── AUTH HEADER ──
+const H = () => ({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + token });
+
+// ── TOAST ──
+function toast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── FETCH ALL KITS ──
+async function loadKits() {
+  try {
+    const res = await fetch(API + '/kits?all=1', { headers: H() });
+    kits = await res.json();
+    renderKitList();
+  } catch (e) {
+    toast('Failed to load kits', 'error');
+  }
+}
+
+function renderKitList() {
+  const el = document.getElementById('kit-list-body');
+  if (!kits.length) { el.innerHTML = '<div class="kit-empty">No kits yet — click + New kit</div>'; return; }
+  el.innerHTML = kits.map(k => `
+    <div class="kit-item ${activeKit?.id === k.id ? 'active' : ''}" onclick="selectKit('${k.id}')">
+      <div class="kit-icon">${k.icon}</div>
+      <div class="kit-item-info">
+        <h4>${k.title}</h4>
+        <span>${k.eyebrow}</span>
+      </div>
+      <span class="kit-badge ${k.isPublished ? 'published' : 'draft'}">${k.isPublished ? 'Live' : 'Draft'}</span>
+    </div>
+  `).join('');
+}
+
+// ── SELECT KIT ──
+async function selectKit(id) {
+  try {
+    const res = await fetch(API + '/kits/' + id, { headers: H() });
+    activeKit = await res.json();
+    renderKitList();
+    renderEditor();
+  } catch (e) {
+    toast('Failed to load kit', 'error');
+  }
+}
+
+// ── NEW KIT ──
+function newKit() {
+  activeKit = null;
+  renderEditor(true);
+}
+
+// ── RENDER EDITOR ──
+function renderEditor(isNew = false) {
+  const kit = activeKit;
+  const editor = document.getElementById('editor');
+
+  editor.innerHTML = `
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'tab-details')">Kit details</button>
+      <button class="tab" onclick="switchTab(this,'tab-tutorial')">Tutorial modules</button>
+    </div>
+
+    <!-- TAB: DETAILS -->
+    <div id="tab-details">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Kit title *</label>
+          <input class="form-input" id="f-title" value="${kit?.title || ''}" placeholder="e.g. STARTER">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon (emoji)</label>
+          <input class="form-input" id="f-icon" value="${kit?.icon || '🔰'}" maxlength="4">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Eyebrow text</label>
+          <input class="form-input" id="f-eyebrow" value="${kit?.eyebrow || ''}" placeholder="e.g. Explorer kit">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="f-category">
+            ${['explorer','builder','innovator','bots','mini','boards','sensors','accessories'].map(c =>
+              `<option value="${c}" ${kit?.category===c?'selected':''}>${c}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Subtitle</label>
+          <input class="form-input" id="f-subtitle" value="${kit?.subtitle || ''}" placeholder="e.g. Electronics & Arduino kit">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="f-desc">${kit?.desc || ''}</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Buy price (₹)</label>
+          <input class="form-input" type="number" id="f-priceBuy" value="${kit?.priceBuy || 0}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rent price (₹)</label>
+          <input class="form-input" type="number" id="f-priceRent" value="${kit?.priceRent || 0}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <input class="form-input" type="number" step="0.1" min="0" max="5" id="f-rating" value="${kit?.rating || 4.5}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Display order</label>
+          <input class="form-input" type="number" id="f-order" value="${kit?.order || 0}">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Image URL</label>
+          <input class="form-input" id="f-image" value="${kit?.image || ''}" placeholder="https://...">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">What's in the box (one item per line)</label>
+          <textarea class="form-textarea" id="f-boxItems">${(kit?.boxItems || []).join('\n')}</textarea>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Checklist (one item per line)</label>
+          <textarea class="form-textarea" id="f-checklist">${(kit?.checklist || []).join('\n')}</textarea>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Stat pills (JSON) <span style="font-weight:400;color:var(--muted)">e.g. [{"num":"6","label":"Projects"}]</span></label>
+          <textarea class="form-textarea" id="f-pills">${JSON.stringify(kit?.pills || [], null, 2)}</textarea>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Feature cards (JSON) <span style="font-weight:400;color:var(--muted)">[{"icon":"🔌","title":"...","desc":"..."}]</span></label>
+          <textarea class="form-textarea" id="f-features">${JSON.stringify(kit?.features || [], null, 2)}</textarea>
+        </div>
+        <div class="form-group full">
+          <div class="toggle-row">
+            <button class="toggle ${kit?.isPublished ? 'on' : ''}" id="f-published" onclick="this.classList.toggle('on')"></button>
+            <span>Published (visible on kits.html)</span>
+          </div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn-save" onclick="saveKit()">💾 Save kit</button>
+        ${kit ? `<button class="btn-delete" onclick="deleteKit()">🗑 Delete kit</button>` : ''}
+      </div>
+    </div>
+
+    <!-- TAB: TUTORIAL MODULES -->
+    <div id="tab-tutorial" style="display:none;">
+      ${kit ? renderModules(kit) : '<p style="color:var(--muted);font-size:14px;">Save the kit first, then add modules.</p>'}
+    </div>
+  `;
+}
+
+function renderModules(kit) {
+  const mods = kit.modules || [];
+  const html = mods.map(mod => `
+    <div class="module-block" id="mod-${mod.id}">
+      <div class="module-head" onclick="toggleModule('${mod.id}')">
+        <span style="font-size:16px">📦</span>
+        <h4>${mod.title}</h4>
+        <button class="btn-sm danger" onclick="event.stopPropagation();deleteModule('${mod.id}')">Delete</button>
+        <span class="module-toggle" id="mtog-${mod.id}">▼</span>
+      </div>
+      <div class="module-body" id="mbody-${mod.id}">
+        ${(mod.lessons || []).map(les => `
+          <div class="lesson-row">
+            <span class="lesson-type-pill">${lesIcon(les.type)} ${les.type}</span>
+            <span class="lesson-title-text">${les.title}</span>
+            <button class="btn-sm accent" onclick="openLessonModal('${mod.id}','${les.id}')">Edit</button>
+            <button class="btn-sm danger" onclick="deleteLesson('${les.id}','${mod.id}')">✕</button>
+          </div>
+        `).join('')}
+        <button class="btn-sm accent" style="margin-top:8px;" onclick="openLessonModal('${mod.id}',null)">+ Add lesson</button>
+      </div>
+    </div>
+  `).join('');
+
+  return html + `
+    <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;">
+      <div class="form-group" style="margin-bottom:10px;">
+        <label class="form-label">New module title</label>
+        <input class="form-input" id="new-module-title" placeholder="e.g. Module 1 — Electronics basics">
+      </div>
+      <button class="add-module-btn" onclick="addModule()">+ Add module</button>
+    </div>
+  `;
+}
+
+function lesIcon(type) {
+  return { concept:'📖', demo:'🎥', guided:'🔨', challenge:'💪', quiz:'✅' }[type] || '•';
+}
+
+function toggleModule(id) {
+  const body = document.getElementById('mbody-' + id);
+  const tog  = document.getElementById('mtog-' + id);
+  const open = body.classList.toggle('open');
+  tog.textContent = open ? '▲' : '▼';
+}
+
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-details').style.display  = tabId === 'tab-details'  ? '' : 'none';
+  document.getElementById('tab-tutorial').style.display = tabId === 'tab-tutorial' ? '' : 'none';
+}
+
+// ── SAVE KIT ──
+async function saveKit() {
+  const isPublished = document.getElementById('f-published').classList.contains('on');
+
+  let pills, features;
+  try { pills    = JSON.parse(document.getElementById('f-pills').value); } catch { return toast('Invalid JSON in pills', 'error'); }
+  try { features = JSON.parse(document.getElementById('f-features').value); } catch { return toast('Invalid JSON in features', 'error'); }
+
+  const body = {
+    title:      document.getElementById('f-title').value.trim(),
+    icon:       document.getElementById('f-icon').value.trim(),
+    eyebrow:    document.getElementById('f-eyebrow').value.trim(),
+    category:   document.getElementById('f-category').value,
+    subtitle:   document.getElementById('f-subtitle').value.trim(),
+    desc:       document.getElementById('f-desc').value.trim(),
+    priceBuy:   parseInt(document.getElementById('f-priceBuy').value) || 0,
+    priceRent:  parseInt(document.getElementById('f-priceRent').value) || 0,
+    rating:     parseFloat(document.getElementById('f-rating').value) || 4.5,
+    order:      parseInt(document.getElementById('f-order').value) || 0,
+    image:      document.getElementById('f-image').value.trim(),
+    boxItems:   document.getElementById('f-boxItems').value.split('\n').map(s => s.trim()).filter(Boolean),
+    checklist:  document.getElementById('f-checklist').value.split('\n').map(s => s.trim()).filter(Boolean),
+    pills,
+    features,
+    isPublished,
+  };
+
+  if (!body.title) return toast('Title is required', 'error');
+
+  try {
+    let res;
+    if (activeKit) {
+      res = await fetch(API + '/kits/' + activeKit.id, { method: 'PATCH', headers: H(), body: JSON.stringify(body) });
+    } else {
+      res = await fetch(API + '/kits', { method: 'POST', headers: H(), body: JSON.stringify(body) });
+    }
+    const data = await res.json();
+    if (!res.ok) return toast(data.error || 'Save failed', 'error');
+    toast('Kit saved ✓');
+    await loadKits();
+    await selectKit(data.id);
+  } catch (e) {
+    toast('Save failed', 'error');
+  }
+}
+
+// ── DELETE KIT ──
+async function deleteKit() {
+  if (!confirm(`Delete "${activeKit.title}"? This will also delete all its modules and lessons.`)) return;
+  try {
+    await fetch(API + '/kits/' + activeKit.id, { method: 'DELETE', headers: H() });
+    toast('Kit deleted');
+    activeKit = null;
+    await loadKits();
+    document.getElementById('editor').innerHTML = '<div class="editor-placeholder"><div class="icon">🔧</div><p>Select a kit to edit, or click <b>+ New kit</b></p></div>';
+  } catch (e) {
+    toast('Delete failed', 'error');
+  }
+}
+
+// ── ADD MODULE ──
+async function addModule() {
+  const title = document.getElementById('new-module-title').value.trim();
+  if (!title) return toast('Module title required', 'error');
+
+  const order = (activeKit.modules || []).length + 1;
+  try {
+    const res = await fetch(API + '/kits/' + activeKit.id + '/modules', {
+      method: 'POST', headers: H(), body: JSON.stringify({ title, order })
+    });
+    if (!res.ok) return toast('Failed to add module', 'error');
+    toast('Module added ✓');
+    await selectKit(activeKit.id);
+    switchTab(document.querySelectorAll('.tab')[1], 'tab-tutorial');
+  } catch (e) {
+    toast('Failed', 'error');
+  }
+}
+
+// ── DELETE MODULE ──
+async function deleteModule(id) {
+  if (!confirm('Delete this module and all its lessons?')) return;
+  try {
+    await fetch(API + '/kits/modules/' + id, { method: 'DELETE', headers: H() });
+    toast('Module deleted');
+    await selectKit(activeKit.id);
+    switchTab(document.querySelectorAll('.tab')[1], 'tab-tutorial');
+  } catch (e) {
+    toast('Delete failed', 'error');
+  }
+}
+
+// ── LESSON MODAL ──
+function openLessonModal(moduleId, lessonId) {
+  activeModuleId = moduleId;
+  activeLessonId = lessonId;
+
+  const mod = (activeKit.modules || []).find(m => m.id === moduleId);
+  const les = lessonId ? mod.lessons.find(l => l.id === lessonId) : null;
+
+  document.getElementById('lesson-modal-title').textContent = les ? 'Edit lesson' : 'Add lesson';
+  document.getElementById('les-title').value = les?.title || '';
+  document.getElementById('les-type').value  = les?.type  || 'concept';
+
+  renderContentFields(les?.content || null);
+  document.getElementById('lesson-modal').classList.add('open');
+}
+
+function closeLessonModal() {
+  document.getElementById('lesson-modal').classList.remove('open');
+  activeModuleId = null;
+  activeLessonId = null;
+}
+
+function renderContentFields(existingContent = null) {
+  const type = document.getElementById('les-type').value;
+  const c = existingContent || {};
+  const el = document.getElementById('les-content-fields');
+
+  if (type === 'concept') {
+    el.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">Content (one paragraph per line)</label>
+        <textarea class="form-textarea" id="les-body" style="min-height:120px;">${(c.body || []).join('\n')}</textarea>
+      </div>`;
+  } else if (type === 'demo') {
+    el.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">Video URL (Vimeo or YouTube embed)</label>
+        <input class="form-input" id="les-videoUrl" value="${c.videoUrl || ''}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description below video</label>
+        <textarea class="form-textarea" id="les-body">${c.body || ''}</textarea>
+      </div>`;
+  } else if (type === 'guided') {
+    el.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">Steps (one step per line)</label>
+        <textarea class="form-textarea" id="les-steps" style="min-height:140px;">${(c.steps || []).join('\n')}</textarea>
+      </div>`;
+  } else if (type === 'challenge') {
+    el.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">Challenge prompt</label>
+        <textarea class="form-textarea" id="les-prompt">${c.prompt || ''}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hint (shown when student asks)</label>
+        <input class="form-input" id="les-hint" value="${c.hint || ''}">
+      </div>`;
+  } else if (type === 'quiz') {
+    el.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">Questions (JSON) <span style="font-weight:400;color:var(--muted)">[{"q":"...","options":["A","B","C","D"],"answer":0}]</span></label>
+        <textarea class="form-textarea" id="les-questions" style="min-height:160px;">${JSON.stringify(c.questions || [], null, 2)}</textarea>
+      </div>`;
+  }
+}
+
+function buildLessonContent() {
+  const type = document.getElementById('les-type').value;
+  if (type === 'concept') {
+    return { body: document.getElementById('les-body').value.split('\n').map(s => s.trim()).filter(Boolean) };
+  } else if (type === 'demo') {
+    return { videoUrl: document.getElementById('les-videoUrl').value.trim(), body: document.getElementById('les-body').value.trim() };
+  } else if (type === 'guided') {
+    return { steps: document.getElementById('les-steps').value.split('\n').map(s => s.trim()).filter(Boolean) };
+  } else if (type === 'challenge') {
+    return { prompt: document.getElementById('les-prompt').value.trim(), hint: document.getElementById('les-hint').value.trim() };
+  } else if (type === 'quiz') {
+    try { return { questions: JSON.parse(document.getElementById('les-questions').value) }; }
+    catch { toast('Invalid JSON in quiz questions', 'error'); return null; }
+  }
+  return {};
+}
+
+async function saveLesson() {
+  const title = document.getElementById('les-title').value.trim();
+  const type  = document.getElementById('les-type').value;
+  if (!title) return toast('Lesson title required', 'error');
+
+  const content = buildLessonContent();
+  if (!content) return;
+
+  const mod = (activeKit.modules || []).find(m => m.id === activeModuleId);
+  const order = activeLessonId ? undefined : (mod.lessons || []).length + 1;
+
+  try {
+    let res;
+    if (activeLessonId) {
+      res = await fetch(API + '/kits/lessons/' + activeLessonId, {
+        method: 'PATCH', headers: H(), body: JSON.stringify({ title, type, content })
+      });
+    } else {
+      res = await fetch(API + '/kits/modules/' + activeModuleId + '/lessons', {
+        method: 'POST', headers: H(), body: JSON.stringify({ title, type, content, order })
+      });
+    }
+    if (!res.ok) { const e = await res.json(); return toast(e.error || 'Failed', 'error'); }
+    toast('Lesson saved ✓');
+    closeLessonModal();
+    await selectKit(activeKit.id);
+    switchTab(document.querySelectorAll('.tab')[1], 'tab-tutorial');
+  } catch (e) {
+    toast('Save failed', 'error');
+  }
+}
+
+async function deleteLesson(lessonId, moduleId) {
+  if (!confirm('Delete this lesson?')) return;
+  try {
+    await fetch(API + '/kits/lessons/' + lessonId, { method: 'DELETE', headers: H() });
+    toast('Lesson deleted');
+    await selectKit(activeKit.id);
+    switchTab(document.querySelectorAll('.tab')[1], 'tab-tutorial');
+  } catch (e) {
+    toast('Delete failed', 'error');
+  }
+}
+
+// ── INIT ──
+if (!token) {
+  document.body.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;flex-direction:column;gap:12px;">
+    <div style="font-size:32px">🔒</div>
+    <div>Please <a href="index.html">sign in</a> as admin first</div>
+  </div>`;
+} else {
+  loadKits();
+}
+</script>
+</body>
+</html>
