@@ -1,7 +1,13 @@
-
-// prisma/seed.js
+// prisma/seed.js — run once: node prisma/seed.js
 require('dotenv').config();
-const prisma = require('../backend/prisma');
+
+const { PrismaClient } = require('@prisma/client');
+const { PrismaPg }     = require('@prisma/adapter-pg');
+const { Pool }         = require('pg');
+
+const pool    = new Pool({ connectionString: process.env.DATABASE_URL });
+const adapter = new PrismaPg(pool);
+const prisma  = new PrismaClient({ adapter, log: ['error', 'warn'] });
 
 const KITS = [
   {
@@ -29,34 +35,34 @@ const KITS = [
       {
         title: 'Module 1 — Electronics basics', order: 1,
         lessons: [
-          { type:'concept',  title:'What is a circuit?',          order:1, content:JSON.stringify({ body:["A circuit is a loop that electricity flows around. For current to flow the loop must be complete.","Every circuit needs a power source, a path (wires), and something that uses the electricity.","If the loop is broken the circuit is open and nothing happens."] }) },
-          { type:'demo',     title:'Wiring your first LED',       order:2, content:JSON.stringify({ videoUrl:'', body:"Watch how to connect an LED to your breadboard. Pay attention to the longer leg (positive) and the resistor." }) },
-          { type:'guided',   title:'Build: Traffic light circuit',order:3, content:JSON.stringify({ steps:["Place red, yellow and green LEDs on your breadboard.","Connect the longer leg of each LED to its own row.","Add a 220-ohm resistor in series with each LED's shorter leg.","Connect the ground rail to Arduino GND pin.","Connect each resistor to digital pins 8, 9 and 10.","Upload code that turns each LED on in sequence."] }) },
-          { type:'quiz',     title:'Circuits quiz',               order:4, content:JSON.stringify({ questions:[
+          { type:'concept', title:'What is a circuit?', order:1, content:JSON.stringify({ body:["A circuit is a loop that electricity flows around. For current to flow the loop must be complete.","Every circuit needs a power source, a path (wires), and something that uses the electricity.","If the loop is broken the circuit is open and nothing happens."] }) },
+          { type:'demo',    title:'Wiring your first LED', order:2, content:JSON.stringify({ videoUrl:'', body:"Watch how to connect an LED to your breadboard. Pay attention to the longer leg (positive) and the resistor." }) },
+          { type:'guided',  title:'Build: Traffic light circuit', order:3, content:JSON.stringify({ steps:["Place red, yellow and green LEDs on your breadboard.","Connect the longer leg of each LED to its own row.","Add a 220-ohm resistor in series with each LED's shorter leg.","Connect the ground rail to Arduino GND pin.","Connect each resistor to digital pins 8, 9 and 10.","Upload code that turns each LED on in sequence."] }) },
+          { type:'quiz',    title:'Circuits quiz', order:4, content:JSON.stringify({ questions:[
             { q:"What happens if a circuit has a gap?", options:["Current flows faster","Nothing — circuit is open","LED gets brighter","Battery charges"], answer:1 },
-            { q:"Why add a resistor with an LED?",      options:["Make it brighter","Change colour","Protect from too much current","It does nothing"], answer:2 },
-            { q:"Which leg of LED is positive?",        options:["Anode","Cathode","Both same","Depends on colour"], answer:0 },
+            { q:"Why add a resistor with an LED?", options:["Make it brighter","Change colour","Protect from too much current","It does nothing"], answer:2 },
+            { q:"Which leg of LED is positive?", options:["Anode","Cathode","Both same","Depends on colour"], answer:0 },
           ]}) },
         ]
       },
       {
         title: 'Module 2 — Your first Arduino program', order: 2,
         lessons: [
-          { type:'concept',   title:'What is a microcontroller?',          order:1, content:JSON.stringify({ body:["Coming soon."] }) },
-          { type:'demo',      title:'Uploading code with Arduino IDE',     order:2, content:JSON.stringify({ videoUrl:'', body:"Coming soon." }) },
-          { type:'guided',    title:'Build: Blinking name badge',          order:3, content:JSON.stringify({ steps:["Coming soon."] }) },
-          { type:'challenge', title:'Make the badge respond to a button',  order:4, content:JSON.stringify({ prompt:"Challenge coming soon.", hint:"" }) },
-          { type:'quiz',      title:'Arduino basics quiz',                 order:5, content:JSON.stringify({ questions:[{ q:"Coming soon", options:["A","B","C","D"], answer:0 }] }) },
+          { type:'concept',   title:'What is a microcontroller?',         order:1, content:JSON.stringify({ body:["Coming soon."] }) },
+          { type:'demo',      title:'Uploading code with Arduino IDE',    order:2, content:JSON.stringify({ videoUrl:'', body:"Coming soon." }) },
+          { type:'guided',    title:'Build: Blinking name badge',         order:3, content:JSON.stringify({ steps:["Coming soon."] }) },
+          { type:'challenge', title:'Make the badge respond to a button', order:4, content:JSON.stringify({ prompt:"Challenge coming soon.", hint:"" }) },
+          { type:'quiz',      title:'Arduino basics quiz',                order:5, content:JSON.stringify({ questions:[{ q:"Coming soon", options:["A","B","C","D"], answer:0 }] }) },
         ]
       },
       {
         title: 'Module 3 — Sensors & final project', order: 3,
         lessons: [
-          { type:'concept',   title:'How sensors read the world',             order:1, content:JSON.stringify({ body:["Coming soon."] }) },
-          { type:'demo',      title:'Reading temperature & light values',     order:2, content:JSON.stringify({ videoUrl:'', body:"Coming soon." }) },
-          { type:'guided',    title:'Build: Smart room (auto light + buzzer)',order:3, content:JSON.stringify({ steps:["Coming soon."] }) },
-          { type:'challenge', title:'Add your own sensor to the build',       order:4, content:JSON.stringify({ prompt:"Coming soon.", hint:"" }) },
-          { type:'quiz',      title:'Final project quiz',                     order:5, content:JSON.stringify({ questions:[{ q:"Coming soon", options:["A","B","C","D"], answer:0 }] }) },
+          { type:'concept',   title:'How sensors read the world',              order:1, content:JSON.stringify({ body:["Coming soon."] }) },
+          { type:'demo',      title:'Reading temperature & light values',      order:2, content:JSON.stringify({ videoUrl:'', body:"Coming soon." }) },
+          { type:'guided',    title:'Build: Smart room (auto light + buzzer)', order:3, content:JSON.stringify({ steps:["Coming soon."] }) },
+          { type:'challenge', title:'Add your own sensor to the build',        order:4, content:JSON.stringify({ prompt:"Coming soon.", hint:"" }) },
+          { type:'quiz',      title:'Final project quiz',                      order:5, content:JSON.stringify({ questions:[{ q:"Coming soon", options:["A","B","C","D"], answer:0 }] }) },
         ]
       },
     ]
@@ -130,9 +136,9 @@ const KITS = [
     pills:     JSON.stringify([{ num:'10', label:'Projects' }, { num:'60', label:'Hrs of Learning' }, { num:'40+', label:'Parts in Kit' }]),
     checklist: JSON.stringify(['Raspberry Pi 4','AI camera module','4WD robot chassis','Offline AI capable','Capstone project','Certificate']),
     features:  JSON.stringify([
-      { icon:'🧠', title:'Train your own AI',  desc:'Build and train image classifiers using your own datasets.' },
-      { icon:'👁️', title:'Computer vision',    desc:'Detect faces, objects and motion in real time using OpenCV.' },
-      { icon:'🚗', title:'Autonomous robot',   desc:'Build a maze-solving, obstacle-avoiding bot.' },
+      { icon:'🧠', title:'Train your own AI', desc:'Build and train image classifiers using your own datasets.' },
+      { icon:'👁️', title:'Computer vision',   desc:'Detect faces, objects and motion in real time using OpenCV.' },
+      { icon:'🚗', title:'Autonomous robot',  desc:'Build a maze-solving, obstacle-avoiding bot.' },
     ]),
     boxItems: JSON.stringify(['Raspberry Pi 4','AI camera module','4WD chassis','Ultrasonic sensor','Gyro sensor','Battery pack']),
     modules: [
