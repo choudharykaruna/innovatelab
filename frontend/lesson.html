@@ -4,25 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson — InnovateLab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="css/style.css" as="style">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --accent:#2196f3; --accent-2:#1565c0; --accent-glow:rgba(33,150,243,.12);
-  --ink:#0a0a0f; --muted:#64748b; --border:#e8f4fd; --border-2:#d0e8f8;
-  --surface:#f0f8ff; --surface-2:#f6f9fc; --green:#22c55e; --green-dim:rgba(34,197,94,.12);
-  --red:#ef4444; --red-dim:rgba(239,68,68,.1);
-}
-*{box-sizing:border-box;}
-body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;}
-h1,h2,h3{font-family:'Syne',sans-serif;}
-
-/* TOP BAR */
+:root{--accent:#2196f3;--accent-2:#1565c0;--accent-glow:rgba(33,150,243,.12);--ink:#0a0a0f;--muted:#64748b;--border:#e8f4fd;--border-2:#d0e8f8;--surface:#f0f8ff;--surface-2:#f6f9fc;--green:#22c55e;--green-dim:rgba(34,197,94,.12);--red:#ef4444;--red-dim:rgba(239,68,68,.1);}
+*{box-sizing:border-box;}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;}h1,h2,h3{font-family:'Syne',sans-serif;}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:10;gap:16px;}
 .topbar-left{display:flex;align-items:center;gap:14px;min-width:0;}
 .logo{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;flex-shrink:0;}
@@ -33,82 +19,47 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
 .progress-fill{height:100%;background:var(--accent);border-radius:100px;transition:width .3s;}
 .progress-label{font-size:12px;font-weight:700;color:var(--accent-2);white-space:nowrap;}
 .back-link{font-size:13px;color:var(--muted);text-decoration:none;flex-shrink:0;}
-
-/* LAYOUT */
 .layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 61px);}
-
-/* SIDEBAR */
 .sidebar{border-right:1px solid var(--border);background:var(--surface-2);overflow-y:auto;max-height:calc(100vh - 61px);}
 .sidebar-module{border-bottom:1px solid var(--border);}
 .sidebar-module-head{padding:16px 20px;font-size:13px;font-weight:700;color:var(--ink);}
-.sidebar-lesson{display:flex;align-items:center;gap:10px;padding:11px 20px 11px 36px;font-size:13px;color:var(--muted);cursor:pointer;text-decoration:none;transition:.15s;border-left:3px solid transparent;}
+.sidebar-lesson{display:flex;align-items:center;gap:10px;padding:11px 20px 11px 36px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:1px solid var(--border);transition:.15s;border-left:3px solid transparent;text-decoration:none;}
 .sidebar-lesson:hover{background:#fff;}
 .sidebar-lesson.active{background:#fff;color:var(--ink);font-weight:700;border-left-color:var(--accent);}
 .sidebar-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;}
 .sidebar-check.done{background:var(--green);border-color:var(--green);}
-.sidebar-type-icon{font-size:13px;flex-shrink:0;}
-
-/* MAIN */
 .main{padding:40px 48px;max-width:760px;}
 .lesson-eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
 .lesson-title{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin:0 0 28px;line-height:1.2;}
-
-/* CONCEPT */
 .concept-body p{font-size:16px;line-height:1.85;color:#374151;margin:0 0 16px;}
-
-/* DEMO */
 .video-box{width:100%;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.video-box iframe{width:100%;height:100%;border:none;border-radius:16px;}
 .video-box .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);}
 .demo-body{font-size:15px;line-height:1.8;color:var(--muted);}
-
-/* GUIDED / STEPS */
 .step-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
 .step-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
 .step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .step-text{font-size:15px;line-height:1.7;color:#374151;padding-top:3px;}
-
-/* CHALLENGE */
 .challenge-box{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px;}
-.challenge-box h3{font-size:15px;margin:0 0 8px;}
-.challenge-box p{font-size:15px;line-height:1.8;color:#374151;margin:0;}
+.challenge-box h3{font-size:15px;margin:0 0 8px;}.challenge-box p{font-size:15px;line-height:1.8;color:#374151;margin:0;}
 .hint-toggle{font-size:13px;color:var(--accent);cursor:pointer;font-weight:700;margin-top:12px;display:inline-block;}
-.hint-text{font-size:14px;color:var(--muted);margin-top:8px;display:none;}
-.hint-text.show{display:block;}
-
-/* QUIZ */
-.quiz-q{margin-bottom:24px;}
-.quiz-q-text{font-size:15px;font-weight:700;margin-bottom:12px;}
+.hint-text{font-size:14px;color:var(--muted);margin-top:8px;display:none;}.hint-text.show{display:block;}
+.quiz-q{margin-bottom:24px;}.quiz-q-text{font-size:15px;font-weight:700;margin-bottom:12px;}
 .quiz-option{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1.5px solid var(--border-2);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:14px;transition:.15s;}
-.quiz-option:hover{background:var(--surface);}
-.quiz-option.selected{border-color:var(--accent);background:var(--surface);}
-.quiz-option.correct{border-color:var(--green);background:var(--green-dim);}
-.quiz-option.incorrect{border-color:var(--red);background:var(--red-dim);}
-.quiz-result{padding:16px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--border-2);font-size:14px;font-weight:700;margin-top:20px;display:none;}
-.quiz-result.show{display:block;}
-
-/* FOOTER NAV */
+.quiz-option:hover{background:var(--surface);}.quiz-option.selected{border-color:var(--accent);background:var(--surface);}
+.quiz-option.correct{border-color:var(--green);background:var(--green-dim);}.quiz-option.incorrect{border-color:var(--red);background:var(--red-dim);}
+.quiz-result{padding:16px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--border-2);font-size:14px;font-weight:700;margin-top:20px;display:none;}.quiz-result.show{display:block;}
 .lesson-footer{display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid var(--border);gap:12px;flex-wrap:wrap;}
 .btn-nav{padding:12px 24px;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--border-2);background:#fff;color:var(--ink);text-decoration:none;transition:.15s;}
-.btn-nav:hover{background:var(--surface);}
-.btn-nav.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-.btn-nav.primary:hover{background:var(--accent-2);}
-.btn-nav[disabled]{opacity:.4;pointer-events:none;}
-.btn-complete{padding:12px 24px;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;background:var(--green);color:#fff;transition:.15s;}
-.btn-complete:hover{background:#16a34a;}
-.btn-complete.done{background:var(--surface-2);color:var(--green);border:1.5px solid var(--green);}
-
-/* RESPONSIVE */
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr;}
-  .sidebar{max-height:none;border-right:none;border-bottom:1px solid var(--border);}
-  .main{padding:28px 20px;max-width:none;}
-  .progress-wrap{display:none;}
-}
+.btn-nav:hover{background:var(--surface);}.btn-nav.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-nav.primary:hover{background:var(--accent-2);}.btn-nav[disabled]{opacity:.4;pointer-events:none;}
+.btn-complete{padding:12px 24px;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;background:var(--green);color:#fff;}
+.btn-complete:hover{background:#16a34a;}.btn-complete.done{background:var(--surface-2);color:var(--green);border:1.5px solid var(--green);}
+.page-loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:14px;padding:40px;}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}.sidebar{max-height:none;border-right:none;border-bottom:1px solid var(--border);}.main{padding:28px 20px;max-width:none;}.progress-wrap{display:none;}}
 </style>
 </head>
 <body>
-
-<!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-left">
     <a href="index.html" class="logo"><div class="logo-dot"></div>InnovateLab</a>
@@ -116,87 +67,62 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
   </div>
   <div class="progress-wrap">
     <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-    <span class="progress-label" id="progress-label">0%</span>
+    <span class="progress-label" id="progress-label">0% complete</span>
   </div>
-  <a href="product.html" class="back-link" id="back-link">← Back to kit</a>
+  <a href="kits.html" class="back-link" id="back-link">← Back to kit</a>
 </div>
-
 <div class="layout">
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar"></aside>
-
-  <!-- MAIN -->
-  <main class="main" id="main-content"></main>
+  <aside class="sidebar" id="sidebar"><div class="page-loading">Loading…</div></aside>
+  <main class="main" id="main-content"><div class="page-loading">Loading lesson…</div></main>
 </div>
-
-<script src="js/kits-data.js"></script>
 <script>
-const params = new URLSearchParams(window.location.search);
-const kitId = params.get('kit') || 'explorer';
-let modIdx = parseInt(params.get('module') || '0', 10);
-let lesIdx = parseInt(params.get('lesson') || '0', 10);
+const API=(window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1')?'http://localhost:4000/api':'https://innovatelab.onrender.com/api';
+const LESSON_ICON={concept:'📖',demo:'🎥',guided:'🔨',challenge:'💪',quiz:'✅'};
+const LESSON_LABEL={concept:'Concept',demo:'Demo video',guided:'Guided build',challenge:'Challenge build',quiz:'Quiz'};
 
-const kit = KITS[kitId] || KITS.explorer;
-const tutorial = kit.tutorial || [];
+const params=new URLSearchParams(window.location.search);
+const kitId=params.get('kit');
+let modIdx=parseInt(params.get('module')||'0',10);
+let lesIdx=parseInt(params.get('lesson')||'0',10);
 
-// Flatten lessons for prev/next navigation
-const flat = [];
-tutorial.forEach((mod, mi) => mod.lessons.forEach((les, li) => flat.push({ mi, li, mod, les })));
+let kit=null;
+let flat=[];
 
-// ── PROGRESS (stored per kit in localStorage) ──
-const STORAGE_KEY = 'lessonProgress_' + kitId;
-function getProgress() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-  catch (e) { return {}; }
-}
-function setProgress(p) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
-}
-function isDone(mi, li) {
-  return !!getProgress()[mi + '-' + li];
-}
-function markDone(mi, li) {
-  const p = getProgress();
-  p[mi + '-' + li] = true;
-  setProgress(p);
-}
+// Progress stored per kit in localStorage
+const PROG_KEY='lessonProgress_'+kitId;
+function getProgress(){try{return JSON.parse(localStorage.getItem(PROG_KEY))||{};}catch{return {};}}
+function isDone(lessonId){return !!getProgress()[lessonId];}
+function markDone(lessonId){const p=getProgress();p[lessonId]=true;localStorage.setItem(PROG_KEY,JSON.stringify(p));}
 
-// ── FALLBACK CONTENT for lessons without explicit `content` ──
-function fallbackContent(lesson) {
-  switch (lesson.type) {
-    case 'concept':
-      return { body: [
-        `This concept covers "${lesson.title}". Full written content for this lesson is coming soon — for now, watch the related demo video and try the build below to get a feel for it.`
-      ]};
-    case 'demo':
-      return { videoUrl: '', body: `A trainer-led video walkthrough of "${lesson.title}" will appear here.` };
-    case 'guided':
-      return { steps: [
-        'Gather the parts listed for this kit.',
-        `Follow along to complete: ${lesson.title}.`,
-        'Test your build and make sure everything works as expected.'
-      ]};
-    case 'challenge':
-      return { prompt: `Now try it yourself: ${lesson.title}. Use what you learned in the previous lessons — no step-by-step hints this time.`, hint: 'Re-watch the guided build lesson if you get stuck.' };
-    case 'quiz':
-      return { questions: [
-        { q: `Quick check — what was the main goal of "${lesson.title}"?`, options: ['To understand the topic', 'To skip ahead', 'To break the kit', 'None of the above'], answer: 0 }
-      ]};
-    default:
-      return {};
-  }
+async function init(){
+  if(!kitId){document.getElementById('main-content').innerHTML='<div class="page-loading">No kit specified. <a href="kits.html">Browse kits →</a></div>';return;}
+  try{
+    const res=await fetch(API+'/kits/'+kitId);
+    if(!res.ok)throw new Error('Not found');
+    kit=await res.json();
+    document.title=kit.title+' — InnovateLab';
+    document.getElementById('topbar-kit-name').textContent=kit.title+' — Build & learn';
+    document.getElementById('back-link').href='product.html?id='+kitId;
+
+    // Flatten all lessons for prev/next
+    flat=[];
+    (kit.modules||[]).forEach((mod,mi)=>(mod.lessons||[]).forEach((les,li)=>flat.push({mi,li,mod,les})));
+
+    if(!kit.modules?.[modIdx]?.lessons?.[lesIdx]){modIdx=0;lesIdx=0;}
+    renderSidebar();
+    renderProgress();
+    renderLesson();
+  }catch(e){document.getElementById('main-content').innerHTML='<div class="page-loading">Failed to load. <a href="kits.html">Browse kits →</a></div>';}
 }
 
-// ── RENDER SIDEBAR ──
-function renderSidebar() {
-  const sb = document.getElementById('sidebar');
-  sb.innerHTML = tutorial.map((mod, mi) => `
+function renderSidebar(){
+  document.getElementById('sidebar').innerHTML=(kit.modules||[]).map((mod,mi)=>`
     <div class="sidebar-module">
       <div class="sidebar-module-head">${mod.title}</div>
-      ${mod.lessons.map((les, li) => `
-        <a class="sidebar-lesson ${mi === modIdx && li === lesIdx ? 'active' : ''}" href="lesson.html?kit=${kitId}&module=${mi}&lesson=${li}">
-          <span class="sidebar-check ${isDone(mi, li) ? 'done' : ''}">${isDone(mi, li) ? '✓' : ''}</span>
-          <span class="sidebar-type-icon">${LESSON_TYPE_ICON[les.type] || '•'}</span>
+      ${(mod.lessons||[]).map((les,li)=>`
+        <a class="sidebar-lesson ${mi===modIdx&&li===lesIdx?'active':''}" href="lesson.html?kit=${kitId}&module=${mi}&lesson=${li}">
+          <span class="sidebar-check ${isDone(les.id)?'done':''}">${isDone(les.id)?'✓':''}</span>
+          <span>${LESSON_ICON[les.type]||'•'}</span>
           <span>${les.title}</span>
         </a>
       `).join('')}
@@ -204,158 +130,93 @@ function renderSidebar() {
   `).join('');
 }
 
-// ── RENDER PROGRESS BAR ──
-function renderProgress() {
-  const total = flat.length;
-  const done = flat.filter(f => isDone(f.mi, f.li)).length;
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('progress-label').textContent = pct + '% complete';
+function renderProgress(){
+  const total=flat.length;
+  const done=flat.filter(f=>isDone(f.les.id)).length;
+  const pct=total?Math.round((done/total)*100):0;
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=pct+'% complete';
 }
 
-// ── RENDER MAIN LESSON ──
-function renderLesson() {
-  const mod = tutorial[modIdx];
-  const lesson = mod.lessons[lesIdx];
-  const content = lesson.content || fallbackContent(lesson);
-  const main = document.getElementById('main-content');
+function renderLesson(){
+  const mod=kit.modules[modIdx];
+  const lesson=mod.lessons[lesIdx];
+  const c=lesson.content||{};
+  let bodyHtml='';
 
-  document.getElementById('topbar-kit-name').textContent = kit.title + ' — Build & learn';
-  document.getElementById('back-link').href = 'product.html?id=' + kitId;
-
-  let bodyHtml = '';
-
-  if (lesson.type === 'concept') {
-    bodyHtml = `<div class="concept-body">${content.body.map(p => `<p>${p}</p>`).join('')}</div>`;
+  if(lesson.type==='concept'){
+    bodyHtml=`<div class="concept-body">${(c.body||[]).map(p=>`<p>${p}</p>`).join('')}</div>`;
+  }else if(lesson.type==='demo'){
+    const videoHtml=c.videoUrl?`<iframe src="${c.videoUrl}" allowfullscreen></iframe>`:`<div class="play">▶</div>`;
+    bodyHtml=`<div class="video-box">${videoHtml}</div><p class="demo-body">${c.body||''}</p>`;
+  }else if(lesson.type==='guided'){
+    bodyHtml=`<ul class="step-list">${(c.steps||[]).map((s,i)=>`<li class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></li>`).join('')}</ul>`;
+  }else if(lesson.type==='challenge'){
+    bodyHtml=`<div class="challenge-box"><h3>Your challenge</h3><p>${c.prompt||''}</p>${c.hint?`<span class="hint-toggle" onclick="document.getElementById('hint-text').classList.toggle('show')">💡 Need a hint?</span><div class="hint-text" id="hint-text">${c.hint}</div>`:''}`;
+  }else if(lesson.type==='quiz'){
+    bodyHtml=`<div id="quiz-form">${(c.questions||[]).map((q,qi)=>`
+      <div class="quiz-q" data-qi="${qi}" data-answer="${q.answer}">
+        <div class="quiz-q-text">${qi+1}. ${q.q}</div>
+        ${(q.options||[]).map((opt,oi)=>`<div class="quiz-option" onclick="selectOption(${qi},${oi})" data-oi="${oi}">${opt}</div>`).join('')}
+      </div>`).join('')}
+      <button class="btn-complete" onclick="submitQuiz()" id="quiz-submit">Submit quiz</button>
+      <div class="quiz-result" id="quiz-result"></div>
+    </div>`;
   }
 
-  else if (lesson.type === 'demo') {
-    bodyHtml = `
-      <div class="video-box"><div class="play">▶</div></div>
-      <p class="demo-body">${content.body}</p>
-    `;
-  }
+  const flatIdx=flat.findIndex(f=>f.mi===modIdx&&f.li===lesIdx);
+  const prevF=flatIdx>0?flat[flatIdx-1]:null;
+  const nextF=flatIdx<flat.length-1?flat[flatIdx+1]:null;
 
-  else if (lesson.type === 'guided') {
-    bodyHtml = `
-      <ul class="step-list">
-        ${content.steps.map((s, i) => `
-          <li class="step-item">
-            <div class="step-num">${i + 1}</div>
-            <div class="step-text">${s}</div>
-          </li>
-        `).join('')}
-      </ul>
-    `;
-  }
-
-  else if (lesson.type === 'challenge') {
-    bodyHtml = `
-      <div class="challenge-box">
-        <h3>Your challenge</h3>
-        <p>${content.prompt}</p>
-        <span class="hint-toggle" onclick="document.getElementById('hint-text').classList.toggle('show')">💡 Need a hint?</span>
-        <div class="hint-text" id="hint-text">${content.hint || ''}</div>
-      </div>
-    `;
-  }
-
-  else if (lesson.type === 'quiz') {
-    bodyHtml = `
-      <div id="quiz-form">
-        ${content.questions.map((q, qi) => `
-          <div class="quiz-q" data-qi="${qi}" data-answer="${q.answer}">
-            <div class="quiz-q-text">${qi + 1}. ${q.q}</div>
-            ${q.options.map((opt, oi) => `
-              <div class="quiz-option" onclick="selectOption(${qi},${oi})" data-oi="${oi}">${opt}</div>
-            `).join('')}
-          </div>
-        `).join('')}
-        <button class="btn-complete" onclick="submitQuiz()" id="quiz-submit">Submit quiz</button>
-        <div class="quiz-result" id="quiz-result"></div>
-      </div>
-    `;
-  }
-
-  const typeLabel = LESSON_TYPE_LABEL[lesson.type] || lesson.type;
-  const typeIcon = LESSON_TYPE_ICON[lesson.type] || '';
-
-  main.innerHTML = `
-    <div class="lesson-eyebrow">${typeIcon} ${typeLabel} · ${mod.title}</div>
+  document.getElementById('main-content').innerHTML=`
+    <div class="lesson-eyebrow">${LESSON_ICON[lesson.type]||''} ${LESSON_LABEL[lesson.type]||lesson.type} · ${mod.title}</div>
     <h1 class="lesson-title">${lesson.title}</h1>
     ${bodyHtml}
     <div class="lesson-footer">
-      <a class="btn-nav" id="prev-btn" href="#">← Previous</a>
-      ${lesson.type === 'quiz' ? '' : `<button class="btn-complete ${isDone(modIdx, lesIdx) ? 'done' : ''}" id="complete-btn" onclick="completeLesson()">${isDone(modIdx, lesIdx) ? '✓ Completed' : 'Mark complete'}</button>`}
-      <a class="btn-nav primary" id="next-btn" href="#">Next →</a>
+      <a class="btn-nav ${prevF?'':'disabled'}" ${prevF?`href="lesson.html?kit=${kitId}&module=${prevF.mi}&lesson=${prevF.li}"`:'disabled'}>← Previous</a>
+      ${lesson.type!=='quiz'?`<button class="btn-complete ${isDone(lesson.id)?'done':''}" id="complete-btn" onclick="completeLesson('${lesson.id}')">${isDone(lesson.id)?'✓ Completed':'Mark complete'}</button>`:''}
+      ${nextF?`<a class="btn-nav primary" href="lesson.html?kit=${kitId}&module=${nextF.mi}&lesson=${nextF.li}">Next →</a>`:`<a class="btn-nav primary" href="product.html?id=${kitId}">🎉 Finish</a>`}
     </div>
   `;
-
-  // Prev/Next wiring
-  const flatIndex = flat.findIndex(f => f.mi === modIdx && f.li === lesIdx);
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
-
-  if (flatIndex > 0) {
-    const p = flat[flatIndex - 1];
-    prevBtn.href = `lesson.html?kit=${kitId}&module=${p.mi}&lesson=${p.li}`;
-  } else {
-    prevBtn.setAttribute('disabled', 'true');
-  }
-
-  if (flatIndex < flat.length - 1) {
-    const n = flat[flatIndex + 1];
-    nextBtn.href = `lesson.html?kit=${kitId}&module=${n.mi}&lesson=${n.li}`;
-  } else {
-    nextBtn.textContent = '🎉 Finish';
-    nextBtn.href = 'product.html?id=' + kitId;
-  }
 }
 
-function selectOption(qi, oi) {
-  const qDiv = document.querySelector(`.quiz-q[data-qi="${qi}"]`);
-  qDiv.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
-  qDiv.querySelector(`.quiz-option[data-oi="${oi}"]`).classList.add('selected');
+function selectOption(qi,oi){
+  document.querySelectorAll(`.quiz-q[data-qi="${qi}"] .quiz-option`).forEach(o=>o.classList.remove('selected'));
+  document.querySelector(`.quiz-q[data-qi="${qi}"] .quiz-option[data-oi="${oi}"]`).classList.add('selected');
 }
 
-function submitQuiz() {
-  const questions = document.querySelectorAll('.quiz-q');
-  let correct = 0;
-  questions.forEach(q => {
-    const answer = parseInt(q.dataset.answer, 10);
-    const selected = q.querySelector('.quiz-option.selected');
-    const options = q.querySelectorAll('.quiz-option');
-    options.forEach((o, oi) => {
-      if (oi === answer) o.classList.add('correct');
-      else if (selected && parseInt(o.dataset.oi, 10) === parseInt(selected.dataset.oi, 10) && oi !== answer) o.classList.add('incorrect');
+function submitQuiz(){
+  const questions=document.querySelectorAll('.quiz-q');
+  let correct=0;
+  questions.forEach(q=>{
+    const answer=parseInt(q.dataset.answer,10);
+    const selected=q.querySelector('.quiz-option.selected');
+    q.querySelectorAll('.quiz-option').forEach((o,oi)=>{
+      if(oi===answer)o.classList.add('correct');
+      else if(selected&&parseInt(o.dataset.oi,10)===parseInt(selected?.dataset.oi,10)&&oi!==answer)o.classList.add('incorrect');
     });
-    if (selected && parseInt(selected.dataset.oi, 10) === answer) correct++;
+    if(selected&&parseInt(selected.dataset.oi,10)===answer)correct++;
   });
-  const result = document.getElementById('quiz-result');
-  result.textContent = `You got ${correct} out of ${questions.length} correct.`;
-  result.classList.add('show');
-  document.getElementById('quiz-submit').setAttribute('disabled', 'true');
-  document.getElementById('quiz-submit').style.opacity = '0.5';
-
-  markDone(modIdx, lesIdx);
+  const res=document.getElementById('quiz-result');
+  res.textContent=`You got ${correct} out of ${questions.length} correct!`;
+  res.classList.add('show');
+  document.getElementById('quiz-submit').disabled=true;
+  document.getElementById('quiz-submit').style.opacity='0.5';
+  const lesson=kit.modules[modIdx].lessons[lesIdx];
+  markDone(lesson.id);
   renderSidebar();
   renderProgress();
 }
 
-function completeLesson() {
-  markDone(modIdx, lesIdx);
+function completeLesson(lessonId){
+  markDone(lessonId);
   renderSidebar();
   renderProgress();
-  const btn = document.getElementById('complete-btn');
-  btn.textContent = '✓ Completed';
-  btn.classList.add('done');
+  const btn=document.getElementById('complete-btn');
+  if(btn){btn.textContent='✓ Completed';btn.classList.add('done');}
 }
 
-// ── INIT ──
-if (!tutorial[modIdx] || !tutorial[modIdx].lessons[lesIdx]) { modIdx = 0; lesIdx = 0; }
-renderSidebar();
-renderProgress();
-renderLesson();
+init();
 </script>
 </body>
 </html>

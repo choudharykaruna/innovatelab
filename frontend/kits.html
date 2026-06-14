@@ -127,51 +127,71 @@ h1,h2,h3{font-family:'Syne',sans-serif;}
   </div>
 </section>
 
-<script src="js/kits-data.js"></script>
 <script>
-const grid = document.getElementById('kit-grid');
-const sidebar = document.getElementById('cat-sidebar');
+const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:4000/api'
+  : 'https://innovatelab.onrender.com/api';
 
-function countForCategory(catId) {
-  if (catId === 'all') return Object.keys(KITS).length;
-  return Object.values(KITS).filter(k => k.category === catId).length;
+const CATEGORIES = [
+  { id:'all',       label:'All Kits',       icon:'🧰' },
+  { id:'explorer',  label:'Explorer Tier',  icon:'🔰' },
+  { id:'builder',   label:'Builder Tier',   icon:'🤖' },
+  { id:'innovator', label:'Innovator Tier', icon:'🧠' },
+];
+
+let allKits = [];
+let activeCat = new URLSearchParams(window.location.search).get('cat') || 'all';
+
+async function loadKits() {
+  try {
+    const res = await fetch(API + '/kits');
+    allKits = await res.json();
+    renderSidebar();
+    renderGrid();
+  } catch (e) {
+    document.getElementById('kit-grid').innerHTML =
+      '<div class="empty-state">Failed to load kits — please try again.</div>';
+  }
 }
 
-function renderSidebar(activeCat) {
-  const buttons = CATEGORIES.map(cat => `
-    <button class="cat-item ${cat.id === activeCat ? 'active' : ''}" data-cat="${cat.id}">
-      <span class="cat-icon">${cat.icon}</span>
-      <span>${cat.label}</span>
-      <span class="cat-count">${countForCategory(cat.id)}</span>
-    </button>
-  `).join('');
-  sidebar.innerHTML = `<div class="cat-sidebar-label">Categories</div>${buttons}`;
-
-  sidebar.querySelectorAll('.cat-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.cat;
-      renderSidebar(cat);
-      renderGrid(cat);
-      const url = new URL(window.location);
-      if (cat === 'all') url.searchParams.delete('cat');
-      else url.searchParams.set('cat', cat);
-      history.replaceState(null, '', url);
-    });
-  });
+function countForCat(catId) {
+  if (catId === 'all') return allKits.length;
+  return allKits.filter(k => k.category === catId).length;
 }
 
-function renderGrid(activeCat) {
-  const entries = Object.entries(KITS).filter(([id, kit]) =>
-    activeCat === 'all' || kit.category === activeCat
-  );
+function renderSidebar() {
+  const sidebar = document.getElementById('cat-sidebar');
+  sidebar.innerHTML = '<div class="cat-sidebar-label">Categories</div>' +
+    CATEGORIES.map(cat => `
+      <button class="cat-item ${cat.id === activeCat ? 'active' : ''}" onclick="selectCat('${cat.id}')">
+        <span class="cat-icon">${cat.icon}</span>
+        <span>${cat.label}</span>
+        <span class="cat-count">${countForCat(cat.id)}</span>
+      </button>
+    `).join('');
+}
 
-  if (entries.length === 0) {
-    grid.innerHTML = `<div class="empty-state">No kits in this category yet — check back soon.</div>`;
+function selectCat(catId) {
+  activeCat = catId;
+  renderSidebar();
+  renderGrid();
+  const url = new URL(window.location);
+  if (catId === 'all') url.searchParams.delete('cat');
+  else url.searchParams.set('cat', catId);
+  history.replaceState(null, '', url);
+}
+
+function renderGrid() {
+  const grid = document.getElementById('kit-grid');
+  const filtered = activeCat === 'all' ? allKits : allKits.filter(k => k.category === activeCat);
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state">No kits in this category yet — check back soon.</div>';
     return;
   }
 
-  grid.innerHTML = entries.map(([id, kit]) => `
-    <a class="kit-card" href="product.html?id=${id}">
+  grid.innerHTML = filtered.map(kit => `
+    <a class="kit-card" href="product.html?id=${kit.id}">
       <div class="kit-card-top">
         <div class="kit-card-icon">${kit.icon}</div>
         <div class="kit-tier-tag">${kit.eyebrow}</div>
@@ -182,11 +202,11 @@ function renderGrid(activeCat) {
       <div class="kit-card-prices">
         <div class="kit-price-block">
           <span class="label">Buy</span>
-          <span class="value">${kit.priceBuy}</span>
+          <span class="value">₹${kit.priceBuy.toLocaleString()}</span>
         </div>
         <div class="kit-price-block">
           <span class="label">Rent from</span>
-          <span class="value">${kit.priceRent}</span>
+          <span class="value">₹${kit.priceRent.toLocaleString()}</span>
         </div>
         <div class="kit-card-arrow">→</div>
       </div>
@@ -194,11 +214,7 @@ function renderGrid(activeCat) {
   `).join('');
 }
 
-// ── INIT ──
-const params = new URLSearchParams(window.location.search);
-const initialCat = params.get('cat') || 'all';
-renderSidebar(initialCat);
-renderGrid(initialCat);
+loadKits();
 </script>
 
 </body>
