@@ -1,8 +1,7 @@
-// prisma/seed.js — run once: node prisma/seed.js
-require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+// prisma/seed.js
+require('dotenv').config();
+const prisma = require('../backend/prisma');
 
 const KITS = [
   {
