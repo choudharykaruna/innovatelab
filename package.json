@@ -2,8 +2,8 @@
   "name": "innovatelab",
   "version": "1.0.0",
   "prisma": {
-  "schema": "prisma/schema.prisma"
-},
+    "schema": "prisma/schema.prisma"
+  },
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

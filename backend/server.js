@@ -67,6 +67,7 @@ app.use('/api/reviews',     require('./routes/review'));
 app.use('/api/reset',       require('./routes/resetpassword'));
 app.use('/api/events', eventsRouter);
 app.use('/api/activity', activityRouter);
+app.use('/api/kits', require('./routes/kits'));
 // ── Health Check ─────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({

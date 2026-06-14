@@ -35,6 +35,9 @@ model User {
   discussions    Discussion[]
   deviceRequests DeviceRequest[]
   activityLogs ActivityLog[]
+  kitProgress KitProgress[]
+  kitOrders   KitOrder[]
+
 }
 
 enum Role {
@@ -231,4 +234,84 @@ model ActivityLog {
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+model Kit {
+  id          String   @id @default(cuid())
+  category    String   @default("explorer") // explorer | builder | innovator | bots | mini | boards | sensors | accessories
+  icon        String   @default("🔰")
+  eyebrow     String   @default("")
+  title       String
+  subtitle    String   @default("")
+  desc        String   @default("")
+  image       String   @default("")
+  rating      Float    @default(4.5)
+  priceBuy    Int      @default(0)
+  priceRent   Int      @default(0)
+  pills       String   @default("[]")  // JSON: [{ num, label }]
+  checklist   String   @default("[]")  // JSON: [string]
+  features    String   @default("[]")  // JSON: [{ icon, title, desc }]
+  boxItems    String   @default("[]")  // JSON: [string]
+  isPublished Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  modules KitModule[]
+  orders  KitOrder[]
+}
+
+model KitModule {
+  id        String   @id @default(cuid())
+  kitId     String
+  title     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  kit     Kit         @relation(fields: [kitId], references: [id], onDelete: Cascade)
+  lessons KitLesson[]
+}
+
+model KitLesson {
+  id        String   @id @default(cuid())
+  moduleId  String
+  type      String   @default("concept") // concept | demo | guided | challenge | quiz
+  title     String
+  content   String   @default("{}")      // JSON, shape depends on type
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  module   KitModule     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress KitProgress[]
+}
+
+model KitProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  kitLessonId String
+  completed   Boolean  @default(true)
+  completedAt DateTime @default(now())
+
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson KitLesson @relation(fields: [kitLessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kitLessonId])
+}
+
+model KitOrder {
+  id         String    @id @default(cuid())
+  userId     String
+  kitId      String
+  type       String    @default("buy")     // buy | rent
+  status     String    @default("pending") // pending | paid | shipped | returned
+  paidAmount Float     @default(0)
+  paymentId  String    @default("")
+  orderId    String    @default("")
+  shippedAt  DateTime?
+  returnAt   DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kit  Kit  @relation(fields: [kitId], references: [id], onDelete: Cascade)
 }
