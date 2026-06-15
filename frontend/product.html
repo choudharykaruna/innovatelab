@@ -81,6 +81,7 @@
 .page-loading{display:flex;align-items:center;justify-content:center;min-height:60vh;font-size:14px;color:var(--muted);}
 @media(max-width:900px){.hero-grid,.box-grid,.explore-grid,.videos-grid,.contact-grid{grid-template-columns:1fr;}.features-grid{grid-template-columns:1fr;}.related-grid{grid-template-columns:repeat(2,1fr);}.hero-img{order:-1;}.box-right{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:600px){.checklist{grid-template-columns:1fr;}.related-grid{grid-template-columns:1fr 1fr;}.box-right{grid-template-columns:repeat(2,1fr);}}
+.locked-lesson { cursor: not-allowed; opacity: 0.6; }
 </style>
 </head>
 <body>
@@ -156,9 +157,14 @@ function renderKit(kit) {
         ${(kit.modules || []).map((mod, mi) => `
           <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
             ${(mod.lessons || []).map((l, li) => `
-              <a class="tutorial-lesson" href="lesson.html?kit=${kit.id}&module=${mi}&lesson=${li}">
-                <span>${LESSON_ICON[l.type] || '•'}</span>${l.title}<span class="type">${LESSON_LABEL[l.type] || l.type}</span>
-              </a>`).join('')}
+              <span class="tutorial-lesson locked-lesson"
+  data-mi="${mi}" data-li="${li}"
+  data-title="${l.title}"
+  data-type="${LESSON_LABEL[l.type] || l.type}"
+  data-icon="${LESSON_ICON[l.type] || '•'}"
+  onclick="showLockMessage()">
+  🔒 ${l.title}<span class="type">${LESSON_LABEL[l.type] || l.type}</span>
+</span>`).join('')}
           </div></div>`).join('')}
       </div>
       <div class="tutorial-unlock" id="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
@@ -293,26 +299,38 @@ async function checkAccess() {
       headers: { Authorization: 'Bearer ' + token }
     });
     const data = await res.json();
+if (data.hasAccess) {
+  // Update buy button
+  const buyBtn = document.getElementById('btn-buy');
+  if (buyBtn) {
+    buyBtn.textContent      = '✓ Tutorial unlocked';
+    buyBtn.style.background = '#22c55e';
+    buyBtn.onclick          = () => window.location.href = `lesson.html?kit=${kitId}&module=0&lesson=0`;
+  }
+  // Hide rent button
+  const rentBtn = document.getElementById('btn-rent');
+  if (rentBtn) rentBtn.style.display = 'none';
 
-    if (data.hasAccess) {
-      // Update buy button
-      const buyBtn = document.getElementById('btn-buy');
-      if (buyBtn) {
-        buyBtn.textContent        = '✓ Tutorial unlocked';
-        buyBtn.style.background   = '#22c55e';
-        buyBtn.style.borderColor  = '#22c55e';
-        buyBtn.onclick            = () => window.location.href = `lesson.html?kit=${kitId}&module=0&lesson=0`;
-      }
-      // Hide rent button
-      const rentBtn = document.getElementById('btn-rent');
-      if (rentBtn) rentBtn.style.display = 'none';
+  // Update lock notice
+  const lockEl = document.getElementById('tutorial-unlock');
+  if (lockEl) {
+    lockEl.innerHTML = `✅ Tutorial unlocked — <a href="lesson.html?kit=${kitId}&module=0&lesson=0" style="color:var(--accent-2);font-weight:700;">Start learning →</a>`;
+  }
 
-      // Update lock notice
-      const lockEl = document.getElementById('tutorial-unlock');
-      if (lockEl) {
-        lockEl.innerHTML = `✅ Tutorial unlocked — <a href="lesson.html?kit=${kitId}&module=0&lesson=0" style="color:var(--accent-2);font-weight:700;">Start learning →</a>`;
-      }
-    }
+  // Unlock lesson pills — replace locked spans with clickable links
+  document.querySelectorAll('.locked-lesson').forEach(el => {
+    const mi = el.dataset.mi;
+    const li = el.dataset.li;
+    const title = el.dataset.title;
+    const type  = el.dataset.type;
+    const icon  = el.dataset.icon;
+    const link  = document.createElement('a');
+    link.className   = 'tutorial-lesson';
+    link.href        = `lesson.html?kit=${kitId}&module=${mi}&lesson=${li}`;
+    link.innerHTML   = `<span>${icon}</span>${title}<span class="type">${type}</span>`;
+    el.replaceWith(link);
+  });
+}
   } catch (e) {
     console.log('Access check skipped:', e.message);
   }
@@ -320,6 +338,10 @@ async function checkAccess() {
 
 // ── INIT ──────────────────────────────────────────────
 loadKit().then(() => checkAccess());
+
+function showLockMessage() {
+  alert('Please buy or rent this kit to access the tutorial.');
+}
 </script>
 </body>
 </html>
