@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 :root{--accent:#2196f3;--accent-2:#1565c0;--accent-glow:rgba(33,150,243,.12);--ink:#0a0a0f;--muted:#64748b;--border:#e8f4fd;--border-2:#d0e8f8;--surface:#f0f8ff;--surface-2:#f6f9fc;}
 *{box-sizing:border-box;}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;}h1,h2,h3{font-family:'Syne',sans-serif;}
@@ -26,9 +27,9 @@
 .hero-img{display:flex;align-items:center;justify-content:center;}
 .hero-img-placeholder{width:100%;max-width:480px;aspect-ratio:1;background:var(--surface);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:100px;}
 .cta-bar{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
-.btn-buy{padding:14px 32px;border-radius:12px;background:var(--accent);color:#fff;border:none;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.btn-buy{padding:14px 32px;border-radius:12px;background:var(--accent);color:#fff;border:none;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;}
 .btn-buy:hover{background:var(--accent-2);}
-.btn-rent{padding:14px 32px;border-radius:12px;background:#fff;color:var(--accent);border:1.5px solid var(--accent);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.btn-rent{padding:14px 32px;border-radius:12px;background:#fff;color:var(--accent);border:1.5px solid var(--accent);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;}
 .features{padding:56px 0;background:var(--surface-2);}.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .feature-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px;}
 .feature-icon{width:48px;height:48px;border-radius:14px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;}
@@ -88,61 +89,91 @@
   <a href="kits.html" style="font-size:14px;color:var(--muted);text-decoration:none;">← Back to all kits</a>
 </nav>
 <div id="page-content"><div class="page-loading">Loading kit…</div></div>
+
 <script>
-const API=(window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1')?'http://localhost:4000/api':'https://innovatelab.onrender.com/api';
-const LESSON_ICON={concept:'📖',demo:'🎥',guided:'🔨',challenge:'💪',quiz:'✅'};
-const LESSON_LABEL={concept:'Concept',demo:'Demo video',guided:'Guided build',challenge:'Challenge',quiz:'Quiz'};
-const kitId=new URLSearchParams(window.location.search).get('id');
-async function loadKit(){
-  if(!kitId){document.getElementById('page-content').innerHTML='<div class="page-loading">No kit selected. <a href="kits.html">Browse kits →</a></div>';return;}
-  try{
-    const [kitRes,allRes]=await Promise.all([fetch(API+'/kits/'+kitId),fetch(API+'/kits')]);
-    if(!kitRes.ok)throw new Error('Not found');
-    const kit=await kitRes.json();
-    const allKits=await allRes.json();
-    document.title=kit.title+' — InnovateLab';
+// ── CONFIG ────────────────────────────────────────────
+const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:4000/api'
+  : 'https://innovatelab.onrender.com/api';
+
+const LESSON_ICON  = { concept:'📖', demo:'🎥', guided:'🔨', challenge:'💪', quiz:'✅' };
+const LESSON_LABEL = { concept:'Concept', demo:'Demo video', guided:'Guided build', challenge:'Challenge', quiz:'Quiz' };
+const kitId = new URLSearchParams(window.location.search).get('id');
+
+// ── LOAD KIT ──────────────────────────────────────────
+async function loadKit() {
+  if (!kitId) {
+    document.getElementById('page-content').innerHTML = '<div class="page-loading">No kit selected. <a href="kits.html">Browse kits →</a></div>';
+    return;
+  }
+  try {
+    const [kitRes, allRes] = await Promise.all([fetch(API + '/kits/' + kitId), fetch(API + '/kits')]);
+    if (!kitRes.ok) throw new Error('Not found');
+    const kit     = await kitRes.json();
+    const allKits = await allRes.json();
+    document.title = kit.title + ' — InnovateLab';
     renderKit(kit);
-    renderRelated(kit,allKits);
-  }catch(e){document.getElementById('page-content').innerHTML='<div class="page-loading">Kit not found. <a href="kits.html">Browse kits →</a></div>';}
+    renderRelated(kit, allKits);
+  } catch (e) {
+    document.getElementById('page-content').innerHTML = '<div class="page-loading">Kit not found. <a href="kits.html">Browse kits →</a></div>';
+  }
 }
-function renderKit(kit){
-  document.getElementById('page-content').innerHTML=`
+
+// ── RENDER KIT ────────────────────────────────────────
+function renderKit(kit) {
+  document.getElementById('page-content').innerHTML = `
     <section class="hero"><div class="wrap"><div class="hero-grid"><div>
-      <div class="pills">${kit.pills.map(p=>`<div class="pill"><b>${p.num}</b> ${p.label}</div>`).join('')}</div>
+      <div class="pills">${kit.pills.map(p => `<div class="pill"><b>${p.num}</b> ${p.label}</div>`).join('')}</div>
       <div class="kit-eyebrow">${kit.eyebrow}</div>
       <h1 class="kit-title">${kit.title}</h1>
       <div class="kit-subtitle">${kit.subtitle}</div>
       <p class="kit-desc">${kit.desc}</p>
-      <div class="checklist">${kit.checklist.map(c=>`<div class="check-item"><div class="check-icon">✓</div>${c}</div>`).join('')}</div>
+      <div class="checklist">${kit.checklist.map(c => `<div class="check-item"><div class="check-icon">✓</div>${c}</div>`).join('')}</div>
       <div class="cta-bar">
-        <button class="btn-buy" onclick="alert()">Buy Kit — ₹${kit.priceBuy.toLocaleString()}</button>
-        <button class="btn-rent" onclick="alert()">Rent Kit — ₹${kit.priceRent.toLocaleString()}</button>
+        <button class="btn-buy" id="btn-buy" onclick="buyKit()">Buy Kit — ₹${kit.priceBuy.toLocaleString()}</button>
+        <button class="btn-rent" id="btn-rent" onclick="rentKit()">Rent Kit — ₹${kit.priceRent.toLocaleString()}</button>
       </div>
-    </div><div class="hero-img">${kit.image?`<img src="${kit.image}" alt="${kit.title}">`:`<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
+    </div>
+    <div class="hero-img">${kit.image ? `<img src="${kit.image}" alt="${kit.title}">` : `<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
     </div></div></section>
-    <section class="features"><div class="wrap"><div class="features-grid">${kit.features.map(f=>`<div class="feature-card"><div class="feature-icon">${f.icon}</div><h3>${f.title}</h3><p>${f.desc}</p></div>`).join('')}</div></div></section>
+
+    <section class="features"><div class="wrap"><div class="features-grid">
+      ${kit.features.map(f => `<div class="feature-card"><div class="feature-icon">${f.icon}</div><h3>${f.title}</h3><p>${f.desc}</p></div>`).join('')}
+    </div></div></section>
+
     <section class="box-section"><div class="wrap"><div class="box-grid">
       <div class="box-left"><h3>What's in the box</h3><p>A complete kit with hardware, sensors and modules for hands-on learning</p></div>
-      <div class="box-right">${kit.boxItems.map(item=>`<div class="box-item"><div class="box-item-img">📦</div><div class="box-item-name">${item}</div></div>`).join('')}</div>
+      <div class="box-right">${kit.boxItems.map(item => `<div class="box-item"><div class="box-item-img">📦</div><div class="box-item-name">${item}</div></div>`).join('')}</div>
     </div></div></section>
+
     <section class="tutorial"><div class="wrap">
-      <div class="tutorial-head"><div class="tutorial-eyebrow">Included with this kit</div><h2>Build & learn tutorial</h2><p>This kit comes with its own step-by-step course — how it's built, how it works, and how to make it yours.</p></div>
-      <div class="tutorial-modules">${(kit.modules||[]).map((mod,mi)=>`
-        <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">${(mod.lessons||[]).map((l,li)=>`
-          <a class="tutorial-lesson" href="lesson.html?kit=${kit.id}&module=${mi}&lesson=${li}&lessonId=${l.id}">
-            <span>${LESSON_ICON[l.type]||'•'}</span>${l.title}<span class="type">${LESSON_LABEL[l.type]||l.type}</span>
-          </a>`).join('')}</div></div>`).join('')}
+      <div class="tutorial-head">
+        <div class="tutorial-eyebrow">Included with this kit</div>
+        <h2>Build & learn tutorial</h2>
+        <p>This kit comes with its own step-by-step course — how it's built, how it works, and how to make it yours.</p>
       </div>
-      <div class="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
+      <div class="tutorial-modules">
+        ${(kit.modules || []).map((mod, mi) => `
+          <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
+            ${(mod.lessons || []).map((l, li) => `
+              <a class="tutorial-lesson" href="lesson.html?kit=${kit.id}&module=${mi}&lesson=${li}">
+                <span>${LESSON_ICON[l.type] || '•'}</span>${l.title}<span class="type">${LESSON_LABEL[l.type] || l.type}</span>
+              </a>`).join('')}
+          </div></div>`).join('')}
+      </div>
+      <div class="tutorial-unlock" id="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
     </div></section>
+
     <section class="explore"><div class="wrap"><div class="explore-grid">
       <div><div class="rating"><span class="stars">★★★★★</span> ${kit.rating}</div><h2>Explore ${kit.title}</h2><p>${kit.desc}</p></div>
       <div class="explore-video"><div class="play-btn">▶</div></div>
     </div></div></section>
+
     <section class="videos"><div class="wrap"><div class="videos-grid">
-      <div class="video-card"><div class="video-thumb"><div class="play-btn">▶</div></div><div class="video-body"><h3>Unboxing the kit</h3><p>See everything that comes in the box and how it's packed for your first build.</p></div></div>
+      <div class="video-card"><div class="video-thumb"><div class="play-btn">▶</div></div><div class="video-body"><h3>Unboxing the kit</h3><p>See everything that comes in the box.</p></div></div>
       <div class="video-card"><div class="video-thumb"><div class="play-btn">▶</div></div><div class="video-body"><h3>How to build</h3><p>Follow along step by step — from unboxing to your first working project.</p></div></div>
     </div></div></section>
+
     <section class="contact"><div class="wrap"><div class="contact-grid">
       <div><h2>Have questions?</h2><p>Talk to our team about this kit, bulk orders for schools, or technical support.</p>
         <div class="contact-item"><div class="contact-icon">📍</div><div><b>Office address</b><span>InnovateLab, Jaipur, Rajasthan</span></div></div>
@@ -157,15 +188,137 @@ function renderKit(kit){
         <div class="form-note">By submitting, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></div>
       </div>
     </div></div></section>
-    <section class="related"><div class="wrap"><h2>Other kits</h2><p>Explore more hands-on kits for every skill level</p><div class="related-grid" id="related-grid"><div style="color:var(--muted);font-size:14px;">Loading…</div></div></div></section>
+
+    <section class="related"><div class="wrap">
+      <h2>Other kits</h2>
+      <p>Explore more hands-on kits for every skill level</p>
+      <div class="related-grid" id="related-grid"><div style="color:var(--muted);font-size:14px;">Loading…</div></div>
+    </div></section>
   `;
 }
-function renderRelated(currentKit,allKits){
-  const others=allKits.filter(k=>k.id!==currentKit.id).slice(0,3);
-  const grid=document.getElementById('related-grid');
-  if(!grid)return;
-  grid.innerHTML=others.map(k=>`<div class="related-card" onclick="window.location.href='product.html?id=${k.id}'"><div class="related-img">${k.icon}</div><h4>${k.title}</h4><div class="price">₹${k.priceBuy.toLocaleString()}</div></div>`).join('')+`<div class="related-card" onclick="window.location.href='kits.html'"><div class="related-img">📚</div><h4>View all kits</h4><div class="price">Browse catalog</div></div>`;
+
+// ── RENDER RELATED ────────────────────────────────────
+function renderRelated(currentKit, allKits) {
+  const others = allKits.filter(k => k.id !== currentKit.id).slice(0, 3);
+  const grid = document.getElementById('related-grid');
+  if (!grid) return;
+  grid.innerHTML = others.map(k => `
+    <div class="related-card" onclick="window.location.href='product.html?id=${k.id}'">
+      <div class="related-img">${k.icon}</div>
+      <h4>${k.title}</h4>
+      <div class="price">₹${k.priceBuy.toLocaleString()}</div>
+    </div>
+  `).join('') + `
+    <div class="related-card" onclick="window.location.href='kits.html'">
+      <div class="related-img">📚</div>
+      <h4>View all kits</h4>
+      <div class="price">Browse catalog</div>
+    </div>
+  `;
 }
+
+// ── CHECKOUT ──────────────────────────────────────────
+async function buyKit()  { await startKitCheckout('buy'); }
+async function rentKit() { await startKitCheckout('rent'); }
+
+async function startKitCheckout(type) {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    alert('Please sign in first to purchase a kit');
+    window.location.href = 'index.html';
+    return;
+  }
+
+  try {
+    // 1. Create order
+    const res = await fetch(API + '/kit-payment/create-order', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body:    JSON.stringify({ kitId, type }),
+    });
+    const data = await res.json();
+    if (!res.ok) { alert(data.error || 'Failed to create order'); return; }
+
+    // 2. Open Razorpay popup
+    const options = {
+      key:         data.keyId,
+      amount:      data.amount,
+      currency:    data.currency,
+      name:        'InnovateLab',
+      description: (type === 'buy' ? 'Buy' : 'Rent') + ' — ' + data.kitName,
+      order_id:    data.orderId,
+      handler: async function(response) {
+        // 3. Verify payment
+        const vRes = await fetch(API + '/kit-payment/verify', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({
+            razorpay_order_id:   response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature:  response.razorpay_signature,
+            kitId,
+            type,
+          }),
+        });
+        const vData = await vRes.json();
+        if (vData.success) {
+          alert('Payment successful! Your kit tutorial is now unlocked 🎉');
+          window.location.reload();
+        } else {
+          alert(vData.error || 'Payment verification failed');
+        }
+      },
+      prefill: {
+        name:  localStorage.getItem('userName')  || '',
+        email: localStorage.getItem('userEmail') || '',
+      },
+      theme: { color: '#2196f3' },
+    };
+
+    new Razorpay(options).open();
+
+  } catch (err) {
+    console.error('Checkout error:', err);
+    alert('Something went wrong. Please try again.');
+  }
+}
+
+// ── CHECK ACCESS (has student bought/rented this kit?) ─
+async function checkAccess() {
+  const token = localStorage.getItem('token');
+  if (!token || !kitId) return;
+
+  try {
+    const res  = await fetch(API + '/kit-payment/access/' + kitId, {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    const data = await res.json();
+
+    if (data.hasAccess) {
+      // Update buy button
+      const buyBtn = document.getElementById('btn-buy');
+      if (buyBtn) {
+        buyBtn.textContent        = '✓ Tutorial unlocked';
+        buyBtn.style.background   = '#22c55e';
+        buyBtn.style.borderColor  = '#22c55e';
+        buyBtn.onclick            = () => window.location.href = `lesson.html?kit=${kitId}&module=0&lesson=0`;
+      }
+      // Hide rent button
+      const rentBtn = document.getElementById('btn-rent');
+      if (rentBtn) rentBtn.style.display = 'none';
+
+      // Update lock notice
+      const lockEl = document.getElementById('tutorial-unlock');
+      if (lockEl) {
+        lockEl.innerHTML = `✅ Tutorial unlocked — <a href="lesson.html?kit=${kitId}&module=0&lesson=0" style="color:var(--accent-2);font-weight:700;">Start learning →</a>`;
+      }
+    }
+  } catch (e) {
+    console.log('Access check skipped:', e.message);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────
 loadKit().then(() => checkAccess());
 </script>
 </body>
