@@ -60,6 +60,7 @@ app.use('/api/courses',     require('./routes/courses'));
 app.use('/api/devices',     require('./routes/devices'));
 app.use('/api/admin',       require('./routes/admin'));
 app.use('/api/payment',     require('./routes/payment'));
+app.use('/api/kit-payment', require('./routes/kit-payment'));
 app.use('/api/certificate', require('./routes/certificate'));
 app.use('/api/liveclasses', require('./routes/liveclasses'));
 app.use('/api/discussions', require('./routes/discussion'));

@@ -115,8 +115,8 @@ function renderKit(kit){
       <p class="kit-desc">${kit.desc}</p>
       <div class="checklist">${kit.checklist.map(c=>`<div class="check-item"><div class="check-icon">✓</div>${c}</div>`).join('')}</div>
       <div class="cta-bar">
-        <button class="btn-buy" onclick="alert('Buy flow coming soon')">Buy Kit — ₹${kit.priceBuy.toLocaleString()}</button>
-        <button class="btn-rent" onclick="alert('Rent flow coming soon')">Rent Kit — ₹${kit.priceRent.toLocaleString()}</button>
+        <button class="btn-buy" onclick="alert()">Buy Kit — ₹${kit.priceBuy.toLocaleString()}</button>
+        <button class="btn-rent" onclick="alert()">Rent Kit — ₹${kit.priceRent.toLocaleString()}</button>
       </div>
     </div><div class="hero-img">${kit.image?`<img src="${kit.image}" alt="${kit.title}">`:`<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
     </div></div></section>
@@ -166,7 +166,7 @@ function renderRelated(currentKit,allKits){
   if(!grid)return;
   grid.innerHTML=others.map(k=>`<div class="related-card" onclick="window.location.href='product.html?id=${k.id}'"><div class="related-img">${k.icon}</div><h4>${k.title}</h4><div class="price">₹${k.priceBuy.toLocaleString()}</div></div>`).join('')+`<div class="related-card" onclick="window.location.href='kits.html'"><div class="related-img">📚</div><h4>View all kits</h4><div class="price">Browse catalog</div></div>`;
 }
-loadKit();
+loadKit().then(() => checkAccess());
 </script>
 </body>
 </html>
