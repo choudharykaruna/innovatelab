@@ -100,6 +100,7 @@ const API = (window.location.hostname === 'localhost' || window.location.hostnam
 const LESSON_ICON  = { concept:'📖', demo:'🎥', guided:'🔨', challenge:'💪', quiz:'✅' };
 const LESSON_LABEL = { concept:'Concept', demo:'Demo video', guided:'Guided build', challenge:'Challenge', quiz:'Quiz' };
 const kitId = new URLSearchParams(window.location.search).get('id');
+let currentKit = null;
 
 // ── LOAD KIT ──────────────────────────────────────────
 async function loadKit() {
@@ -110,7 +111,8 @@ async function loadKit() {
   try {
     const [kitRes, allRes] = await Promise.all([fetch(API + '/kits/' + kitId), fetch(API + '/kits')]);
     if (!kitRes.ok) throw new Error('Not found');
-    const kit     = await kitRes.json();
+    const kit = await kitRes.json();
+    currentKit = kit;
     const allKits = await allRes.json();
     document.title = kit.title + ' — InnovateLab';
     renderKit(kit);
@@ -148,27 +150,22 @@ function renderKit(kit) {
     </div></div></section>
 
     <section class="tutorial"><div class="wrap">
-      <div class="tutorial-head">
-        <div class="tutorial-eyebrow">Included with this kit</div>
-        <h2>Build & learn tutorial</h2>
-        <p>This kit comes with its own step-by-step course — how it's built, how it works, and how to make it yours.</p>
+  <div class="tutorial-head">
+    <div class="tutorial-eyebrow">Included with this kit</div>
+    <h2>Build & learn tutorial</h2>
+    <p>This kit comes with its own step-by-step course — how it's built, how it works, and how to make it yours.</p>
+  </div>
+  <div class="tutorial-modules" id="tutorial-modules">
+    <div class="tutorial-module" style="text-align:center;padding:40px 24px;">
+      <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;">
+        ${kit.modules.length} modules · ${kit.modules.reduce((t,m) => t + m.lessons.length, 0)} lessons
       </div>
-      <div class="tutorial-modules">
-        ${(kit.modules || []).map((mod, mi) => `
-          <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
-            ${(mod.lessons || []).map((l, li) => `
-              <span class="tutorial-lesson locked-lesson"
-  data-mi="${mi}" data-li="${li}"
-  data-title="${l.title}"
-  data-type="${LESSON_LABEL[l.type] || l.type}"
-  data-icon="${LESSON_ICON[l.type] || '•'}"
-  onclick="showLockMessage()">
-  🔒 ${l.title}<span class="type">${LESSON_LABEL[l.type] || l.type}</span>
-</span>`).join('')}
-          </div></div>`).join('')}
-      </div>
-      <div class="tutorial-unlock" id="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
-    </div></section>
+      <div style="font-size:14px;color:var(--muted);">Buy or rent this kit to see the full curriculum and start learning.</div>
+    </div>
+  </div>
+  <div class="tutorial-unlock" id="tutorial-unlock">🔒 Unlocks automatically when you <b>buy</b> or <b>rent</b> this kit</div>
+</div></section>
 
     <section class="explore"><div class="wrap"><div class="explore-grid">
       <div><div class="rating"><span class="stars">★★★★★</span> ${kit.rating}</div><h2>Explore ${kit.title}</h2><p>${kit.desc}</p></div>
@@ -317,19 +314,18 @@ if (data.hasAccess) {
     lockEl.innerHTML = `✅ Tutorial unlocked — <a href="lesson.html?kit=${kitId}&module=0&lesson=0" style="color:var(--accent-2);font-weight:700;">Start learning →</a>`;
   }
 
-  // Unlock lesson pills — replace locked spans with clickable links
-  document.querySelectorAll('.locked-lesson').forEach(el => {
-    const mi = el.dataset.mi;
-    const li = el.dataset.li;
-    const title = el.dataset.title;
-    const type  = el.dataset.type;
-    const icon  = el.dataset.icon;
-    const link  = document.createElement('a');
-    link.className   = 'tutorial-lesson';
-    link.href        = `lesson.html?kit=${kitId}&module=${mi}&lesson=${li}`;
-    link.innerHTML   = `<span>${icon}</span>${title}<span class="type">${type}</span>`;
-    el.replaceWith(link);
-  });
+ // Reveal full module and lesson list
+const modulesEl = document.getElementById('tutorial-modules');
+if (modulesEl && currentKit) {
+  modulesEl.innerHTML = currentKit.modules.map((mod, mi) => `
+    <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
+      ${mod.lessons.map((l, li) => `
+        <a class="tutorial-lesson" href="lesson.html?kit=${kitId}&module=${mi}&lesson=${li}">
+          <span>${LESSON_ICON[l.type] || '•'}</span>${l.title}
+          <span class="type">${LESSON_LABEL[l.type] || l.type}</span>
+        </a>`).join('')}
+    </div></div>`).join('');
+}
 }
   } catch (e) {
     console.log('Access check skipped:', e.message);
