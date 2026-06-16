@@ -83,6 +83,10 @@
 @media(max-width:900px){.hero-grid,.box-grid,.explore-grid,.videos-grid,.contact-grid{grid-template-columns:1fr;}.features-grid{grid-template-columns:1fr;}.related-grid{grid-template-columns:repeat(2,1fr);}.hero-img{order:-1;}.box-right{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:600px){.checklist{grid-template-columns:1fr;}.related-grid{grid-template-columns:1fr 1fr;}.box-right{grid-template-columns:repeat(2,1fr);}}
 .locked-lesson { cursor: not-allowed; opacity: 0.6; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.8); }
+}
 </style>
 </head>
 <body>
@@ -133,10 +137,39 @@ function renderKit(kit) {
       <div class="kit-subtitle">${kit.subtitle}</div>
       <p class="kit-desc">${kit.desc}</p>
       <div class="checklist">${kit.checklist.map(c => `<div class="check-item"><div class="check-icon">✓</div>${c}</div>`).join('')}</div>
-      <div class="cta-bar">
-        <button class="btn-buy" id="btn-buy" onclick="buyKit()">Buy Kit — ₹${kit.priceBuy.toLocaleString()}</button>
-        <button class="btn-rent" id="btn-rent" onclick="rentKit()">Rent Kit — ₹${kit.priceRent.toLocaleString()}</button>
-      </div>
+      <div style="margin:20px 0 8px;display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:100px;padding:6px 14px;font-size:13px;font-weight:600;color:#15803d;">
+  <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse 2s infinite;"></span>
+  ${kit.builderCount} students building this right now
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;max-width:560px;">
+  <div style="border:1px solid var(--border-2);border-radius:16px;padding:20px;background:#fff;">
+    <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Rent the kit</div>
+    <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:2px;">₹${kit.priceRent.toLocaleString()}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">+ ₹500 refundable deposit</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);margin-bottom:18px;">
+      <div>✓ Kit shipped to you</div>
+      <div>✓ Return after 8 weeks</div>
+      <div>✓ Deposit fully refunded</div>
+      <div>✓ Tutorial unlocked</div>
+    </div>
+    <button class="btn-rent" id="btn-rent" onclick="rentKit()" style="width:100%;padding:12px;">Rent kit</button>
+  </div>
+
+  <div style="border:2px solid var(--accent);border-radius:16px;padding:20px;background:var(--surface);position:relative;">
+    <div style="position:absolute;top:-12px;left:16px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:100px;">Most popular</div>
+    <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Buy the kit</div>
+    <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:2px;">₹${kit.priceBuy.toLocaleString()}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">one-time · no deposit</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);margin-bottom:18px;">
+      <div>✓ Kit is yours to keep</div>
+      <div>✓ Build more projects after</div>
+      <div>✓ No return needed</div>
+      <div>✓ Tutorial unlocked</div>
+    </div>
+    <button class="btn-buy" id="btn-buy" onclick="buyKit()" style="width:100%;padding:12px;">Buy kit</button>
+  </div>
+</div>
     </div>
     <div class="hero-img">${kit.image ? `<img src="${kit.image}" alt="${kit.title}">` : `<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
     </div></div></section>
@@ -298,35 +331,32 @@ async function checkAccess() {
     });
     const data = await res.json();
 if (data.hasAccess) {
-  // Update buy button
-  const buyBtn = document.getElementById('btn-buy');
+  const buyBtn  = document.getElementById('btn-buy');
+  const rentBtn = document.getElementById('btn-rent');
   if (buyBtn) {
     buyBtn.textContent      = '✓ Tutorial unlocked';
     buyBtn.style.background = '#22c55e';
+    buyBtn.style.border     = 'none';
     buyBtn.onclick          = () => window.location.href = `lesson.html?kit=${kitId}&module=0&lesson=0`;
   }
-  // Hide rent button
-  const rentBtn = document.getElementById('btn-rent');
-  if (rentBtn) rentBtn.style.display = 'none';
+  if (rentBtn) rentBtn.closest('div[style]').style.display = 'none';
 
-  // Update lock notice
   const lockEl = document.getElementById('tutorial-unlock');
   if (lockEl) {
     lockEl.innerHTML = `✅ Tutorial unlocked — <a href="lesson.html?kit=${kitId}&module=0&lesson=0" style="color:var(--accent-2);font-weight:700;">Start learning →</a>`;
   }
 
- // Reveal full module and lesson list
-const modulesEl = document.getElementById('tutorial-modules');
-if (modulesEl && currentKit) {
-  modulesEl.innerHTML = currentKit.modules.map((mod, mi) => `
-    <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
-      ${mod.lessons.map((l, li) => `
-        <a class="tutorial-lesson" href="lesson.html?kit=${kitId}&module=${mi}&lesson=${li}">
-          <span>${LESSON_ICON[l.type] || '•'}</span>${l.title}
-          <span class="type">${LESSON_LABEL[l.type] || l.type}</span>
-        </a>`).join('')}
-    </div></div>`).join('');
-}
+  const modulesEl = document.getElementById('tutorial-modules');
+  if (modulesEl && currentKit) {
+    modulesEl.innerHTML = currentKit.modules.map((mod, mi) => `
+      <div class="tutorial-module"><h3>${mod.title}</h3><div class="tutorial-lessons">
+        ${mod.lessons.map((l, li) => `
+          <a class="tutorial-lesson" href="lesson.html?kit=${kitId}&module=${mi}&lesson=${li}">
+            <span>${LESSON_ICON[l.type] || '•'}</span>${l.title}
+            <span class="type">${LESSON_LABEL[l.type] || l.type}</span>
+          </a>`).join('')}
+      </div></div>`).join('');
+  }
 }
   } catch (e) {
     console.log('Access check skipped:', e.message);

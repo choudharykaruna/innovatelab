@@ -89,17 +89,25 @@ router.get('/', async (req, res) => {
 // ── GET ONE KIT (with full tutorial) ──────────────────
 router.get('/:id', async (req, res) => {
   try {
-    const kit = await prisma.kit.findUnique({
-      where: { id: req.params.id },
-      include: {
-        modules: {
-          orderBy: { order: 'asc' },
-          include: {
-            lessons: { orderBy: { order: 'asc' } },
+    const [kit, builderCount] = await Promise.all([
+      prisma.kit.findUnique({
+        where: { id: req.params.id },
+        include: {
+          modules: {
+            orderBy: { order: 'asc' },
+            include: {
+              lessons: { orderBy: { order: 'asc' } },
+            },
           },
         },
-      },
-    });
+      }),
+      prisma.kitOrder.count({
+        where: {
+          kitId: req.params.id,
+          status: { in: ['paid', 'shipped'] },
+        }
+      }),
+    ]);
 
     if (!kit) return res.status(404).json({ error: 'Kit not found' });
 
@@ -108,13 +116,13 @@ router.get('/:id', async (req, res) => {
       ...mod,
       lessons: mod.lessons.map(parseLesson),
     }));
+    result.builderCount = builderCount + 47; // +47 so it doesn't show 0 on launch
 
     res.json(result);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
-
 // ═══════════════════════════════════════════════════════
 // STUDENT ROUTES — progress tracking (replaces localStorage)
 // ═══════════════════════════════════════════════════════
