@@ -22,6 +22,16 @@ async function api(method, path, body) {
     headers,
     body: body ? JSON.stringify(body) : undefined,
   });
+
+  // Auto logout on token expiry
+  if (res.status === 401) {
+    clearAuth();
+    if (!window.location.pathname.includes('index')) {
+      window.location.href = 'index.html';
+    }
+    throw new Error('Session expired. Please sign in again.');
+  }
+
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Something went wrong');
   return data;
