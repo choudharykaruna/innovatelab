@@ -303,7 +303,7 @@ function toggleFaq(index) {
 // ── DISCUSSION TAB ────────────────────────────────────
 async function loadDiscussions() {
   try {
-    const discussions = await apiFetch('GET', '/discussions/' + (currentCourse._id || currentCourse.id));
+    const discussions = await api('GET', '/discussions/' + (currentCourse._id || currentCourse.id));
     const el = document.getElementById('discussion-list');
 
     if (!discussions.length) {
@@ -494,20 +494,7 @@ function getTimeAgo(date) {
   return Math.floor(hrs / 24) + 'd ago';
 }
 
-function logout() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  window.location.href = 'index.html';
-}
 
-function toast(msg, type = 'default') {
-  const container = document.getElementById('toast-container');
-  const t = document.createElement('div');
-  t.className = 'toast ' + type;
-  t.textContent = msg;
-  container.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
-}
 
 
 function prevLesson() {
