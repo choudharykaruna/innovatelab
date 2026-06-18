@@ -33,12 +33,12 @@ async function loadCourse(courseId) {
   try {
     // Log dashboard open
 api('POST', '/activity/log', { action: 'course_opened', meta: courseId }).catch(() => {});
-    currentCourse = await apiFetch('GET', '/courses/' + courseId);
+    currentCourse = await api('GET', '/courses/' + courseId);
 
     const user = getUser();
      if (user?.role === 'STUDENT' || user?.role === 'student') {
       try {
-        const enrollments = await apiFetch('GET', '/admin/my-enrollments');
+        const enrollments = await api('GET', '/admin/my-enrollments');
         currentEnrollment = enrollments.find(e => {
           const id = e.courseId?._id || e.courseId?.id || e.courseId;
           return id === courseId || id?.toString() === courseId;
@@ -254,23 +254,7 @@ if (markBtn) {
   // Scroll to video
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-async function markComplete(lessonNum) {
-  if (!currentEnrollment) return;
-  try {
-    const lessons = getAllLessons();
-    const totalLessons = lessons.length || 1;
-    const progressValue = Math.min(Math.round((lessonNum / totalLessons) * 100), 100);
 
-   const updated = await apiFetch('PATCH',
-  `/courses/${(currentCourse._id || currentCourse.id)}/progress`,
-  { progress: progressValue, lessonsCompleted: lessonNum }
-);
-   currentEnrollment.lessonsCompleted = lessonNum;
-    currentEnrollment.progress         = updated.progress;
-    currentEnrollment.status           = updated.status;
-    if (updated.status === 'completed') toast('🎉 Course completed! Certificate earned!', 'success');
-  } catch (err) { console.error('Progress error:', err.message); }
-}
 
 // ── OVERVIEW TAB ──────────────────────────────────────
 function renderOverview() {
@@ -353,7 +337,7 @@ async function submitDiscussion() {
   const message = document.getElementById('disc-message').value.trim();
   if (!message) return toast('Please write a message', 'error');
   try {
-    await apiFetch('POST', '/discussions/' + (currentCourse._id || currentCourse.id), { message });
+    await api('POST', '/discussions/' + (currentCourse._id || currentCourse.id), { message });
     document.getElementById('disc-message').value = '';
     closeModal('write-modal');
     toast('Message posted!', 'success');
@@ -364,7 +348,7 @@ async function submitDiscussion() {
 // ── REVIEWS TAB ───────────────────────────────────────
 async function loadReviews() {
   try {
-    const data = await apiFetch('GET', '/reviews/' + (currentCourse._id || currentCourse.id));
+    const data = await api('GET', '/reviews/' + (currentCourse._id || currentCourse.id));
 
     // Average
     document.getElementById('avg-rating').textContent = data.avg || '0';
@@ -419,7 +403,7 @@ async function submitReview() {
   if (!getUser()) return openLoginModal();
   const comment = document.getElementById('review-text').value.trim();
   try {
-    await apiFetch('POST', '/reviews/' + (currentCourse._id || currentCourse.id), { rating: selectedRating, comment });
+    await api('POST', '/reviews/' + (currentCourse._id || currentCourse.id), { rating: selectedRating, comment });
     toast('Review submitted! ⭐', 'success');
     document.getElementById('review-text').value = '';
     selectedRating = 0;
@@ -441,7 +425,7 @@ function switchCourseTab(name, el) {
 // ── PAYMENT ───────────────────────────────────────────
 async function startPayment() {
   try {
-    const order = await apiFetch('POST', '/payment/create-order', { courseId: (currentCourse._id || currentCourse.id) });
+    const order = await api('POST', '/payment/create-order', { courseId: (currentCourse._id || currentCourse.id) });
     const options = {
       key: order.keyId, amount: order.amount, currency: order.currency,
       name: 'InnovateLab', description: order.courseName, order_id: order.orderId,
@@ -449,7 +433,7 @@ async function startPayment() {
       prefill: { name: getUser()?.name||'', email: getUser()?.email||'', contact: '9999999999' },
       handler: async function(response) {
         try {
-          await apiFetch('POST', '/payment/verify', {
+          await api('POST', '/payment/verify', {
             razorpay_order_id:   response.razorpay_order_id,
             razorpay_payment_id: response.razorpay_payment_id,
             razorpay_signature:  response.razorpay_signature,
@@ -525,17 +509,7 @@ function toast(msg, type = 'default') {
   setTimeout(() => t.remove(), 3500);
 }
 
-async function apiFetch(method, path, body) {
-  const headers = { 'Content-Type': 'application/json' };
-  const token   = localStorage.getItem('token');
-  if (token) headers['Authorization'] = 'Bearer ' + token;
-  const res  = await fetch('https://innovatelab.onrender.com/api' + path, {
-    method, headers, body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Error');
-  return data;
-}
+
 function prevLesson() {
   console.log('Prev clicked. Current index:', activeLessonIndex);
   if (activeLessonIndex > 0) {
@@ -582,7 +556,7 @@ async function markLessonComplete() {
     const totalLessons  = lessons.length || 1;
     const progressValue = Math.min(Math.round((lessonNum / totalLessons) * 100), 100);
 
-    const updated = await apiFetch('PATCH',
+    const updated = await api('PATCH',
       `/courses/${currentCourse._id || currentCourse.id}/progress`,
       { progress: progressValue, lessonsCompleted: lessonNum }
     );
