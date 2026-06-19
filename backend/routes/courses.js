@@ -156,21 +156,22 @@ router.patch('/:id/progress', auth, async (req, res) => {
     });
     if (!enrollment) return res.status(404).json({ error: 'Enrollment not found' });
 
-    const { progress } = req.body;
-    const newProgress = Math.min(Math.max(0, progress), 100);
+  const { progress, lessonsCompleted } = req.body;
+const newProgress = Math.min(Math.max(0, progress), 100);
 
-    const updated = await prisma.enrollment.update({
-      where: {
-        userId_courseId: {
-          userId:   req.user.id,
-          courseId: req.params.id,
-        }
-      },
-      data: {
-        progress: newProgress,
-        status:   newProgress >= 100 ? 'completed' : 'active',
-      }
-    });
+const updated = await prisma.enrollment.update({
+  where: {
+    userId_courseId: {
+      userId:   req.user.id,
+      courseId: req.params.id,
+    }
+  },
+  data: {
+    progress:         newProgress,
+    lessonsCompleted: lessonsCompleted ?? 0,
+    status:           newProgress >= 100 ? 'completed' : 'active',
+  }
+});
 
     res.json(updated);
   } catch (err) {
