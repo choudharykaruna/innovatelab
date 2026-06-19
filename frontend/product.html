@@ -131,7 +131,7 @@ async function loadKit() {
 // ── RENDER KIT ────────────────────────────────────────
 function renderKit(kit) {
   document.getElementById('page-content').innerHTML = `
-    <section class="hero"><div class="wrap"><div class="hero-grid"><div>
+    <section class="hero"><div class="wrap"><div class="hero-grid" style="align-items:center;"><div>
       <div class="pills">${kit.pills.map(p => `<div class="pill"><b>${p.num}</b> ${p.label}</div>`).join('')}</div>
       <div class="kit-eyebrow">${kit.eyebrow}</div>
       <h1 class="kit-title">${kit.title}</h1>
@@ -144,7 +144,7 @@ function renderKit(kit) {
 </div>
 </div>
     </div>
-    <div class="hero-img">${kit.image ? `<img src="${kit.image}" alt="${kit.title}">` : `<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
+    <div class="hero-img" style="display:flex;align-items:center;justify-content:center;min-height:420px;">${kit.image ? `<img src="${kit.image}" alt="${kit.title}" style="display:block;margin:auto;width:100%;max-width:420px;height:auto;object-fit:contain;">` : `<div class="hero-img-placeholder">${kit.icon}</div>`}</div>
     </div></div></section>
 
     <section class="features"><div class="wrap"><div class="features-grid">
