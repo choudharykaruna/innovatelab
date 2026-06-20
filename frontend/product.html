@@ -259,7 +259,11 @@ function renderRelated(currentKit, allKits) {
   if (!grid) return;
   grid.innerHTML = others.map(k => `
     <div class="related-card" onclick="window.location.href='product.html?id=${k.id}'">
-      <div class="related-img">${k.icon}</div>
+      <div class="related-img">
+        ${k.image
+          ? `<img src="${k.image}" style="width:70%;height:70%;object-fit:contain;" alt="${k.title}">`
+          : k.icon}
+      </div>
       <h4>${k.title}</h4>
       <div class="price">₹${k.priceBuy.toLocaleString()}</div>
     </div>
