@@ -189,7 +189,11 @@ function renderGrid() {
   grid.innerHTML = filtered.map(kit => `
     <a class="kit-card" href="product.html?id=${kit.id}">
       <div class="kit-card-top">
-        <div class="kit-card-icon">${kit.icon}</div>
+        <div class="kit-card-icon">
+  ${kit.image
+    ? `<img src="${kit.image}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" alt="${kit.title}">`
+    : kit.icon}
+</div>
         <div class="kit-tier-tag">${kit.eyebrow}</div>
       </div>
       <h3>${kit.title}</h3>
