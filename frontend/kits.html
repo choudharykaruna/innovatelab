@@ -129,10 +129,10 @@ const API = (window.location.hostname === 'localhost' || window.location.hostnam
   : 'https://innovatelab.onrender.com/api';
 
 const CATEGORIES = [
-  { id:'all',       label:'All Kits',       icon:'🧰' },
-  { id:'explorer',  label:'Explorer Tier',  icon:'🔰' },
-  { id:'builder',   label:'Builder Tier',   icon:'🤖' },
-  { id:'innovator', label:'Innovator Tier', icon:'🧠' },
+  { id:'all', label:'All Kits', icon:`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M8 7v13"/><path d="M12 14l3 -3l3 3"/></svg>` },
+  { id:'explorer', label:'Explorer Tier', icon:`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9.5 14.5l-1.5 5l4 -2l4 2l-1.5 -5"/><path d="M6.1 10a6 6 0 1 1 11.8 0"/><path d="M12 4v-1"/></svg>` },
+  { id:'builder', label:'Builder Tier', icon:`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7h10a2 2 0 0 1 2 2v1l1 1v3l-1 1v1a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-1l-1 -1v-3l1 -1v-1a2 2 0 0 1 2 -2z"/><path d="M10 16h4"/><circle cx="8.5" cy="11" r=".5" fill="#2196f3"/><circle cx="15.5" cy="11" r=".5" fill="#2196f3"/></svg>` },
+  { id:'innovator', label:'Innovator Tier', icon:`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2196f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8"/><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8"/><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5"/><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0"/><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5"/><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10"/></svg>` },
 ];
 
 let allKits = [];
@@ -192,7 +192,7 @@ function renderGrid() {
         <div class="kit-card-icon">
   ${kit.image
     ? `<img src="${kit.image}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" alt="${kit.title}">`
-    : kit.icon}
+    : `<span style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--accent);">${kit.title.charAt(0)}</span>`}
 </div>
         <div class="kit-tier-tag">${kit.eyebrow}</div>
       </div>
