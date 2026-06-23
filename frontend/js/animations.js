@@ -1,5 +1,16 @@
+// ── LENIS SMOOTH SCROLL ───────────────────────────────
+if (typeof Lenis !== 'undefined') {
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  lenis.on('scroll', () => { if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update(); });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-   function initAnimations() {
+  function initAnimations() {
     if (typeof gsap === 'undefined') { setTimeout(initAnimations, 100); return; }
     gsap.registerPlugin(ScrollTrigger);
 
@@ -102,12 +113,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ease: 'back.out(1.4)', clearProps: 'all',
       });
     }).observe(mentorsScene, { childList: true });
-    
+
     setTimeout(() => {
-    const cards = mentorsScene.querySelectorAll('.mentor-3d-card');
-    cards.forEach(c => { c.style.opacity = '1'; c.style.transform = ''; });
-  }, 3000);
-}
+      const cards = mentorsScene.querySelectorAll('.mentor-3d-card');
+      cards.forEach(c => { c.style.opacity = '1'; c.style.transform = ''; });
+    }, 3000);
+  }
 
   // ── REVIEWS ───────────────────────────────────────
   reveal('#reviews-carousel', '.review-card-new', {
@@ -119,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     y: 60, opacity: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out'
   });
 
-  // Featured card extra pop
   const featured = document.querySelector('.pricing-card-new.featured');
   if (featured) {
     gsap.from(featured, {
@@ -175,13 +185,57 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(
       '.course-card-new,.mentor-3d-card,.feature-card,.pricing-card-new,.hiw-step,.stat-card,.card,.review-card-new'
     ).forEach(el => {
-      el.style.opacity   = '';
-      el.style.transform = '';
+      el.style.opacity    = '';
+      el.style.transform  = '';
       el.style.visibility = 'visible';
     });
   }, 5000);
 
-}
- setTimeout(initAnimations, 100);
-  
+  // ── NUMBER COUNTER ────────────────────────────────
+  function animateCounter(el, target, suffix) {
+    let current = 0;
+    const step = target / (1800 / 16);
+    const iv = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.round(current) + suffix;
+      if (current >= target) clearInterval(iv);
+    }, 16);
+  }
+
+  const statStudents = document.getElementById('stat-students');
+  const statCourses  = document.getElementById('stat-courses');
+  if (statStudents || statCourses) {
+    ScrollTrigger.create({
+      trigger: statStudents || statCourses,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        if (statStudents) {
+          const val = parseInt(statStudents.textContent) || 500;
+          animateCounter(statStudents, val, '+');
+        }
+        if (statCourses) {
+          const val = parseInt(statCourses.textContent) || 18;
+          animateCounter(statCourses, val, '+');
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('.hero-stat-num').forEach(el => {
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => {
+        const raw    = el.textContent.trim();
+        const num    = parseInt(raw.replace(/\D/g, ''));
+        const suffix = raw.replace(/[0-9]/g, '');
+        if (num) animateCounter(el, num, suffix);
+      }
+    });
+  });
+
+  }
+  setTimeout(initAnimations, 100);
 });
