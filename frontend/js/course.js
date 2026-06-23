@@ -32,7 +32,7 @@ function updateNavCourse() {
 async function loadCourse(courseId) {
   try {
     // Log dashboard open
-api('POST', '/activity/log', { action: 'course_opened', meta: courseId }).catch(() => {});
+if (getUser()) api('POST', '/activity/log', { action: 'course_opened', meta: courseId }).catch(() => {});
     currentCourse = await api('GET', '/courses/' + courseId);
 
     const user = getUser();
@@ -195,7 +195,7 @@ function playLessonByIndex(index) {
   activeLessonIndex = index;
   const lesson = lessons[index];
   // Log activity
-api('POST', '/activity/log', { action: 'lesson_played', meta: lesson.title }).catch(() => {});
+if (getUser()) api('POST', '/activity/log', { action: 'lesson_played', meta: lesson.title }).catch(() => {});
   console.log('Playing lesson index:', index, '| Title:', lesson.title);
 
   // Update placeholder title
