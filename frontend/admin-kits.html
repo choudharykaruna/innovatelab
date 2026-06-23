@@ -6,7 +6,7 @@
 <title>Kit Manager — InnovateLab Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="css/dashboard.css">
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <style>
 :root{
   --accent:#2196f3; --accent-2:#1565c0; --accent-glow:rgba(33,150,243,.12);
@@ -14,12 +14,12 @@
   --surface:#f0f8ff; --surface-2:#f6f9fc; --green:#22c55e; --red:#ef4444;
 }
 *{box-sizing:border-box;}
-body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#f8fafc;}
-h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+body{margin:0;font-family:'Quicksand',sans-serif;color:var(--ink);background:#f8fafc;}
+h1,h2,h3,h4{font-family:'Quicksand',sans-serif;}
 
 /* TOPBAR */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;}
-.topbar-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.topbar-title{font-family:'Quicksand',sans-serif;font-size:20px;font-weight:800;}
 .topbar-back{font-size:13px;color:var(--muted);text-decoration:none;}
 
 /* LAYOUT */
@@ -29,7 +29,7 @@ h1,h2,h3,h4{font-family:'Syne',sans-serif;}
 .kit-list{border-right:1px solid var(--border);background:#fff;overflow-y:auto;display:flex;flex-direction:column;}
 .kit-list-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
 .kit-list-head h3{margin:0;font-size:15px;}
-.btn-new{padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-new{padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
 .btn-new:hover{background:var(--accent-2);}
 .kit-item{display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;border-bottom:1px solid var(--border);transition:.15s;}
 .kit-item:hover{background:var(--surface-2);}
@@ -69,11 +69,11 @@ h1,h2,h3,h4{font-family:'Syne',sans-serif;}
 
 /* SAVE / DELETE BUTTONS */
 .action-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;}
-.btn-save{padding:10px 24px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-save{padding:10px 24px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
 .btn-save:hover{background:var(--accent-2);}
-.btn-delete{padding:10px 20px;background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-delete{padding:10px 20px;background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:10px;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
 .btn-delete:hover{background:rgba(239,68,68,.06);}
-.btn-ghost{padding:10px 20px;background:#fff;color:var(--muted);border:1.5px solid var(--border-2);border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.btn-ghost{padding:10px 20px;background:#fff;color:var(--muted);border:1.5px solid var(--border-2);border-radius:10px;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
 .btn-ghost:hover{background:var(--surface-2);}
 
 /* MODULE / LESSON BUILDER */
@@ -86,10 +86,10 @@ h1,h2,h3,h4{font-family:'Syne',sans-serif;}
 .lesson-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--surface-2);}
 .lesson-type-pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:#fff;border:1px solid var(--border-2);color:var(--accent-2);}
 .lesson-title-text{flex:1;font-size:13px;font-weight:600;}
-.btn-sm{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--border-2);background:#fff;font-family:'Syne',sans-serif;}
+.btn-sm{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--border-2);background:#fff;font-family:'Quicksand',sans-serif;}
 .btn-sm.danger{color:var(--red);border-color:var(--red);}
 .btn-sm.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
-.add-module-btn{width:100%;padding:12px;border:1.5px dashed var(--border-2);border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;font-family:'Syne',sans-serif;margin-top:8px;}
+.add-module-btn{width:100%;padding:12px;border:1.5px dashed var(--border-2);border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;font-family:'Quicksand',sans-serif;margin-top:8px;}
 .add-module-btn:hover{background:var(--surface);}
 
 /* LESSON EDITOR MODAL */

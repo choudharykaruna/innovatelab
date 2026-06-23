@@ -52,7 +52,7 @@
 }
 
 .dash-page-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 24px;
   font-weight: 800;
   color: var(--ink);
@@ -87,7 +87,7 @@
 }
 
 .stat-card-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 28px;
   font-weight: 800;
   color: var(--ink);
@@ -105,7 +105,7 @@
 }
 
 .card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
@@ -139,7 +139,7 @@
 .avatar-sm {
   width: 32px; height: 32px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 800;
+  font-family: 'Quicksand', sans-serif; font-size: 12px; font-weight: 800;
   color: var(--white); flex-shrink: 0;
 }
 
@@ -162,7 +162,7 @@
 .enrolled-course-card:hover { box-shadow: var(--shadow); }
 .enrolled-course-emoji { font-size: 32px; flex-shrink: 0; }
 .enrolled-course-info { flex: 1; min-width: 0; }
-.enrolled-course-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.enrolled-course-name { font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
 .enrolled-course-meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
 
 /* ── DEVICE CARD ── */
@@ -178,7 +178,7 @@
 }
 .device-card-icon { font-size: 40px; }
 .device-card-info { flex: 1; }
-.device-card-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.device-card-name { font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 .device-card-meta { font-size: 14px; color: var(--muted); }
 
 /* ── ANNOUNCEMENT ITEM ── */
@@ -204,7 +204,7 @@
 }
 .cert-icon { font-size: 44px; }
 .cert-info { flex: 1; }
-.cert-course { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.cert-course { font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 .cert-meta { font-size: 13px; opacity: .7; }
 .cert-no { font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: .5; margin-top: 8px; }
 
@@ -290,7 +290,7 @@
 }
 
 .modal-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 18px;
   font-weight: 800;
   color: var(--ink);
@@ -520,7 +520,7 @@
   flex-shrink: 0;
 }
 .s-stat-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 20px;
   font-weight: 800;
   color: var(--ink);
@@ -553,7 +553,7 @@
   margin-bottom: 12px;
 }
 .s-card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
@@ -582,7 +582,7 @@
   flex-shrink: 0;
 }
 .s-cl-name {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
