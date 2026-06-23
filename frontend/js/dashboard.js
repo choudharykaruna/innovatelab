@@ -244,7 +244,11 @@ async function loadStudentCourses(enrollments) {
   } else {
     enrolledEl.innerHTML = enrollments.map(e => `
       <div class="enrolled-course-card">
-        <div class="enrolled-course-emoji">${e.courseId?.emoji || '📚'}</div>
+        <div class="enrolled-course-emoji">
+  ${e.courseId?.image
+    ? `<img src="${e.courseId.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;">`
+    : e.courseId?.emoji || '📚'}
+</div>
         <div class="enrolled-course-info">
           <div class="enrolled-course-name">${e.courseId?.title || 'Course'}</div>
           <div class="enrolled-course-meta">${e.courseId?.tag || ''} · ${e.courseId?.duration || ''}</div>
@@ -271,7 +275,11 @@ async function loadStudentCourses(enrollments) {
       const enrolled = enrolledIds.includes(c._id || c.id);
       return `
         <div class="course-card">
-          <div class="course-thumb course-thumb-${c.thumb}">${c.emoji}</div>
+          <div class="course-thumb course-thumb-${c.thumb}" style="position:relative;overflow:hidden;">
+  ${c.image
+    ? `<img src="${c.image}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none'">`
+    : c.emoji}
+</div>
           <div class="course-body">
             <span class="course-tag">${c.tag}</span>
             <div class="course-name">${c.title}</div>
@@ -630,7 +638,11 @@ async function loadTrainerDashboard() {
     } else {
       coursesEl.innerHTML = `<div class="courses-grid">` + myCourses.map(c => `
         <div class="course-card">
-          <div class="course-thumb course-thumb-${c.thumb}">${c.emoji}</div>
+          <div class="course-thumb course-thumb-${c.thumb}" style="position:relative;overflow:hidden;">
+  ${c.image
+    ? `<img src="${c.image}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none'">`
+    : c.emoji}
+</div>
           <div class="course-body">
             <span class="course-tag">${c.tag}</span>
             <div class="course-name">${c.title}</div>
